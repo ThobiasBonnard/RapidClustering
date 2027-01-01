@@ -4,6 +4,7 @@ namespace RapidClustering;
 
 internal sealed class WorkerTeam : IDisposable
 {
+    private const int EveryProcessor = -1;
     private const int SmallestNumberOfItemsPerWorker = 64;
     private const int LargestSize = 256;
 
@@ -29,6 +30,20 @@ internal sealed class WorkerTeam : IDisposable
 
     public static int LargestSizeFor(int itemCount) =>
         Math.Clamp(itemCount / SmallestNumberOfItemsPerWorker, 1, LargestSize);
+
+    public static int ChooseSize(int maxDegreeOfParallelism, int itemCount)
+    {
+        if (maxDegreeOfParallelism is < EveryProcessor or 0)
+        {
+            throw new ArgumentOutOfRangeException(
+                "MaxDegreeOfParallelism",
+                maxDegreeOfParallelism,
+                $"The maximum degree of parallelism must be at least 1, or {EveryProcessor} to use every processor.");
+        }
+
+        var allowed = maxDegreeOfParallelism == EveryProcessor ? Environment.ProcessorCount : maxDegreeOfParallelism;
+        return Math.Min(allowed, LargestSizeFor(itemCount));
+    }
 
     public void Run(Action<int> work)
     {

@@ -5,7 +5,6 @@ namespace RapidClustering;
 /// </summary>
 public static class KMedoids
 {
-    private const int EveryProcessor = -1;
     private const int ItemsPerBlock = 64;
 
     /// <summary>
@@ -47,7 +46,7 @@ public static class KMedoids
         options ??= new KMedoidsOptions();
         ThrowIfInvalidClusterCount(clusterCount, items.Count);
         ThrowIfInvalidMaxPasses(options.MaxPasses);
-        var workerCount = CountWorkers(options.MaxDegreeOfParallelism, items.Count);
+        var workerCount = WorkerTeam.ChooseSize(options.MaxDegreeOfParallelism, items.Count);
 
         var random = new Random(options.Seed);
         var itemDistances = new ItemDistances<T>(items, distance);
@@ -59,20 +58,6 @@ public static class KMedoids
         var medoids = FindMedoids(sampledDistances, clusterCount, options.MaxPasses, random, team);
 
         return AssignToNearestMedoid(itemDistances, medoids, team);
-    }
-
-    private static int CountWorkers(int maxDegreeOfParallelism, int itemCount)
-    {
-        if (maxDegreeOfParallelism is < EveryProcessor or 0)
-        {
-            throw new ArgumentOutOfRangeException(
-                nameof(KMedoidsOptions.MaxDegreeOfParallelism),
-                maxDegreeOfParallelism,
-                $"The maximum degree of parallelism must be at least 1, or {EveryProcessor} to use every processor.");
-        }
-
-        var allowed = maxDegreeOfParallelism == EveryProcessor ? Environment.ProcessorCount : maxDegreeOfParallelism;
-        return Math.Min(allowed, WorkerTeam.LargestSizeFor(itemCount));
     }
 
     private static int[] FindMedoids(
