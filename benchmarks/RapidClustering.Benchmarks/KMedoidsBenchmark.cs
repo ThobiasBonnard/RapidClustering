@@ -1,5 +1,5 @@
 using System.Diagnostics;
-using System.Numerics.Tensors;
+using System.Globalization;
 
 namespace RapidClustering.Benchmarks;
 
@@ -11,9 +11,10 @@ internal static class KMedoidsBenchmark
     private const string OneGigabyteBudget = "1 GB budget";
     private const int ClusterCount = 20;
     private const int Runs = 5;
+    private const int EveryProcessor = -1;
     private const double Gigabyte = 1e9;
 
-    public static (string DataSet, string Configuration)[] Cases =>
+    public static (string DataSet, string Sample)[] Cases =>
     [
         ("groups-5000", EveryItem),
         ("groups-5000", DefaultSample),
@@ -26,21 +27,25 @@ internal static class KMedoidsBenchmark
         ("covertype-581012", OneGigabyteBudget),
     ];
 
-    public static void MeasureInNewProcess(string dataSet, string configuration)
+    public static int[] ThreadCounts => [1, EveryProcessor];
+
+    public static void MeasureInNewProcess(string dataSet, string sample, int threads)
     {
         var program = typeof(KMedoidsBenchmark).Assembly.Location;
-        using var process = Process.Start("dotnet", [program, dataSet, configuration]);
+        using var process = Process.Start(
+            "dotnet", [program, dataSet, sample, threads.ToString(CultureInfo.InvariantCulture)]);
         process.WaitForExit();
         if (process.ExitCode != 0)
         {
-            throw new InvalidOperationException($"The run on {dataSet} with {configuration} failed.");
+            throw new InvalidOperationException($"The run on {dataSet} with {sample} failed.");
         }
     }
 
-    public static void Measure(string dataSet, string configuration)
+    public static void Measure(string dataSet, string sample, int threads)
     {
         var warmUpItems = ItemFile.Read(WarmUpDataSet);
-        KMedoids.Cluster(warmUpItems, ClusterCount, Euclidean, CreateOptions(configuration, warmUpItems.Length, 0));
+        var warmUpOptions = CreateOptions(sample, threads, warmUpItems.Length, 0);
+        KMedoids.Cluster(warmUpItems, ClusterCount, VectorDistance.Euclidean, warmUpOptions);
 
         var items = ItemFile.Read(dataSet);
         var seconds = new double[Runs];
@@ -48,28 +53,27 @@ internal static class KMedoidsBenchmark
         for (var run = 0; run < Runs; run++)
         {
             GC.Collect();
-            var options = CreateOptions(configuration, items.Length, run);
+            var options = CreateOptions(sample, threads, items.Length, run);
             var start = Stopwatch.GetTimestamp();
-            var result = KMedoids.Cluster(items, ClusterCount, Euclidean, options);
+            var result = KMedoids.Cluster(items, ClusterCount, VectorDistance.Euclidean, options);
             seconds[run] = Stopwatch.GetElapsedTime(start).TotalSeconds;
             totals[run] = result.TotalDistance;
         }
 
         using var process = Process.GetCurrentProcess();
         var peak = process.PeakWorkingSet64 / Gigabyte;
+        var threadLabel = threads == 1 ? "1 thread" : "all threads";
         Console.WriteLine(
-            $"| {dataSet} | RapidClustering, {configuration} | {Spread(seconds, "N2")} | {peak:F2} | " +
+            $"| {dataSet} | RapidClustering, {sample}, {threadLabel} | {Spread(seconds, "N2")} | {peak:F2} | " +
             $"{Spread(totals, "N0")} |");
     }
 
-    private static double Euclidean(float[] a, float[] b) => TensorPrimitives.Distance(a, b);
-
-    private static KMedoidsOptions CreateOptions(string configuration, int itemCount, int seed) => configuration switch
+    private static KMedoidsOptions CreateOptions(string sample, int threads, int itemCount, int seed) => new()
     {
-        EveryItem => new KMedoidsOptions { Seed = seed, SampleSize = itemCount },
-        DefaultSample => new KMedoidsOptions { Seed = seed },
-        OneGigabyteBudget => new KMedoidsOptions { Seed = seed, MemoryBudgetInBytes = (long)Gigabyte },
-        _ => throw new ArgumentException($"Unknown configuration: {configuration}.", nameof(configuration)),
+        Seed = seed,
+        MaxDegreeOfParallelism = threads,
+        SampleSize = sample == EveryItem ? itemCount : null,
+        MemoryBudgetInBytes = sample == OneGigabyteBudget ? (long)Gigabyte : null,
     };
 
     private static string Spread(double[] values, string format)
