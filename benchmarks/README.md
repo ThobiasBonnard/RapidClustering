@@ -6,34 +6,50 @@ These benchmarks compare [`RapidClustering.KMedoids`](../src/RapidClustering.KMe
 
 | Data set | Configuration | Seconds | Peak memory (GB) | Total distance |
 |---|---|---|---|---|
-| `groups-5000` | RapidClustering, every item | 0.62 (0.61 to 0.63) | 0.13 | 284,077 (284,077 to 284,077) |
-| `groups-5000` | RapidClustering, default sample | 0.17 (0.16 to 0.20) | 0.06 | 287,176 (286,478 to 289,541) |
+| `groups-5000` | RapidClustering, every item, 1 thread | 0.37 (0.37 to 0.39) | 0.14 | 284,077 (284,077 to 284,077) |
+| `groups-5000` | RapidClustering, every item, all threads | 0.16 (0.13 to 0.16) | 0.14 | 284,077 (284,077 to 284,077) |
+| `groups-5000` | RapidClustering, default sample, 1 thread | 0.11 (0.10 to 0.14) | 0.06 | 287,176 (286,478 to 289,541) |
+| `groups-5000` | RapidClustering, default sample, all threads | 0.09 (0.05 to 0.10) | 0.06 | 287,176 (286,478 to 289,541) |
 | `groups-5000` | kmedoids, 1 thread | 0.62 (0.60 to 0.82) | 0.21 | 284,077 (284,077 to 284,077) |
 | `groups-5000` | kmedoids, all threads | 0.51 (0.50 to 0.71) | 0.21 | 284,077 (284,077 to 284,077) |
-| `groups-20000` | RapidClustering, every item | 11.28 (11.14 to 12.00) | 1.74 | 1,060,937 (1,060,937 to 1,060,937) |
-| `groups-20000` | RapidClustering, default sample | 0.64 (0.63 to 0.70) | 0.16 | 1,077,589 (1,070,404 to 1,083,251) |
+| `groups-20000` | RapidClustering, every item, 1 thread | 5.56 (5.53 to 6.36) | 1.74 | 1,060,937 (1,060,937 to 1,060,937) |
+| `groups-20000` | RapidClustering, every item, all threads | 1.22 (1.19 to 1.26) | 1.74 | 1,060,937 (1,060,937 to 1,060,937) |
+| `groups-20000` | RapidClustering, default sample, 1 thread | 0.42 (0.41 to 0.48) | 0.16 | 1,077,589 (1,070,404 to 1,083,251) |
+| `groups-20000` | RapidClustering, default sample, all threads | 0.11 (0.09 to 0.23) | 0.17 | 1,077,589 (1,070,404 to 1,083,251) |
 | `groups-20000` | kmedoids, 1 thread | 11.22 (9.91 to 13.84) | 1.84 | 1,060,937 (1,060,937 to 1,063,133) |
 | `groups-20000` | kmedoids, all threads | 7.87 (7.04 to 11.11) | 1.84 | 1,060,937 (1,060,937 to 1,063,133) |
-| `covertype-20000` | RapidClustering, every item | 10.77 (10.71 to 12.01) | 1.74 | 36,403 (36,333 to 36,434) |
-| `covertype-20000` | RapidClustering, default sample | 0.66 (0.62 to 0.71) | 0.16 | 36,595 (36,583 to 36,782) |
+| `covertype-20000` | RapidClustering, every item, 1 thread | 6.06 (5.85 to 6.96) | 1.74 | 36,403 (36,333 to 36,434) |
+| `covertype-20000` | RapidClustering, every item, all threads | 1.34 (1.25 to 1.37) | 1.74 | 36,403 (36,333 to 36,434) |
+| `covertype-20000` | RapidClustering, default sample, 1 thread | 0.45 (0.43 to 0.50) | 0.16 | 36,595 (36,583 to 36,782) |
+| `covertype-20000` | RapidClustering, default sample, all threads | 0.11 (0.11 to 0.24) | 0.16 | 36,595 (36,583 to 36,782) |
 | `covertype-20000` | kmedoids, 1 thread | 12.62 (10.79 to 20.05) | 1.84 | 36,449 (36,405 to 36,527) |
 | `covertype-20000` | kmedoids, all threads | 10.64 (9.50 to 16.86) | 1.84 | 36,449 (36,405 to 36,527) |
-| `groups-100000` | RapidClustering, default sample | 3.77 (3.62 to 4.15) | 0.65 | 6,918,659 (6,911,354 to 6,967,958) |
+| `groups-100000` | RapidClustering, default sample, 1 thread | 2.25 (2.23 to 2.57) | 0.65 | 6,918,659 (6,911,354 to 6,967,958) |
+| `groups-100000` | RapidClustering, default sample, all threads | 0.44 (0.42 to 0.56) | 0.65 | 6,918,659 (6,911,354 to 6,967,958) |
 | `groups-100000` | kmedoids | Not run: the matrix needs 40 GB | | |
-| `covertype-581012` | RapidClustering, default sample | 29.86 (27.90 to 33.75) | 3.89 | 1,052,856 (1,050,720 to 1,053,754) |
-| `covertype-581012` | RapidClustering, 1 GB budget | 6.20 (6.07 to 6.75) | 1.09 | 1,069,422 (1,067,345 to 1,077,345) |
+| `covertype-581012` | RapidClustering, default sample, 1 thread | 17.21 (16.02 to 36.45) | 3.89 | 1,052,856 (1,050,720 to 1,053,754) |
+| `covertype-581012` | RapidClustering, default sample, all threads | 2.84 (2.74 to 3.25) | 3.89 | 1,052,856 (1,050,720 to 1,053,754) |
+| `covertype-581012` | RapidClustering, 1 GB budget, 1 thread | 4.30 (4.14 to 4.79) | 1.09 | 1,071,349 (1,070,362 to 1,076,502) |
+| `covertype-581012` | RapidClustering, 1 GB budget, all threads | 0.80 (0.74 to 1.07) | 1.09 | 1,071,349 (1,070,362 to 1,076,502) |
 | `covertype-581012` | kmedoids | Not run: the matrix needs 1,350 GB | | |
 
-With 20,000 items, the default sample is 12 to 16 times faster than `kmedoids` with all threads, and the process uses 11 times less memory. In exchange, the median total distance is 0.4% to 1.6% higher.
+With 20,000 items and all threads, compared to `kmedoids`:
+
+- The default sample is about 70 to 100 times faster, and the process uses 11 times less memory. In exchange, the median total distance is 0.4% to 1.6% higher.
+- With every item, RapidClustering is 6 to 8 times faster, for the same memory and an equal or slightly lower total distance.
+
+In these `kmedoids` runs, a quarter to a third of the time goes to the distances, which SciPy computes on one thread. The rest goes to the search. With 1 thread for both libraries and every item, RapidClustering is about 2 times faster.
+
+On `covertype-581012` with the default sample and 1 thread, one run took 36 seconds. It did not happen again: 10 more runs took 16 to 19 seconds.
 
 With 100,000 items or more, the full distance matrix does not fit in the memory of this computer, so there is no reference to compare the quality with.
 
-### Where RapidClustering is slower or less accurate
+### Where RapidClustering is less accurate or gains little
 
 - **The default sample is less accurate.** Its median total distance is higher than the one of `kmedoids` on every data set where both ran: 1.1% on `groups-5000`, 1.6% on `groups-20000` and 0.4% on `covertype-20000`. The worst run is 2.1% above the median of `kmedoids`, on `groups-20000`.
-- **With every item, RapidClustering is not faster.** It takes about as long as `kmedoids` with 1 thread on the generated groups. With all threads, `kmedoids` is faster: RapidClustering takes 22% more time on `groups-5000` and 43% more on `groups-20000`. On `covertype-20000`, both take about the same time.
 - **With every item, RapidClustering saves little memory.** It stores the full distance matrix too: 1.74 GB instead of 1.84 GB with 20,000 items.
-- **A memory budget costs accuracy.** On `covertype-581012`, a budget of 1 GB gives a total distance 1.6% higher than the default sample. The process peaks at 1.09 GB, because the budget does not cover the items or the .NET runtime.
+- **A memory budget costs accuracy.** On `covertype-581012`, a budget of 1 GB gives a total distance 1.8% higher than the default sample. The process peaks at 1.09 GB, because the budget does not cover the items or the .NET runtime.
+- **Threads help less on small data.** On `groups-5000` with the default sample, all threads only save 0.02 seconds.
 
 ## What is measured
 
@@ -48,13 +64,15 @@ Both libraries look for 20 clusters with the Euclidean distance. Each row of the
 | RapidClustering, every item | `SampleSize` is the number of items, so nothing is estimated |
 | RapidClustering, default sample | Default options |
 | RapidClustering, 1 GB budget | `MemoryBudgetInBytes` is 1,000,000,000 |
+| RapidClustering, 1 thread | `MaxDegreeOfParallelism` is 1, the default |
+| RapidClustering, all threads | `MaxDegreeOfParallelism` is -1 |
 | kmedoids, 1 thread | `fasterpam` with `n_cpu=1`, on the full distance matrix |
 | kmedoids, all threads | `fasterpam` with `n_cpu=-1`, on the full distance matrix |
 
 To read the times fairly:
 
-- RapidClustering uses one thread.
-- The Python distances come from `cdist` of SciPy, which uses one thread and computes with 64-bit numbers. They are stored as 32-bit numbers, as in RapidClustering. The .NET distance is `TensorPrimitives.Distance`, which computes with 32-bit numbers.
+- The Python distances come from `cdist` of SciPy, which computes with 64-bit numbers and uses one thread, even with `n_cpu=-1`. They are stored as 32-bit numbers, as in RapidClustering.
+- The .NET distance is `VectorDistance.Euclidean`, which computes with 32-bit numbers. With all threads, RapidClustering also computes the distances on several threads.
 - `kmedoids` is not run when the full distance matrix is larger than the available memory.
 
 ## Data sets
@@ -74,7 +92,7 @@ Covertype: Blackard, J. (1998). Covertype [Dataset]. UCI Machine Learning Reposi
 | CPU | AMD Ryzen 5 3600X, 6 cores, 12 threads |
 | RAM | 32 GB |
 | Operating system | Fedora Linux 45, kernel 7.3.11 |
-| .NET | SDK 10.0.116, runtime 10.0.16, `System.Numerics.Tensors` 10.0.16 |
+| .NET | SDK 10.0.116, runtime 10.0.16 |
 | Python | 3.15.3, `kmedoids` 0.5.5, NumPy 2.6.0, SciPy 1.18.1 |
 
 ## Run them again
