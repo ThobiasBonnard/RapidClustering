@@ -3,18 +3,23 @@ using RapidClustering.Benchmarks;
 
 CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
 
-if (args is [var dataSet, var sample, var threads])
+switch (args)
 {
-    KMedoidsBenchmark.Measure(dataSet, sample, int.Parse(threads));
-    return;
+    case [KMedoidsBenchmark.Name]:
+        KMedoidsBenchmark.MeasureEveryCase();
+        break;
+    case [KMedoidsBenchmark.Name, var dataSet, var sample, var threads]:
+        KMedoidsBenchmark.Measure(dataSet, sample, int.Parse(threads));
+        break;
+    case [HdbscanBenchmark.Name]:
+        HdbscanBenchmark.MeasureEveryCase();
+        break;
+    case [HdbscanBenchmark.Name, var dataSet, var library, var threads]:
+        HdbscanBenchmark.Measure(dataSet, library, int.Parse(threads));
+        break;
+    default:
+        Console.Error.WriteLine($"Usage: {KMedoidsBenchmark.Name} | {HdbscanBenchmark.Name}");
+        return 1;
 }
 
-Console.WriteLine("| Data set | Configuration | Seconds | Peak memory (GB) | Total distance |");
-Console.WriteLine("|---|---|---|---|---|");
-foreach (var (name, sampled) in KMedoidsBenchmark.Cases)
-{
-    foreach (var threadCount in KMedoidsBenchmark.ThreadCounts)
-    {
-        KMedoidsBenchmark.MeasureInNewProcess(name, sampled, threadCount);
-    }
-}
+return 0;

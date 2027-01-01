@@ -5,16 +5,17 @@ namespace RapidClustering.Benchmarks;
 
 internal static class KMedoidsBenchmark
 {
+    public const string Name = "kmedoids";
+
     private const string WarmUpDataSet = "groups-5000";
     private const string EveryItem = "every item";
     private const string DefaultSample = "default sample";
     private const string OneGigabyteBudget = "1 GB budget";
     private const int ClusterCount = 20;
     private const int Runs = 5;
-    private const int EveryProcessor = -1;
-    private const double Gigabyte = 1e9;
+    private const long OneGigabyte = 1_000_000_000;
 
-    public static (string DataSet, string Sample)[] Cases =>
+    private static (string DataSet, string Sample)[] Cases =>
     [
         ("groups-5000", EveryItem),
         ("groups-5000", DefaultSample),
@@ -27,17 +28,14 @@ internal static class KMedoidsBenchmark
         ("covertype-581012", OneGigabyteBudget),
     ];
 
-    public static int[] ThreadCounts => [1, EveryProcessor];
-
-    public static void MeasureInNewProcess(string dataSet, string sample, int threads)
+    public static void MeasureEveryCase()
     {
-        var program = typeof(KMedoidsBenchmark).Assembly.Location;
-        using var process = Process.Start(
-            "dotnet", [program, dataSet, sample, threads.ToString(CultureInfo.InvariantCulture)]);
-        process.WaitForExit();
-        if (process.ExitCode != 0)
+        Console.WriteLine("| Data set | Configuration | Seconds | Peak memory (GB) | Total distance |");
+        Console.WriteLine("|---|---|---|---|---|");
+        foreach (var (dataSet, sample) in Cases)
         {
-            throw new InvalidOperationException($"The run on {dataSet} with {sample} failed.");
+            Report.MeasureInNewProcess(Name, dataSet, sample, "1");
+            Report.MeasureInNewProcess(Name, dataSet, sample, Report.EveryProcessor.ToString(CultureInfo.InvariantCulture));
         }
     }
 
@@ -60,12 +58,9 @@ internal static class KMedoidsBenchmark
             totals[run] = result.TotalDistance;
         }
 
-        using var process = Process.GetCurrentProcess();
-        var peak = process.PeakWorkingSet64 / Gigabyte;
-        var threadLabel = threads == 1 ? "1 thread" : "all threads";
         Console.WriteLine(
-            $"| {dataSet} | RapidClustering, {sample}, {threadLabel} | {Spread(seconds, "N2")} | {peak:F2} | " +
-            $"{Spread(totals, "N0")} |");
+            $"| {dataSet} | RapidClustering, {sample}, {Report.Describe(threads)} | {Report.Spread(seconds, "N2")} | " +
+            $"{Report.PeakMemory()} | {Report.Spread(totals, "N0")} |");
     }
 
     private static KMedoidsOptions CreateOptions(string sample, int threads, int itemCount, int seed) => new()
@@ -73,13 +68,6 @@ internal static class KMedoidsBenchmark
         Seed = seed,
         MaxDegreeOfParallelism = threads,
         SampleSize = sample == EveryItem ? itemCount : null,
-        MemoryBudgetInBytes = sample == OneGigabyteBudget ? (long)Gigabyte : null,
+        MemoryBudgetInBytes = sample == OneGigabyteBudget ? OneGigabyte : null,
     };
-
-    private static string Spread(double[] values, string format)
-    {
-        var sorted = values.Order().ToArray();
-        var median = sorted[sorted.Length / 2].ToString(format);
-        return $"{median} ({sorted[0].ToString(format)} to {sorted[^1].ToString(format)})";
-    }
 }

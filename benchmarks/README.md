@@ -1,8 +1,11 @@
 # Benchmarks
 
-These benchmarks compare [`RapidClustering.KMedoids`](../src/RapidClustering.KMedoids/README.md) with the Python [`kmedoids`](https://python-kmedoids.readthedocs.io/en/latest/) package, on run time, peak memory and quality.
+These benchmarks compare the packages with other libraries, on run time, peak memory and quality:
 
-## Results
+- [k-medoids](#k-medoids): [`RapidClustering.KMedoids`](../src/RapidClustering.KMedoids/README.md) and the Python [`kmedoids`](https://python-kmedoids.readthedocs.io/en/latest/) package
+- [HDBSCAN](#hdbscan): [`RapidClustering.Hdbscan`](../src/RapidClustering.Hdbscan/README.md), [`HdbscanSharp`](https://www.nuget.org/packages/HdbscanSharp) and [`HDBSCAN`](https://scikit-learn.org/stable/modules/generated/sklearn.cluster.HDBSCAN.html) of scikit-learn
+
+## k-medoids
 
 | Data set | Configuration | Seconds | Peak memory (GB) | Total distance |
 |---|---|---|---|---|
@@ -51,7 +54,7 @@ With 100,000 items or more, the full distance matrix does not fit in the memory 
 - **A memory budget costs accuracy.** On `covertype-581012`, a budget of 1 GB gives a total distance 1.8% higher than the default sample. The process peaks at 1.09 GB, because the budget does not cover the items or the .NET runtime.
 - **Threads help less on small data.** On `groups-5000` with the default sample, all threads only save 0.02 seconds.
 
-## What is measured
+### What is measured for k-medoids
 
 Both libraries look for 20 clusters with the Euclidean distance. Each row of the results runs in its own process: one warm-up on `groups-5000`, then 5 measured runs with seeds 0 to 4.
 
@@ -75,6 +78,50 @@ To read the times fairly:
 - The .NET distance is `VectorDistance.Euclidean`, which computes with 32-bit numbers. With all threads, RapidClustering also computes the distances on several threads.
 - `kmedoids` is not run when the full distance matrix is larger than the available memory.
 
+## HDBSCAN
+
+| Data set | Configuration | Seconds | Peak memory (GB) | Clusters | Items left out |
+|---|---|---|---|---|---|
+| `groups-5000` | RapidClustering, 1 thread | 0.41 (0.41 to 0.43) | 0.04 | 15 | 840 |
+| `groups-5000` | RapidClustering, all threads | 0.09 (0.07 to 0.11) | 0.04 | 15 | 840 |
+| `groups-5000` | HdbscanSharp | 0.50 (0.49 to 0.52) | 0.06 | 15 | 840 |
+| `groups-5000` | scikit-learn, 1 thread | 0.52 (0.51 to 0.54) | 0.14 | 15 | 839 |
+| `groups-5000` | scikit-learn, all threads | 0.35 (0.32 to 0.38) | 0.14 | 15 | 839 |
+| `groups-20000` | RapidClustering, 1 thread | 5.47 (5.43 to 5.57) | 0.05 | 19 | 4,241 |
+| `groups-20000` | RapidClustering, all threads | 0.82 (0.82 to 0.85) | 0.05 | 19 | 4,241 |
+| `groups-20000` | HdbscanSharp | 8.39 (8.35 to 8.42) | 0.06 | 19 | 4,241 |
+| `groups-20000` | scikit-learn, 1 thread | 4.17 (4.14 to 4.29) | 0.16 | 19 | 4,236 |
+| `groups-20000` | scikit-learn, all threads | 3.04 (2.98 to 3.08) | 0.17 | 19 | 4,236 |
+| `covertype-20000` | RapidClustering, 1 thread | 2.71 (2.69 to 2.73) | 0.05 | 2 | 15,611 |
+| `covertype-20000` | RapidClustering, all threads | 0.44 (0.41 to 0.45) | 0.05 | 2 | 15,611 |
+| `covertype-20000` | HdbscanSharp | 8.70 (8.19 to 9.11) | 0.06 | 2 | 15,611 |
+| `covertype-20000` | scikit-learn, 1 thread | 3.14 (3.13 to 3.18) | 0.16 | 2 | 15,610 |
+| `covertype-20000` | scikit-learn, all threads | 2.39 (2.39 to 2.47) | 0.17 | 2 | 15,610 |
+| `groups-100000` | RapidClustering, all threads | 25.01 (24.21 to 27.92) | 0.08 | 19 | 35,788 |
+
+With 20,000 items and all threads, RapidClustering is about 10 to 20 times faster than `HdbscanSharp`, and 4 to 5 times faster than scikit-learn. All the libraries find the same number of clusters.
+
+### Where RapidClustering is slower or gains little
+
+- **With 1 thread, scikit-learn is faster on `groups-20000`**: 4.17 seconds instead of 5.47. RapidClustering measures more distances when the groups are far from each other. On `covertype-20000`, it is slightly faster than scikit-learn.
+- **With 1 thread, the gain over `HdbscanSharp` is smaller**: 1.5 times faster on `groups-20000`, and 3.2 times on `covertype-20000`.
+- **`HdbscanSharp` uses little memory too**: 0.06 GB instead of 0.05 GB with 20,000 items.
+- **The time still grows with the square of the number of items.** 100,000 items take 25 seconds with all threads.
+
+### What is measured for HDBSCAN
+
+The Euclidean distance is used, with 25 for both the minimum cluster size and the minimum number of samples. Each row of the results runs in its own process: one warm-up on `groups-5000`, then 5 measured runs. There is no random draw.
+
+- **Seconds**: the whole clustering, without reading the file. Median, then minimum and maximum.
+- **Peak memory**: the most physical memory that the whole process used, runtime and data included.
+- **Items left out**: items that are in no cluster. The few differences with scikit-learn come from [equal distances](../src/RapidClustering.Hdbscan/README.md#equal-distances).
+
+To read the times fairly:
+
+- `HdbscanSharp` has no setting for the number of threads. It is run with its own Euclidean distance, and it also computes an outlier score for each item.
+- scikit-learn is run with its default options, except `n_jobs`, which is 1 or -1.
+- On `groups-100000`, only RapidClustering with all threads was run.
+
 ## Data sets
 
 | Data set | Items | Values per item | Source |
@@ -93,7 +140,8 @@ Covertype: Blackard, J. (1998). Covertype [Dataset]. UCI Machine Learning Reposi
 | RAM | 32 GB |
 | Operating system | Fedora Linux 45, kernel 7.3.11 |
 | .NET | SDK 10.0.116, runtime 10.0.16 |
-| Python | 3.15.3, `kmedoids` 0.5.5, NumPy 2.6.0, SciPy 1.18.1 |
+| Python | 3.15.3, `kmedoids` 0.5.5, scikit-learn 1.10.0, NumPy 2.6.0, SciPy 1.18.1 |
+| NuGet | `HdbscanSharp` 3.0.1 |
 
 ## Run them again
 
@@ -105,11 +153,16 @@ benchmarks/python/.venv/bin/pip install -r benchmarks/python/requirements.txt
 benchmarks/python/.venv/bin/python benchmarks/python/prepare.py
 ```
 
-Then run one command per library. Each one prints its table:
+Then run two commands per algorithm, one for .NET and one for Python. Each one prints its table:
 
 ```sh
-dotnet run --configuration Release --project benchmarks/RapidClustering.Benchmarks
+dotnet run --configuration Release --project benchmarks/RapidClustering.Benchmarks -- kmedoids
 benchmarks/python/.venv/bin/python benchmarks/python/benchmark.py
+```
+
+```sh
+dotnet run --configuration Release --project benchmarks/RapidClustering.Benchmarks -- hdbscan
+benchmarks/python/.venv/bin/python benchmarks/python/hdbscan_benchmark.py
 ```
 
 `kmedoids` is licensed under GPL-3.0. It is only run as an external tool: none of its code is copied here.
