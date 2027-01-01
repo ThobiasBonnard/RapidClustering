@@ -3,4 +3,8 @@
     <Description>k-medoids clustering for large data sets, with any distance function and a memory use you control.</Description>
     <PackageTags>clustering;k-medoids;kmedoids;pam;fasterpam;machine-learning;unsupervised-learning</PackageTags>
   </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../RapidClustering.Core/RapidClustering.Core.csproj" />
+  </ItemGroup>
 </Project>

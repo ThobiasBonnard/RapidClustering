@@ -3,4 +3,8 @@
     <Description>HDBSCAN clustering for large data sets: it finds the number of clusters and the outliers, with any distance function and little memory.</Description>
     <PackageTags>clustering;hdbscan;dbscan;density-based;outliers;machine-learning;unsupervised-learning</PackageTags>
   </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../RapidClustering.Core/RapidClustering.Core.csproj" />
+  </ItemGroup>
 </Project>

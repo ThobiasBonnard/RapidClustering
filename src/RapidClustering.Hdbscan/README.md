@@ -29,7 +29,11 @@ for (var i = 0; i < vectors.Length; i++)
 }
 ```
 
-Vectors are compared with the Euclidean distance, computed with 32-bit numbers and SIMD instructions.
+Vectors are compared with the Euclidean distance, computed with 32-bit numbers and SIMD instructions. For another distance, pass a function of [`VectorDistance`](https://github.com/ThobiasBonnard/RapidClustering/blob/main/src/RapidClustering.Core/README.md):
+
+```csharp
+var result = Hdbscan.Cluster(vectors, minClusterSize: 3, VectorDistance.Manhattan);
+```
 
 ### Any other item
 
@@ -71,7 +75,7 @@ Pass an `HdbscanOptions` as the last argument.
 | `MinSamples` | The minimum cluster size | Number of items, including the item itself, that must be close to an item for it to be in a dense area. A larger number leaves more items out |
 | `MaxDegreeOfParallelism` | `1` | Maximum number of threads. `-1` uses every processor |
 
-With more than one thread, your distance function is called from several threads at once, so it must support that. The result does not depend on the number of threads. A run uses at most one thread for every 64 items, and 256 threads.
+With more than one thread, your distance function is called from several threads at once, so it must support that. The functions of `VectorDistance` do. The result does not depend on the number of threads. A run uses at most one thread for every 64 items, and 256 threads.
 
 ## Time and memory
 

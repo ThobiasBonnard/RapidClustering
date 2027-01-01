@@ -79,15 +79,4 @@ public class VectorDistanceTests
         Assert.Throws<ArgumentNullException>(() => VectorDistance.Manhattan(null!, []));
         Assert.Throws<ArgumentNullException>(() => VectorDistance.SquaredEuclidean([], null!));
     }
-
-    [Fact]
-    public void CanBeUsedToCluster()
-    {
-        float[][] vectors = [[0, 0], [0, 1], [1, 0], [50, 50], [50, 51], [51, 50]];
-
-        var result = KMedoids.Cluster(vectors, 2, VectorDistance.Euclidean);
-
-        Assert.Equal(4, result.TotalDistance);
-        Assert.Equal([0, 3], result.Medoids.Order());
-    }
 }

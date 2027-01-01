@@ -20,3 +20,11 @@ jobs:
       - run: dotnet format --verify-no-changes --no-restore
       - run: dotnet build --configuration Release --no-restore
       - run: dotnet test --configuration Release --no-build
+      - name: Check that each algorithm needs exactly the same version of Core
+        run: |
+          dotnet pack --configuration Release --output artifacts -p:Version=1.2.3
+          for package in artifacts/*.nupkg; do
+            case "$package" in */RapidClustering.Core.*) continue ;; esac
+            echo "$package"
+            unzip -p "$package" '*.nuspec' | grep 'id="RapidClustering.Core" version="\[1.2.3\]"'
+          done

@@ -7,10 +7,12 @@
     <Project Path="samples/StormTracks/StormTracks.csproj" />
   </Folder>
   <Folder Name="/src/">
+    <Project Path="src/RapidClustering.Core/RapidClustering.Core.csproj" />
     <Project Path="src/RapidClustering.Hdbscan/RapidClustering.Hdbscan.csproj" />
     <Project Path="src/RapidClustering.KMedoids/RapidClustering.KMedoids.csproj" />
   </Folder>
   <Folder Name="/tests/">
+    <Project Path="tests/RapidClustering.Core.Tests/RapidClustering.Core.Tests.csproj" />
     <Project Path="tests/RapidClustering.Hdbscan.Tests/RapidClustering.Hdbscan.Tests.csproj" />
     <Project Path="tests/RapidClustering.KMedoids.Tests/RapidClustering.KMedoids.Tests.csproj" />
   </Folder>

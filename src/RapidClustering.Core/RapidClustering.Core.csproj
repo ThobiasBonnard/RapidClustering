@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>Fast distances between vectors, used by every RapidClustering package. It is installed with them.</Description>
+    <PackageTags>clustering;distance;euclidean;manhattan;simd;vectors</PackageTags>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="RapidClustering.Hdbscan" />
+    <InternalsVisibleTo Include="RapidClustering.KMedoids" />
+  </ItemGroup>
+</Project>
