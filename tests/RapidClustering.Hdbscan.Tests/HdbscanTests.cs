@@ -27,6 +27,26 @@ public class HdbscanTests
         Assert.Equal([0, 0, 0, 0, Noise, 1, 1, 1, 1], result.Assignments);
     }
 
+    [Theory]
+    [InlineData(1)]
+    [InlineData(7)]
+    [InlineData(8)]
+    [InlineData(9)]
+    [InlineData(31)]
+    [InlineData(32)]
+    [InlineData(33)]
+    [InlineData(100)]
+    public void FindsTheSameGroupsInVectorsAsWithADistanceFunction(int dimensions)
+    {
+        var vectors = RandomVectors.Create(8, 400, dimensions, 5);
+
+        var fromVectors = Hdbscan.Cluster(vectors, 10);
+        var fromFunction = Hdbscan.Cluster(vectors, 10, Distances.Euclidean);
+
+        Assert.True(fromVectors.ClusterCount > 1);
+        Assert.Equal(fromFunction.Assignments, fromVectors.Assignments);
+    }
+
     [Fact]
     public void WorksWithoutTheTriangleInequality()
     {
