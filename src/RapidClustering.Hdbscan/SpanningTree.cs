@@ -32,7 +32,7 @@ internal sealed class SpanningTree
             {
                 if (search.TryGetShortestLink(group, out var link))
                 {
-                    tree.AddIfItJoinsTwoGroups(link, groups);
+                    tree.AddIfItJoinsTwoGroups(link, groups, distances);
                 }
             }
         }
@@ -40,7 +40,11 @@ internal sealed class SpanningTree
         return tree;
     }
 
-    private void AddIfItJoinsTwoGroups((int First, int Second, float Length) link, DisjointGroups groups)
+    private void AddIfItJoinsTwoGroups<TDistances>(
+        (int First, int Second, float Length) link,
+        DisjointGroups groups,
+        TDistances distances)
+        where TDistances : struct, IIndexedDistances
     {
         var firstGroup = groups.Find(link.First);
         var secondGroup = groups.Find(link.Second);
@@ -50,7 +54,9 @@ internal sealed class SpanningTree
         }
 
         groups.Merge(firstGroup, secondGroup);
-        (First[_linkCount], Second[_linkCount], Lengths[_linkCount]) = link;
+        First[_linkCount] = distances.OriginalIndexOf(link.First);
+        Second[_linkCount] = distances.OriginalIndexOf(link.Second);
+        Lengths[_linkCount] = link.Length;
         _linkCount++;
     }
 }

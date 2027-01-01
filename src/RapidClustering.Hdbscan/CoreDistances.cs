@@ -2,29 +2,34 @@ namespace RapidClustering;
 
 internal static class CoreDistances
 {
-    private const int ItemsPerBlock = 64;
-    private const int ItemsPerTile = 512;
-
     public static float[] Measure<TDistances>(TDistances distances, int minSamples, WorkerTeam team)
         where TDistances : struct, IIndexedDistances
     {
         var itemCount = distances.ItemCount;
         var coreDistances = new float[itemCount];
         var closestByWorker = new SmallestValues[team.Size][];
-        team.ForEachBlock(itemCount, ItemsPerBlock, (worker, start, end) =>
+        var blocksByWorker = new BlocksByDistance[team.Size];
+        team.ForEachBlock(itemCount, ItemBlocks.Size, (worker, start, end) =>
         {
             var closest = closestByWorker[worker] ??= CreateOnePerItem(minSamples);
+            var blocks = blocksByWorker[worker] ??= new BlocksByDistance(itemCount);
             foreach (var values in closest)
             {
                 values.Clear();
             }
 
-            for (var tileStart = 0; tileStart < itemCount; tileStart += ItemsPerTile)
+            blocks.SortFrom(distances, start / ItemBlocks.Size);
+            for (var position = 0; position < blocks.Count; position++)
             {
-                var tileEnd = Math.Min(itemCount, tileStart + ItemsPerTile);
+                var (block, smallestPossible) = blocks[position];
+                if (smallestPossible >= FindLargest(closest.AsSpan(0, end - start)))
+                {
+                    break;
+                }
+
                 for (var item = start; item < end; item++)
                 {
-                    AddDistances(distances, item, tileStart, tileEnd, closest[item - start]);
+                    AddDistances(distances, item, block, closest[item - start]);
                 }
             }
 
@@ -36,9 +41,20 @@ internal static class CoreDistances
         return coreDistances;
     }
 
+    private static float FindLargest(ReadOnlySpan<SmallestValues> closest)
+    {
+        var largest = 0f;
+        foreach (var values in closest)
+        {
+            largest = Math.Max(largest, values.Largest);
+        }
+
+        return largest;
+    }
+
     private static SmallestValues[] CreateOnePerItem(int minSamples)
     {
-        var closest = new SmallestValues[ItemsPerBlock];
+        var closest = new SmallestValues[ItemBlocks.Size];
         for (var position = 0; position < closest.Length; position++)
         {
             closest[position] = new SmallestValues(minSamples);
@@ -50,12 +66,17 @@ internal static class CoreDistances
     private static void AddDistances<TDistances>(
         TDistances distances,
         int item,
-        int start,
-        int end,
+        int block,
         SmallestValues closest)
         where TDistances : struct, IIndexedDistances
     {
         var largest = closest.Largest;
+        if (distances.SmallestPossibleToBlock(item, block) >= largest)
+        {
+            return;
+        }
+
+        var (start, end) = ItemBlocks.RangeOf(block, distances.ItemCount);
         for (var other = start; other < end; other++)
         {
             var distance = other == item ? 0 : distances.Between(item, other);
