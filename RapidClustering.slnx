@@ -4,6 +4,7 @@
   </Folder>
   <Folder Name="/samples/">
     <Project Path="samples/NbaArchetypes/NbaArchetypes.csproj" />
+    <Project Path="samples/StormTracks/StormTracks.csproj" />
   </Folder>
   <Folder Name="/src/">
     <Project Path="src/RapidClustering.Hdbscan/RapidClustering.Hdbscan.csproj" />

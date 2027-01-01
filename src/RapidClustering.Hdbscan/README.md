@@ -43,6 +43,10 @@ var result = Hdbscan.Cluster(prices, minClusterSize: 3, (a, b) => Math.Abs(a - b
 
 The distance must be symmetric, between 0 and the largest `float`, and does not have to respect the triangle inequality. An invalid distance throws an exception.
 
+### Sample
+
+[Atlantic storm tracks](https://github.com/ThobiasBonnard/RapidClustering/blob/main/samples/StormTracks/README.md) analyzes a real data set, and explains how the settings were chosen.
+
 ## Minimum cluster size
 
 `minClusterSize` is the smallest group that you want to call a cluster. A group with fewer items is left out. It is the only setting that you have to choose: a larger value gives fewer and larger clusters.

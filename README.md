@@ -22,9 +22,10 @@ Each algorithm has its own NuGet package, so you only install what you use. They
 
 [The benchmarks](benchmarks/README.md) compare the packages with other libraries on time, memory and quality, including the cases where RapidClustering is less accurate or gains little.
 
-## Sample
+## Samples
 
-[NBA player archetypes](samples/NbaArchetypes/README.md) groups players by playing style, and shows the real player who represents each style.
+- [Atlantic storm tracks](samples/StormTracks/README.md) analyzes where storms form and which routes they follow. It uses both packages, and a distance between paths of different lengths.
+- [NBA player archetypes](samples/NbaArchetypes/README.md) groups players by playing style, and shows the real player who represents each style.
 
 ## Build
 

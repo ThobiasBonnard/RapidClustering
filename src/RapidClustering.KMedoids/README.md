@@ -49,6 +49,11 @@ var result = KMedoids.Cluster(vectors, 2, VectorDistance.Euclidean, options);
 
 They compute with 32-bit numbers. The relative difference with a 64-bit computation is less than 0.001% for vectors of up to 10,000 values.
 
+### Samples
+
+- [Atlantic storm tracks](https://github.com/ThobiasBonnard/RapidClustering/blob/main/samples/StormTracks/README.md) groups paths of different lengths, and compares several numbers of clusters.
+- [NBA player archetypes](https://github.com/ThobiasBonnard/RapidClustering/blob/main/samples/NbaArchetypes/README.md) groups players by playing style.
+
 ## Result
 
 | Property | Meaning |
