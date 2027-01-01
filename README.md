@@ -15,11 +15,12 @@ Each algorithm has its own NuGet package, so you only install what you use. They
 
 | Package | Algorithm | NuGet |
 |---|---|---|
+| [`RapidClustering.Hdbscan`](src/RapidClustering.Hdbscan/README.md) | HDBSCAN: finds the number of clusters and the outliers | [![NuGet](https://img.shields.io/nuget/v/RapidClustering.Hdbscan)](https://www.nuget.org/packages/RapidClustering.Hdbscan) |
 | [`RapidClustering.KMedoids`](src/RapidClustering.KMedoids/README.md) | k-medoids with bounded memory | [![NuGet](https://img.shields.io/nuget/v/RapidClustering.KMedoids)](https://www.nuget.org/packages/RapidClustering.KMedoids) |
 
 ## Benchmarks
 
-[The benchmarks](benchmarks/README.md) compare the packages with Python on time, memory and quality, including the cases where RapidClustering is less accurate or gains little.
+[The benchmarks](benchmarks/README.md) compare the packages with other libraries on time, memory and quality, including the cases where RapidClustering is less accurate or gains little.
 
 ## Sample
 
