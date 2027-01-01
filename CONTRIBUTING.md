@@ -22,7 +22,8 @@ CI runs the same commands in a job named `build`, which must pass before a merge
 
 ## Code style
 
-- The code has no comments, not even XML documentation. Names of types, methods and variables say what the code does. If a part needs an explanation, rename it or move it to a method with a clear name.
+- Public types and their members have XML documentation, because editors show it to the people who use the package. The build fails if it is missing.
+- The code has no other comments. Names of types, methods and variables say what the code does. If a part needs an explanation, rename it or move it to a method with a clear name.
 - The usage, the options and the papers are described in the README of each package.
 
 ## Packages

@@ -3,6 +3,7 @@
 
   <PropertyGroup>
     <RootNamespace>RapidClustering</RootNamespace>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <Authors>Thobias Bonnard</Authors>
     <Copyright>Copyright (c) 2027 Thobias Bonnard</Copyright>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>

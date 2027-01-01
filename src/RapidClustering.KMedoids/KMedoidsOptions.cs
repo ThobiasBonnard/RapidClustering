@@ -1,12 +1,39 @@
 namespace RapidClustering;
 
+/// <summary>
+/// The options of <see cref="KMedoids.Cluster{T}"/>.
+/// </summary>
 public sealed class KMedoidsOptions
 {
+    /// <summary>
+    /// The seed of the random draws. The default is 0.
+    /// </summary>
+    /// <remarks>
+    /// The same items, options and seed give the same result on the same .NET version.
+    /// </remarks>
     public int Seed { get; init; }
 
+    /// <summary>
+    /// The number of items that every item is compared to, at least the number of clusters.
+    /// The default, <see langword="null"/>, is 100 × ln(clusters × items).
+    /// </summary>
+    /// <remarks>
+    /// A larger sample is more accurate, but takes more time and memory. When the sample is as large as the
+    /// data set, every item is used and nothing is estimated.
+    /// </remarks>
     public int? SampleSize { get; init; }
 
+    /// <summary>
+    /// The maximum number of bytes that a run may allocate. The default, <see langword="null"/>, sets no limit.
+    /// </summary>
+    /// <remarks>
+    /// The sample shrinks to fit in the budget. The budget does not cover the items, or what the distance function
+    /// allocates. If it is too small, the exception gives the smallest budget that works.
+    /// </remarks>
     public long? MemoryBudgetInBytes { get; init; }
 
+    /// <summary>
+    /// The maximum number of times that the search goes through all items, at least 1. The default is 100.
+    /// </summary>
     public int MaxPasses { get; init; } = 100;
 }
