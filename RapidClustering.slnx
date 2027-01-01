@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/RapidClustering.KMedoids/RapidClustering.KMedoids.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/RapidClustering.KMedoids.Tests/RapidClustering.KMedoids.Tests.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,11 @@
+bin/
+obj/
+artifacts/
+TestResults/
+BenchmarkDotNet.Artifacts/
+.idea/
+.vs/
+.vscode/
+*.nupkg
+*.snupkg
+*.user
