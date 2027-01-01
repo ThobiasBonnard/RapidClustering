@@ -5,6 +5,9 @@ namespace RapidClustering;
 /// </summary>
 public static class KMedoids
 {
+    private const int EveryProcessor = -1;
+    private const int ItemsPerBlock = 64;
+
     /// <summary>
     /// Groups items into clusters, so that the sum of the distances between each item and its medoid is small.
     /// </summary>
@@ -18,6 +21,7 @@ public static class KMedoids
     /// <param name="distance">
     /// The distance between two items. It must be symmetric and between 0 and <see cref="float.MaxValue"/>.
     /// It does not have to respect the triangle inequality.
+    /// <see cref="VectorDistance"/> has fast distances for vectors.
     /// </param>
     /// <param name="options">The options of the run, or <see langword="null"/> for the default ones.</param>
     /// <returns>The medoids, the cluster of each item and the total distance.</returns>
@@ -43,46 +47,79 @@ public static class KMedoids
         options ??= new KMedoidsOptions();
         ThrowIfInvalidClusterCount(clusterCount, items.Count);
         ThrowIfInvalidMaxPasses(options.MaxPasses);
+        var workerCount = CountWorkers(options.MaxDegreeOfParallelism, items.Count);
 
         var random = new Random(options.Seed);
         var itemDistances = new ItemDistances<T>(items, distance);
-        var sampleSize = SampleSizing.Choose(items.Count, clusterCount, options);
+        var sampleSize = SampleSizing.Choose<T>(items.Count, clusterCount, options);
         var sample = random.DrawDistinctIndices(items.Count, sampleSize);
-        var sampledDistances = SampledDistances.Measure(itemDistances, sample);
-        var medoids = FindMedoids(sampledDistances, clusterCount, options.MaxPasses, random);
+        Array.Sort(sample);
+        using var team = new WorkerTeam(workerCount);
+        var sampledDistances = SampledDistances.Measure(itemDistances, sample, team);
+        var medoids = FindMedoids(sampledDistances, clusterCount, options.MaxPasses, random, team);
 
-        return AssignToNearestMedoid(itemDistances, medoids);
+        return AssignToNearestMedoid(itemDistances, medoids, team);
     }
 
-    private static int[] FindMedoids(SampledDistances distances, int clusterCount, int maxPasses, Random random)
+    private static int CountWorkers(int maxDegreeOfParallelism, int itemCount)
+    {
+        if (maxDegreeOfParallelism is < EveryProcessor or 0)
+        {
+            throw new ArgumentOutOfRangeException(
+                nameof(KMedoidsOptions.MaxDegreeOfParallelism),
+                maxDegreeOfParallelism,
+                $"The maximum degree of parallelism must be at least 1, or {EveryProcessor} to use every processor.");
+        }
+
+        var allowed = maxDegreeOfParallelism == EveryProcessor ? Environment.ProcessorCount : maxDegreeOfParallelism;
+        return Math.Min(allowed, WorkerTeam.LargestSizeFor(itemCount));
+    }
+
+    private static int[] FindMedoids(
+        SampledDistances distances,
+        int clusterCount,
+        int maxPasses,
+        Random random,
+        WorkerTeam team)
     {
         if (clusterCount == 1)
         {
-            return [distances.FindMostCentralItem()];
+            return [distances.FindMostCentralItem(team)];
         }
 
         var initialMedoids = random.DrawDistinctIndices(distances.ItemCount, clusterCount);
-        return new SwapSearch(distances, initialMedoids).SwapWhileItHelps(maxPasses);
+        return new SwapSearch(distances, initialMedoids, team).SwapWhileItHelps(maxPasses);
     }
 
-    private static KMedoidsResult AssignToNearestMedoid<T>(ItemDistances<T> distances, int[] medoids)
+    private static KMedoidsResult AssignToNearestMedoid<T>(ItemDistances<T> distances, int[] medoids, WorkerTeam team)
     {
+        var medoidItems = distances.Pick(medoids);
         var assignments = new int[distances.ItemCount];
-        var distancesToMedoids = new double[medoids.Length];
-        var totalDistance = 0.0;
-        for (var item = 0; item < assignments.Length; item++)
+        var blockTotals = new double[((distances.ItemCount - 1) / ItemsPerBlock) + 1];
+        team.ForEachBlock(distances.ItemCount, ItemsPerBlock, (_, start, end) =>
         {
-            for (var cluster = 0; cluster < medoids.Length; cluster++)
+            var blockTotal = 0.0;
+            for (var index = start; index < end; index++)
             {
-                distancesToMedoids[cluster] = distances.Between(item, medoids[cluster]);
+                var item = distances[index];
+                var nearestDistance = double.PositiveInfinity;
+                for (var cluster = 0; cluster < medoids.Length; cluster++)
+                {
+                    var distance = distances.Between(item, index, medoidItems[cluster], medoids[cluster]);
+                    if (distance < nearestDistance)
+                    {
+                        nearestDistance = distance;
+                        assignments[index] = cluster;
+                    }
+                }
+
+                blockTotal += nearestDistance;
             }
 
-            var nearestCluster = distancesToMedoids.IndexOfSmallest();
-            assignments[item] = nearestCluster;
-            totalDistance += distancesToMedoids[nearestCluster];
-        }
+            blockTotals[start / ItemsPerBlock] = blockTotal;
+        });
 
-        return new KMedoidsResult(medoids, assignments, totalDistance);
+        return new KMedoidsResult(medoids, assignments, blockTotals.Sum());
     }
 
     private static void ThrowIfInvalidClusterCount(int clusterCount, int itemCount)
