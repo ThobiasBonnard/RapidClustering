@@ -4,6 +4,14 @@ k-medoids clustering for .NET, written in C#, with a memory use you control.
 
 k-medoids groups items around real items of the data set, called medoids. It only needs a distance function, so it also works on data that has no meaningful average, such as words, paths or sessions.
 
+## Install
+
+You need .NET 10 or later.
+
+```sh
+dotnet add package RapidClustering.KMedoids
+```
+
 ## Usage
 
 ```csharp
@@ -57,6 +65,10 @@ var result = KMedoids.Cluster(items, 20, distance, options);
 The run then uses the largest sample that fits, up to the default size, or up to `SampleSize` if you set it. The budget covers the distances, the working arrays and the result. It does not cover your items, or what your distance function allocates.
 
 If the budget is too small for a useful sample of 40 + 2 × clusters items, an exception gives the smallest budget that works, before any distance is computed.
+
+## Benchmarks
+
+[The benchmarks](https://github.com/ThobiasBonnard/RapidClustering/blob/main/benchmarks/README.md) compare this package with the Python `kmedoids` package on time, memory and quality.
 
 ## Papers
 

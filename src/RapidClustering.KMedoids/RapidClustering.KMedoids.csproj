@@ -1,5 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <RootNamespace>RapidClustering</RootNamespace>
+    <Description>k-medoids clustering for large data sets, with any distance function and a memory use you control.</Description>
+    <PackageTags>clustering;k-medoids;kmedoids;pam;fasterpam;machine-learning;unsupervised-learning</PackageTags>
   </PropertyGroup>
 </Project>
