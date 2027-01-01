@@ -17,6 +17,10 @@ Each algorithm has its own NuGet package, so you only install what you use. They
 |---|---|---|
 | [`RapidClustering.KMedoids`](src/RapidClustering.KMedoids/README.md) | k-medoids with bounded memory | In development |
 
+## Benchmarks
+
+[The benchmarks](benchmarks/README.md) compare the packages with Python on time, memory and quality, including the cases where RapidClustering is slower or less accurate.
+
 ## Build
 
 You need the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0).
