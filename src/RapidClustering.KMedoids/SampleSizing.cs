@@ -1,3 +1,5 @@
+using System.Runtime.CompilerServices;
+
 namespace RapidClustering;
 
 internal static class SampleSizing
@@ -6,7 +8,7 @@ internal static class SampleSizing
     private const int SmallestUsefulSampleWithoutClusters = 40;
     private const int SmallestUsefulSamplePerCluster = 2;
 
-    public static int Choose(int itemCount, int clusterCount, KMedoidsOptions options)
+    public static int Choose<T>(int itemCount, int clusterCount, KMedoidsOptions options)
     {
         ThrowIfSmallerThanClusterCount(options.SampleSize, clusterCount);
 
@@ -14,7 +16,8 @@ internal static class SampleSizing
         var sampleSize = Math.Min(wantedSize, itemCount);
         if (options.MemoryBudgetInBytes is { } budget)
         {
-            sampleSize = ShrinkToBudget(sampleSize, budget, itemCount, clusterCount);
+            var memoryUse = new MemoryUse(itemCount, clusterCount, Unsafe.SizeOf<T>());
+            sampleSize = ShrinkToBudget(sampleSize, budget, memoryUse);
         }
 
         ThrowIfMatrixIsTooLarge(itemCount, sampleSize);
@@ -24,19 +27,19 @@ internal static class SampleSizing
     private static int GrowWithLogarithm(int itemCount, int clusterCount) =>
         (int)Math.Ceiling(SampledItemsPerLogUnit * Math.Log((double)clusterCount * itemCount));
 
-    private static int ShrinkToBudget(int sampleSize, long budget, int itemCount, int clusterCount)
+    private static int ShrinkToBudget(int sampleSize, long budget, MemoryUse memoryUse)
     {
-        var memoryUse = new MemoryUse(itemCount, clusterCount);
         var smallestUsefulSize = (int)Math.Min(
             sampleSize,
-            SmallestUsefulSampleWithoutClusters + ((long)SmallestUsefulSamplePerCluster * clusterCount));
+            SmallestUsefulSampleWithoutClusters + ((long)SmallestUsefulSamplePerCluster * memoryUse.ClusterCount));
         var smallestBudget = memoryUse.WithSampleOf(smallestUsefulSize);
         if (budget < smallestBudget)
         {
             throw new ArgumentOutOfRangeException(
                 nameof(KMedoidsOptions.MemoryBudgetInBytes),
                 budget,
-                $"{itemCount} items and {clusterCount} clusters need a budget of at least {smallestBudget} bytes.");
+                $"{memoryUse.ItemCount} items and {memoryUse.ClusterCount} clusters need a budget of at least " +
+                $"{smallestBudget} bytes.");
         }
 
         return (int)Math.Min(sampleSize, memoryUse.LargestSampleWithin(budget));

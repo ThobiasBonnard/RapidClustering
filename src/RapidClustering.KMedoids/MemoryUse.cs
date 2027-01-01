@@ -1,27 +1,40 @@
 namespace RapidClustering;
 
-internal readonly record struct MemoryUse(int ItemCount, int ClusterCount)
+internal readonly record struct MemoryUse(int ItemCount, int ClusterCount, int BytesPerItemCopy)
 {
-    private const long BytesForObjectHeaders = 2048;
+    private const long BytesForObjectHeaders = 2560;
+    private const long BytesPerWorker = 384;
     private const long BytesPerDistance = sizeof(float);
     private const long BytesPerItemToDraw = 2 * sizeof(int);
     private const long BytesPerItemToRank = sizeof(double);
     private const long BytesPerItemToMarkMedoids = sizeof(bool);
     private const long BytesPerItemToAssign = sizeof(int);
+    private const long BytesPerItemToSumByBlock = sizeof(byte);
     private const long BytesPerSampledItemToDraw = sizeof(int);
-    private const long BytesPerSampledItemToWeigh = sizeof(double);
+    private const long BytesPerSampledItemToWeigh = sizeof(double) + sizeof(int);
     private const long BytesPerSampledItemToTrackNearest = sizeof(int) + (2 * sizeof(float));
     private const long BytesPerClusterToDraw = sizeof(int);
-    private const long BytesPerClusterToCompareSwaps = 2 * sizeof(double);
-    private const long BytesPerClusterToAssign = sizeof(double);
+    private const long BytesPerClusterToCostRemoval = sizeof(double);
+    private const long BytesPerClusterAndWorkerToCompareSwaps = sizeof(double);
+
+    private static long BytesPerItem =>
+        BytesPerItemToDraw
+        + BytesPerItemToRank
+        + BytesPerItemToMarkMedoids
+        + BytesPerItemToAssign
+        + BytesPerItemToSumByBlock;
 
     private long BytesWithoutSample =>
         BytesForObjectHeaders
-        + (ItemCount * (BytesPerItemToDraw + BytesPerItemToRank + BytesPerItemToMarkMedoids + BytesPerItemToAssign))
-        + (ClusterCount * (BytesPerClusterToDraw + BytesPerClusterToCompareSwaps + BytesPerClusterToAssign));
+        + (WorkerTeam.LargestSizeFor(ItemCount) * BytesPerWorkerWithBuffer)
+        + (ItemCount * BytesPerItem)
+        + (ClusterCount * (BytesPerClusterToDraw + BytesPerClusterToCostRemoval + BytesPerItemCopy));
+
+    private long BytesPerWorkerWithBuffer => BytesPerWorker + (ClusterCount * BytesPerClusterAndWorkerToCompareSwaps);
 
     private long BytesPerSampledItem =>
         (ItemCount * BytesPerDistance)
+        + BytesPerItemCopy
         + BytesPerSampledItemToDraw
         + BytesPerSampledItemToWeigh
         + BytesPerSampledItemToTrackNearest;

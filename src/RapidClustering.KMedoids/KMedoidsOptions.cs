@@ -27,8 +27,8 @@ public sealed class KMedoidsOptions
     /// The maximum number of bytes that a run may allocate. The default, <see langword="null"/>, sets no limit.
     /// </summary>
     /// <remarks>
-    /// The sample shrinks to fit in the budget. The budget does not cover the items, or what the distance function
-    /// allocates. If it is too small, the exception gives the smallest budget that works.
+    /// The sample shrinks to fit in the budget. The budget does not cover the items, the stacks of the threads, or
+    /// what the distance function allocates. If it is too small, the exception gives the smallest budget that works.
     /// </remarks>
     public long? MemoryBudgetInBytes { get; init; }
 
@@ -36,4 +36,13 @@ public sealed class KMedoidsOptions
     /// The maximum number of times that the search goes through all items, at least 1. The default is 100.
     /// </summary>
     public int MaxPasses { get; init; } = 100;
+
+    /// <summary>
+    /// The maximum number of threads that a run uses. The default is 1, and -1 uses every processor.
+    /// </summary>
+    /// <remarks>
+    /// With more than 1, the distance function is called from several threads at once, so it must support that.
+    /// The result does not depend on this option. A run uses at most one thread for every 64 items, and 256 threads.
+    /// </remarks>
+    public int MaxDegreeOfParallelism { get; init; } = 1;
 }
