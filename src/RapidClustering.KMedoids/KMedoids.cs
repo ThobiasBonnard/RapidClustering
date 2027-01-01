@@ -1,7 +1,37 @@
 namespace RapidClustering;
 
+/// <summary>
+/// Groups items around real items of the data set, called medoids, with a memory use you control.
+/// </summary>
 public static class KMedoids
 {
+    /// <summary>
+    /// Groups items into clusters, so that the sum of the distances between each item and its medoid is small.
+    /// </summary>
+    /// <remarks>
+    /// Every item is compared to a random sample of the items, not to all of them.
+    /// Set <see cref="KMedoidsOptions.SampleSize"/> to the number of items to compare them all.
+    /// </remarks>
+    /// <typeparam name="T">The type of the items. It can be any type.</typeparam>
+    /// <param name="items">The items to group.</param>
+    /// <param name="clusterCount">The number of clusters, between 1 and the number of items.</param>
+    /// <param name="distance">
+    /// The distance between two items. It must be symmetric and between 0 and <see cref="float.MaxValue"/>.
+    /// It does not have to respect the triangle inequality.
+    /// </param>
+    /// <param name="options">The options of the run, or <see langword="null"/> for the default ones.</param>
+    /// <returns>The medoids, the cluster of each item and the total distance.</returns>
+    /// <exception cref="ArgumentNullException">
+    /// <paramref name="items"/> or <paramref name="distance"/> is <see langword="null"/>.
+    /// </exception>
+    /// <exception cref="ArgumentOutOfRangeException">
+    /// <paramref name="clusterCount"/> is less than 1 or more than the number of items, or an option is not valid
+    /// for these items.
+    /// </exception>
+    /// <exception cref="ArgumentException">
+    /// <paramref name="distance"/> returned a value that is negative, not a number or more than
+    /// <see cref="float.MaxValue"/>.
+    /// </exception>
     public static KMedoidsResult Cluster<T>(
         IReadOnlyList<T> items,
         int clusterCount,
