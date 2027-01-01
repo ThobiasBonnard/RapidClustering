@@ -1,0 +1,35 @@
+# RapidClustering
+
+[![CI](https://github.com/ThobiasBonnard/RapidClustering/actions/workflows/ci.yml/badge.svg)](https://github.com/ThobiasBonnard/RapidClustering/actions/workflows/ci.yml)
+![.NET 10](https://img.shields.io/badge/.NET-10-512BD4?logo=dotnet&logoColor=white)
+![C#](https://img.shields.io/badge/C%23-14-512BD4)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+
+Clustering algorithms for .NET, written in C#, for data sets that are too large for the usual implementations.
+
+> **Status: work in progress.** No package is published on NuGet yet.
+
+## Packages
+
+Each algorithm has its own NuGet package, so you only install what you use. They all share the `RapidClustering` namespace.
+
+| Package | Algorithm | Status |
+|---|---|---|
+| `RapidClustering.KMedoids` | k-medoids with bounded memory | In development |
+
+## Build
+
+You need the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0).
+
+```sh
+dotnet build
+dotnet test
+```
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## License
+
+[MIT](LICENSE)
