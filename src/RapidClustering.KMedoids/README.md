@@ -1,0 +1,52 @@
+# RapidClustering.KMedoids
+
+k-medoids clustering for .NET, written in C#, with a memory use you control.
+
+k-medoids groups items around real items of the data set, called medoids. It only needs a distance function, so it also works on data that has no meaningful average, such as words, paths or sessions.
+
+## Usage
+
+```csharp
+using RapidClustering;
+
+double[] prices = [10, 11, 12, 50, 52, 53, 200, 210];
+
+var result = KMedoids.Cluster(prices, 3, (a, b) => Math.Abs(a - b));
+
+for (var i = 0; i < prices.Length; i++)
+{
+    var medoid = prices[result.Medoids[result.Assignments[i]]];
+    Console.WriteLine($"{prices[i]} is in the group of {medoid}");
+}
+```
+
+The items can be of any type. The distance must be symmetric, between 0 and the largest `float`, and does not have to respect the triangle inequality. An invalid distance throws an exception.
+
+## Result
+
+| Property | Meaning |
+|---|---|
+| `Medoids` | For each cluster, the index of the item that represents it |
+| `Assignments` | For each item, the index of its cluster in `Medoids` |
+| `TotalDistance` | Sum of the distances between each item and its medoid |
+
+## Options
+
+Pass a `KMedoidsOptions` as the last argument.
+
+| Option | Default | Meaning |
+|---|---|---|
+| `Seed` | `0` | Seed of the random draws. The same items, options and seed give the same result on the same .NET version |
+| `SampleSize` | `100 × ln(clusters × items)` | Number of items that every item is compared to. Larger is more accurate, but takes more time and memory |
+| `MaxPasses` | `100` | Maximum number of times that the search goes through all items |
+
+## Memory
+
+Most implementations store the distance between every pair of items. This one compares the n items to a random sample of m items, and stores 4 × n × m bytes. With 100,000 items, 20 clusters and the default sample, that is about 580 MB instead of 40 GB.
+
+When the sample is as large as the data set, every item is used and nothing is estimated.
+
+## Papers
+
+- A. de Mathelin et al., [OneBatchPAM: A Fast and Frugal K-Medoids Algorithm](https://arxiv.org/abs/2501.19285), 2025: the search on one sample, its default size and its weights
+- E. Schubert, P. J. Rousseeuw, [Fast and Eager k-Medoids Clustering](https://arxiv.org/abs/2008.05171), 2021: the swap search (FasterPAM)

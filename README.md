@@ -15,7 +15,7 @@ Each algorithm has its own NuGet package, so you only install what you use. They
 
 | Package | Algorithm | Status |
 |---|---|---|
-| `RapidClustering.KMedoids` | k-medoids with bounded memory | In development |
+| [`RapidClustering.KMedoids`](src/RapidClustering.KMedoids/README.md) | k-medoids with bounded memory | In development |
 
 ## Build
 
