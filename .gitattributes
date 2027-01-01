@@ -2,3 +2,5 @@
 
 *.png binary
 *.snk binary
+
+*.py linguist-detectable=false
