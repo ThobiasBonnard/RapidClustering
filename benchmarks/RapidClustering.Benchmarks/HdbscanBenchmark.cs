@@ -26,7 +26,12 @@ internal static class HdbscanBenchmark
         ("covertype-20000", RapidClustering, 1),
         ("covertype-20000", RapidClustering, Report.EveryProcessor),
         ("covertype-20000", HdbscanSharp, 1),
+        ("scattered-20000", RapidClustering, 1),
+        ("scattered-20000", RapidClustering, Report.EveryProcessor),
+        ("scattered-20000", HdbscanSharp, 1),
+        ("groups-100000", RapidClustering, 1),
         ("groups-100000", RapidClustering, Report.EveryProcessor),
+        ("covertype-581012", RapidClustering, Report.EveryProcessor),
     ];
 
     public static void MeasureEveryCase()

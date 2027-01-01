@@ -28,6 +28,10 @@ def generate_groups(item_count, seed, dimensions=16, group_count=20):
     return centers[groups] + random.normal(size=(item_count, dimensions)) * spreads[groups, None]
 
 
+def generate_scattered(item_count, seed, dimensions=64):
+    return np.random.default_rng(seed).uniform(0, 1, (item_count, dimensions))
+
+
 def download_covertype():
     with urllib.request.urlopen(COVERTYPE_URL) as response:
         archive = response.read()
@@ -43,6 +47,7 @@ def main():
     DATA.mkdir(exist_ok=True)
     for seed, item_count in enumerate([5_000, 20_000, 100_000]):
         write_items(f"groups-{item_count}", generate_groups(item_count, seed))
+    write_items("scattered-20000", generate_scattered(20_000, 3))
     covertype = download_covertype()
     subset = np.random.default_rng(0).choice(len(covertype), 20_000, replace=False)
     write_items("covertype-20000", covertype[subset])

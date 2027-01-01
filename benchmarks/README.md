@@ -82,31 +82,37 @@ To read the times fairly:
 
 | Data set | Configuration | Seconds | Peak memory (GB) | Clusters | Items left out |
 |---|---|---|---|---|---|
-| `groups-5000` | RapidClustering, 1 thread | 0.41 (0.41 to 0.43) | 0.04 | 15 | 840 |
-| `groups-5000` | RapidClustering, all threads | 0.09 (0.07 to 0.11) | 0.04 | 15 | 840 |
-| `groups-5000` | HdbscanSharp | 0.50 (0.49 to 0.52) | 0.06 | 15 | 840 |
-| `groups-5000` | scikit-learn, 1 thread | 0.52 (0.51 to 0.54) | 0.14 | 15 | 839 |
-| `groups-5000` | scikit-learn, all threads | 0.35 (0.32 to 0.38) | 0.14 | 15 | 839 |
-| `groups-20000` | RapidClustering, 1 thread | 5.47 (5.43 to 5.57) | 0.05 | 19 | 4,241 |
-| `groups-20000` | RapidClustering, all threads | 0.82 (0.82 to 0.85) | 0.05 | 19 | 4,241 |
-| `groups-20000` | HdbscanSharp | 8.39 (8.35 to 8.42) | 0.06 | 19 | 4,241 |
-| `groups-20000` | scikit-learn, 1 thread | 4.17 (4.14 to 4.29) | 0.16 | 19 | 4,236 |
-| `groups-20000` | scikit-learn, all threads | 3.04 (2.98 to 3.08) | 0.17 | 19 | 4,236 |
-| `covertype-20000` | RapidClustering, 1 thread | 2.71 (2.69 to 2.73) | 0.05 | 2 | 15,611 |
-| `covertype-20000` | RapidClustering, all threads | 0.44 (0.41 to 0.45) | 0.05 | 2 | 15,611 |
-| `covertype-20000` | HdbscanSharp | 8.70 (8.19 to 9.11) | 0.06 | 2 | 15,611 |
-| `covertype-20000` | scikit-learn, 1 thread | 3.14 (3.13 to 3.18) | 0.16 | 2 | 15,610 |
-| `covertype-20000` | scikit-learn, all threads | 2.39 (2.39 to 2.47) | 0.17 | 2 | 15,610 |
-| `groups-100000` | RapidClustering, all threads | 25.01 (24.21 to 27.92) | 0.08 | 19 | 35,788 |
+| `groups-5000` | RapidClustering, 1 thread | 0.21 (0.21 to 0.23) | 0.04 | 15 | 840 |
+| `groups-5000` | RapidClustering, all threads | 0.08 (0.05 to 0.09) | 0.04 | 15 | 840 |
+| `groups-5000` | HdbscanSharp | 0.48 (0.48 to 0.51) | 0.06 | 15 | 840 |
+| `groups-5000` | scikit-learn, 1 thread | 0.32 (0.32 to 0.34) | 0.14 | 15 | 839 |
+| `groups-5000` | scikit-learn, all threads | 0.23 (0.22 to 0.23) | 0.14 | 15 | 839 |
+| `groups-20000` | RapidClustering, 1 thread | 1.41 (1.41 to 1.44) | 0.05 | 19 | 4,241 |
+| `groups-20000` | RapidClustering, all threads | 0.32 (0.31 to 0.38) | 0.05 | 19 | 4,241 |
+| `groups-20000` | HdbscanSharp | 8.25 (8.17 to 8.28) | 0.06 | 19 | 4,241 |
+| `groups-20000` | scikit-learn, 1 thread | 3.99 (3.94 to 4.04) | 0.16 | 19 | 4,236 |
+| `groups-20000` | scikit-learn, all threads | 2.94 (2.89 to 2.97) | 0.17 | 19 | 4,236 |
+| `covertype-20000` | RapidClustering, 1 thread | 0.60 (0.60 to 0.63) | 0.05 | 2 | 15,611 |
+| `covertype-20000` | RapidClustering, all threads | 0.12 (0.11 to 0.25) | 0.05 | 2 | 15,611 |
+| `covertype-20000` | HdbscanSharp | 7.85 (7.70 to 8.69) | 0.06 | 2 | 15,611 |
+| `covertype-20000` | scikit-learn, 1 thread | 3.01 (3.00 to 3.03) | 0.16 | 2 | 15,610 |
+| `covertype-20000` | scikit-learn, all threads | 2.36 (2.32 to 2.39) | 0.17 | 2 | 15,610 |
+| `scattered-20000` | RapidClustering, 1 thread | 13.82 (13.68 to 13.88) | 0.06 | 0 | 20,000 |
+| `scattered-20000` | RapidClustering, all threads | 1.89 (1.88 to 1.94) | 0.06 | 0 | 20,000 |
+| `scattered-20000` | HdbscanSharp | 11.26 (10.69 to 11.45) | 0.07 | 0 | 20,000 |
+| `scattered-20000` | scikit-learn, 1 thread | 25.26 (24.90 to 26.67) | 0.17 | 0 | 20,000 |
+| `scattered-20000` | scikit-learn, all threads | 10.52 (10.34 to 10.70) | 0.18 | 0 | 20,000 |
+| `groups-100000` | RapidClustering, 1 thread | 18.80 (18.54 to 18.95) | 0.08 | 19 | 35,788 |
+| `groups-100000` | RapidClustering, all threads | 2.91 (2.89 to 3.07) | 0.08 | 19 | 35,788 |
+| `covertype-581012` | RapidClustering, all threads | 6.80 (6.79 to 7.06) | 0.20 | 4 | 752 |
 
-With 20,000 items and all threads, RapidClustering is about 10 to 20 times faster than `HdbscanSharp`, and 4 to 5 times faster than scikit-learn. All the libraries find the same number of clusters.
+With 20,000 items that form groups and all threads, RapidClustering is about 25 to 65 times faster than `HdbscanSharp`, and 9 to 20 times faster than scikit-learn. With 1 thread, it is 6 to 13 times faster than `HdbscanSharp`, and 3 to 5 times faster than scikit-learn. All the libraries find the same number of clusters.
 
 ### Where RapidClustering is slower or gains little
 
-- **With 1 thread, scikit-learn is faster on `groups-20000`**: 4.17 seconds instead of 5.47. RapidClustering measures more distances when the groups are far from each other. On `covertype-20000`, it is slightly faster than scikit-learn.
-- **With 1 thread, the gain over `HdbscanSharp` is smaller**: 1.5 times faster on `groups-20000`, and 3.2 times on `covertype-20000`.
-- **`HdbscanSharp` uses little memory too**: 0.06 GB instead of 0.05 GB with 20,000 items.
-- **The time still grows with the square of the number of items.** 100,000 items take 25 seconds with all threads.
+- **Without groups and with 1 thread, `HdbscanSharp` is faster**: 11 seconds instead of 14 on `scattered-20000`. RapidClustering is fast because it skips the vectors that are too far to matter, and there are none in this data set.
+- **With a distance function, nothing is skipped.** These results only apply to `Hdbscan.Cluster(vectors, minClusterSize)`.
+- **`HdbscanSharp` uses little memory too**: 0.06 GB instead of 0.05 GB on `groups-20000`.
 
 ### What is measured for HDBSCAN
 
@@ -120,13 +126,14 @@ To read the times fairly:
 
 - `HdbscanSharp` has no setting for the number of threads. It is run with its own Euclidean distance, and it also computes an outlier score for each item.
 - scikit-learn is run with its default options, except `n_jobs`, which is 1 or -1.
-- On `groups-100000`, only RapidClustering with all threads was run.
+- On `groups-100000` and `covertype-581012`, only RapidClustering was run.
 
 ## Data sets
 
 | Data set | Items | Values per item | Source |
 |---|---|---|---|
 | `groups-5000`, `groups-20000`, `groups-100000` | 5,000, 20,000 and 100,000 | 16 | Generated: 20 normal groups of different sizes and spreads, with fixed seeds |
+| `scattered-20000` | 20,000 | 64 | Generated: values drawn evenly between 0 and 1, without any group, with a fixed seed |
 | `covertype-581012` | 581,012 | 10 | Covertype, all items |
 | `covertype-20000` | 20,000 | 10 | Covertype, random subset with a fixed seed |
 
