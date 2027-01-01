@@ -38,6 +38,7 @@ Pass a `KMedoidsOptions` as the last argument.
 |---|---|---|
 | `Seed` | `0` | Seed of the random draws. The same items, options and seed give the same result on the same .NET version |
 | `SampleSize` | `100 × ln(clusters × items)` | Number of items that every item is compared to. Larger is more accurate, but takes more time and memory |
+| `MemoryBudgetInBytes` | No limit | Maximum number of bytes that a run may allocate. The sample shrinks to fit in it |
 | `MaxPasses` | `100` | Maximum number of times that the search goes through all items |
 
 ## Memory
@@ -46,7 +47,19 @@ Most implementations store the distance between every pair of items. This one co
 
 When the sample is as large as the data set, every item is used and nothing is estimated.
 
+To use less memory, set a budget:
+
+```csharp
+var options = new KMedoidsOptions { MemoryBudgetInBytes = 256_000_000 };
+var result = KMedoids.Cluster(items, 20, distance, options);
+```
+
+The run then uses the largest sample that fits, up to the default size, or up to `SampleSize` if you set it. The budget covers the distances, the working arrays and the result. It does not cover your items, or what your distance function allocates.
+
+If the budget is too small for a useful sample of 40 + 2 × clusters items, an exception gives the smallest budget that works, before any distance is computed.
+
 ## Papers
 
+- L. Kaufman, P. J. Rousseeuw, [Clustering Large Applications](https://doi.org/10.1002/9780470316801.ch3), 1990: the smallest useful sample (CLARA)
 - A. de Mathelin et al., [OneBatchPAM: A Fast and Frugal K-Medoids Algorithm](https://arxiv.org/abs/2501.19285), 2025: the search on one sample, its default size and its weights
 - E. Schubert, P. J. Rousseeuw, [Fast and Eager k-Medoids Clustering](https://arxiv.org/abs/2008.05171), 2021: the swap search (FasterPAM)
