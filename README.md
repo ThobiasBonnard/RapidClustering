@@ -7,15 +7,15 @@
 
 Clustering algorithms for .NET, written in C#, for data sets that are too large for the usual implementations.
 
-> **Status: work in progress.** No package is published on NuGet yet.
+> **Status: early versions.** The API may still change before 1.0.
 
 ## Packages
 
 Each algorithm has its own NuGet package, so you only install what you use. They all share the `RapidClustering` namespace.
 
-| Package | Algorithm | Status |
+| Package | Algorithm | NuGet |
 |---|---|---|
-| [`RapidClustering.KMedoids`](src/RapidClustering.KMedoids/README.md) | k-medoids with bounded memory | In development |
+| [`RapidClustering.KMedoids`](src/RapidClustering.KMedoids/README.md) | k-medoids with bounded memory | [![NuGet](https://img.shields.io/nuget/v/RapidClustering.KMedoids)](https://www.nuget.org/packages/RapidClustering.KMedoids) |
 
 ## Benchmarks
 
