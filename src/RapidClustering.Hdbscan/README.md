@@ -79,7 +79,12 @@ With more than one thread, your distance function is called from several threads
 
 ## Time and memory
 
-The distances are computed when they are needed and never stored, so the memory is proportional to the number of items. The time is proportional to its square: twice as many items take about four times longer.
+The distances are computed when they are needed and never stored, so the memory is proportional to the number of items.
+
+- **With vectors and no distance function**, vectors that are close to each other are kept in blocks of 64, and blocks that are too far to matter are skipped. The result is the same, and large data sets are much faster. It does not help when the vectors are scattered evenly in many dimensions.
+- **With a distance function**, almost every pair of items is compared, because nothing is known about the distance. The time is then proportional to the square of the number of items: twice as many items take about four times longer.
+
+For the Euclidean distance, `Hdbscan.Cluster(vectors, minClusterSize)` is therefore much faster than passing `VectorDistance.Euclidean`.
 
 [The benchmarks](https://github.com/ThobiasBonnard/RapidClustering/blob/main/benchmarks/README.md#hdbscan) compare this package with `HdbscanSharp` and scikit-learn.
 
@@ -91,3 +96,4 @@ Items at exactly the same distance are separated at the same time, as in the def
 
 - R. J. G. B. Campello, D. Moulavi, J. Sander, [Density-Based Clustering Based on Hierarchical Density Estimates](https://doi.org/10.1007/978-3-642-37456-2_14), 2013: the algorithm
 - L. McInnes, J. Healy, [Accelerated Hierarchical Density Based Clustering](https://arxiv.org/abs/1705.07321), 2017: the definitions used here, and the search for the shortest link of every group at once
+- J. H. Friedman, J. L. Bentley, R. A. Finkel, [An Algorithm for Finding Best Matches in Logarithmic Expected Time](https://doi.org/10.1145/355744.355745), 1977: the blocks of close vectors, split in two along the widest dimension

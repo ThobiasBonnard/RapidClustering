@@ -7,8 +7,8 @@ namespace RapidClustering;
 internal sealed class ShortestLinkSearch<TDistances>
     where TDistances : struct, IIndexedDistances
 {
-    private const int ItemsPerBlock = 16;
     private const int Unknown = -1;
+    private const int SeveralGroups = -1;
     private const long NoLink = long.MaxValue;
 
     private readonly TDistances _distances;
@@ -18,6 +18,9 @@ internal sealed class ShortestLinkSearch<TDistances>
     private readonly int[] _closestOutside;
     private readonly float[] _shortestPossibleLengths;
     private readonly long[] _shortestLinks;
+    private readonly int[] _groupsOfBlocks;
+    private readonly float[] _smallestCoreDistances;
+    private readonly BlocksByDistance[] _blocksByWorker;
 
     public ShortestLinkSearch(TDistances distances, float[] coreDistances, WorkerTeam team)
     {
@@ -29,6 +32,9 @@ internal sealed class ShortestLinkSearch<TDistances>
         _shortestPossibleLengths = [.. coreDistances];
         _shortestLinks = new long[coreDistances.Length];
         Array.Fill(_closestOutside, Unknown);
+        _groupsOfBlocks = new int[ItemBlocks.CountFor(coreDistances.Length)];
+        _smallestCoreDistances = [.. coreDistances.Chunk(ItemBlocks.Size).Select(block => block.Min())];
+        _blocksByWorker = new BlocksByDistance[team.Size];
     }
 
     public void Run(DisjointGroups groups)
@@ -44,15 +50,17 @@ internal sealed class ShortestLinkSearch<TDistances>
             KeepClosestIfStillOutside(item);
         }
 
-        _team.ForEachBlock(_groups.Length, ItemsPerBlock, (_, start, end) =>
+        for (var block = 0; block < _groupsOfBlocks.Length; block++)
         {
-            for (var item = start; item < end; item++)
-            {
-                if (_closestOutside[item] == Unknown)
-                {
-                    FindClosestOutside(item);
-                }
-            }
+            var (start, end) = ItemBlocks.RangeOf(block, _groups.Length);
+            var hasOneGroup = !_groups.AsSpan(start, end - start).ContainsAnyExcept(_groups[start]);
+            _groupsOfBlocks[block] = hasOneGroup ? _groups[start] : SeveralGroups;
+        }
+
+        _team.ForEachBlock(_groups.Length, ItemBlocks.Size, (worker, start, end) =>
+        {
+            var blocks = _blocksByWorker[worker] ??= new BlocksByDistance(_groups.Length);
+            FindClosestOutside(start, end, blocks);
         });
     }
 
@@ -94,24 +102,67 @@ internal sealed class ShortestLinkSearch<TDistances>
         shortest = Math.Min(shortest, Pack(_shortestPossibleLengths[item], item));
     }
 
-    private void FindClosestOutside(int item)
+    private void FindClosestOutside(int start, int end, BlocksByDistance blocks)
     {
-        ref var shortestOfGroup = ref _shortestLinks[_groups[item]];
-        var limit = LengthOf(Volatile.Read(ref shortestOfGroup));
-        if (_shortestPossibleLengths[item] >= limit)
+        Span<LinkSearch> searches = stackalloc LinkSearch[ItemBlocks.Size];
+        var count = 0;
+        for (var item = start; item < end; item++)
+        {
+            if (_closestOutside[item] == Unknown && _shortestPossibleLengths[item] < ShortestLengthOf(_groups[item]))
+            {
+                searches[count++] = new LinkSearch(item);
+            }
+        }
+
+        if (count == 0)
         {
             return;
         }
 
-        var (closest, length) = FindCloserThan(limit, item);
-        _shortestPossibleLengths[item] = length;
-        if (closest == Unknown)
+        blocks.SortFrom(_distances, start / ItemBlocks.Size);
+        for (var position = 0; position < blocks.Count && count > 0; position++)
         {
+            var (block, smallestPossible) = blocks[position];
+            for (var index = count - 1; index >= 0; index--)
+            {
+                ref var search = ref searches[index];
+                search.Limit = Math.Min(search.Limit, ShortestLengthOf(_groups[search.Item]));
+                if (search.Limit <= Math.Max(smallestPossible, _shortestPossibleLengths[search.Item]))
+                {
+                    Finish(search);
+                    search = searches[--count];
+                }
+                else if (MayHaveShorterLink(search, block))
+                {
+                    SearchBlock(ref search, block);
+                }
+            }
+        }
+
+        foreach (var search in searches[..count])
+        {
+            Finish(search);
+        }
+    }
+
+    private float ShortestLengthOf(int group) => LengthOf(Volatile.Read(ref _shortestLinks[group]));
+
+    private bool MayHaveShorterLink(LinkSearch search, int block) =>
+        _groupsOfBlocks[block] != _groups[search.Item]
+        && _smallestCoreDistances[block] < search.Limit
+        && _distances.SmallestPossibleToBlock(search.Item, block) < search.Limit;
+
+    private void Finish(LinkSearch search)
+    {
+        ref var shortestPossible = ref _shortestPossibleLengths[search.Item];
+        if (search.Closest != Unknown && search.Length <= search.Limit)
+        {
+            _closestOutside[search.Item] = search.Closest;
+            shortestPossible = search.Length;
             return;
         }
 
-        _closestOutside[item] = closest;
-        ReplaceIfShorter(ref shortestOfGroup, Pack(length, item));
+        shortestPossible = Math.Max(shortestPossible, search.Limit);
     }
 
     private static void ReplaceIfShorter(ref long shortest, long link)
@@ -129,47 +180,59 @@ internal sealed class ShortestLinkSearch<TDistances>
         }
     }
 
-    private (int Closest, float Length) FindCloserThan(float limit, int item)
+    private void SearchBlock(ref LinkSearch search, int block)
     {
         ref var firstCoreDistance = ref MemoryMarshal.GetArrayDataReference(_coreDistances);
         ref var firstGroup = ref MemoryMarshal.GetArrayDataReference(_groups);
-        var width = Vector256<float>.Count;
-        var group = Vector256.Create(_groups[item]);
-        var shortestPossible = _shortestPossibleLengths[item];
-        var closest = Unknown;
-        var position = 0;
-        for (; position <= _groups.Length - width && limit > shortestPossible; position += width)
+        var group = _groups[search.Item];
+        var lengthBefore = search.Length;
+        var (position, end) = ItemBlocks.RangeOf(block, _groups.Length);
+        for (; position <= end - Vector256<float>.Count; position += Vector256<float>.Count)
         {
             var isDenseEnough = Vector256.LessThan(
                 Vector256.LoadUnsafe(ref firstCoreDistance, (nuint)position),
-                Vector256.Create(limit)).AsInt32();
-            var isInside = Vector256.Equals(Vector256.LoadUnsafe(ref firstGroup, (nuint)position), group);
+                Vector256.Create(search.Limit)).AsInt32();
+            var isInside = Vector256.Equals(
+                Vector256.LoadUnsafe(ref firstGroup, (nuint)position),
+                Vector256.Create(group));
             var candidates = Vector256.AndNot(isDenseEnough, isInside).ExtractMostSignificantBits();
             for (; candidates != 0; candidates &= candidates - 1)
             {
-                KeepIfCloser(item, position + BitOperations.TrailingZeroCount(candidates), ref closest, ref limit);
+                KeepIfCloser(ref search, position + BitOperations.TrailingZeroCount(candidates));
             }
         }
 
-        for (; position < _groups.Length && limit > shortestPossible; position++)
+        for (; position < end; position++)
         {
-            if (_groups[position] != _groups[item])
+            if (_groups[position] != group)
             {
-                KeepIfCloser(item, position, ref closest, ref limit);
+                KeepIfCloser(ref search, position);
             }
         }
 
-        return (closest, limit);
+        if (search.Length < lengthBefore)
+        {
+            ReplaceIfShorter(ref _shortestLinks[group], Pack(search.Length, search.Item));
+        }
     }
 
-    private void KeepIfCloser(int item, int other, ref int closest, ref float limit)
+    private void KeepIfCloser(ref LinkSearch search, int other)
     {
-        var coreDistance = Math.Max(_coreDistances[item], _coreDistances[other]);
-        var length = Math.Max(coreDistance, _distances.Between(item, other));
-        if (length < limit)
+        var coreDistance = Math.Max(_coreDistances[search.Item], _coreDistances[other]);
+        var length = Math.Max(coreDistance, _distances.Between(search.Item, other));
+        if (length < search.Limit)
         {
-            closest = other;
-            limit = length;
+            search.Closest = other;
+            search.Length = length;
+            search.Limit = length;
         }
+    }
+
+    private struct LinkSearch(int item)
+    {
+        public readonly int Item = item;
+        public int Closest = Unknown;
+        public float Length = float.PositiveInfinity;
+        public float Limit = float.PositiveInfinity;
     }
 }
