@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>HDBSCAN clustering for large data sets: it finds the number of clusters and the outliers, with any distance function and little memory.</Description>
+    <PackageTags>clustering;hdbscan;dbscan;density-based;outliers;machine-learning;unsupervised-learning</PackageTags>
+  </PropertyGroup>
+</Project>

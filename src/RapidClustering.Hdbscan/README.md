@@ -1,0 +1,85 @@
+# RapidClustering.Hdbscan
+
+HDBSCAN clustering for .NET, written in C#, with SIMD distances, several threads and little memory.
+
+HDBSCAN finds the groups of items that are close to each other. You do not choose the number of clusters, and the items that belong to no group are left out instead of being forced into one.
+
+## Install
+
+You need .NET 10 or later.
+
+```sh
+dotnet add package RapidClustering.Hdbscan
+```
+
+## Usage
+
+```csharp
+using RapidClustering;
+
+float[][] vectors = [[1, 1], [1, 2], [2, 1], [50, 50], [50, 51], [51, 50], [200, 0]];
+
+var result = Hdbscan.Cluster(vectors, minClusterSize: 3);
+
+for (var i = 0; i < vectors.Length; i++)
+{
+    var cluster = result.Assignments[i];
+    var group = cluster == HdbscanResult.Noise ? "no group" : $"group {cluster}";
+    Console.WriteLine($"({string.Join(", ", vectors[i])}) is in {group}");
+}
+```
+
+Vectors are compared with the Euclidean distance, computed with 32-bit numbers and SIMD instructions.
+
+### Any other item
+
+The items can be of any type if you pass a distance function:
+
+```csharp
+double[] prices = [10, 11, 12, 50, 52, 53, 200];
+
+var result = Hdbscan.Cluster(prices, minClusterSize: 3, (a, b) => Math.Abs(a - b));
+```
+
+The distance must be symmetric, between 0 and the largest `float`, and does not have to respect the triangle inequality. An invalid distance throws an exception.
+
+## Minimum cluster size
+
+`minClusterSize` is the smallest group that you want to call a cluster. A group with fewer items is left out. It is the only setting that you have to choose: a larger value gives fewer and larger clusters.
+
+## Result
+
+| Property | Meaning |
+|---|---|
+| `Assignments` | For each item, the number of its cluster, or `HdbscanResult.Noise` (-1) if it is in no cluster |
+| `ClusterCount` | The number of clusters |
+
+Clusters are numbered in the order of their first item. There is no random draw, and the order of the items does not change the groups.
+
+The whole data set is never returned as a single cluster. If nothing separates the items into at least two groups, they are all left out.
+
+## Options
+
+Pass an `HdbscanOptions` as the last argument.
+
+| Option | Default | Meaning |
+|---|---|---|
+| `MinSamples` | The minimum cluster size | Number of items, including the item itself, that must be close to an item for it to be in a dense area. A larger number leaves more items out |
+| `MaxDegreeOfParallelism` | `1` | Maximum number of threads. `-1` uses every processor |
+
+With more than one thread, your distance function is called from several threads at once, so it must support that. The result does not depend on the number of threads. A run uses at most one thread for every 64 items, and 256 threads.
+
+## Time and memory
+
+The distances are computed when they are needed and never stored, so the memory is proportional to the number of items. The time is proportional to its square: twice as many items take about four times longer.
+
+[The benchmarks](https://github.com/ThobiasBonnard/RapidClustering/blob/main/benchmarks/README.md#hdbscan) compare this package with `HdbscanSharp` and scikit-learn.
+
+## Equal distances
+
+Items at exactly the same distance are separated at the same time, as in the definition of the algorithm. Some implementations separate them one after the other, so their result changes with the order of the items. On the same data, a few items can then be in another cluster, and sometimes a small cluster appears or disappears.
+
+## Papers
+
+- R. J. G. B. Campello, D. Moulavi, J. Sander, [Density-Based Clustering Based on Hierarchical Density Estimates](https://doi.org/10.1007/978-3-642-37456-2_14), 2013: the algorithm
+- L. McInnes, J. Healy, [Accelerated Hierarchical Density Based Clustering](https://arxiv.org/abs/1705.07321), 2017: the definitions used here, and the search for the shortest link of every group at once
