@@ -19,7 +19,7 @@ Each algorithm has its own NuGet package, so you only install what you use. They
 
 ## Benchmarks
 
-[The benchmarks](benchmarks/README.md) compare the packages with Python on time, memory and quality, including the cases where RapidClustering is slower or less accurate.
+[The benchmarks](benchmarks/README.md) compare the packages with Python on time, memory and quality, including the cases where RapidClustering is less accurate or gains little.
 
 ## Build
 

@@ -30,6 +30,25 @@ for (var i = 0; i < prices.Length; i++)
 
 The items can be of any type. The distance must be symmetric, between 0 and the largest `float`, and does not have to respect the triangle inequality. An invalid distance throws an exception.
 
+### Vectors
+
+`VectorDistance` has distances for `float[]` vectors, computed with SIMD instructions:
+
+```csharp
+float[][] vectors = [[0, 0], [0, 1], [50, 50], [50, 51]];
+
+var options = new KMedoidsOptions { MaxDegreeOfParallelism = -1 };
+var result = KMedoids.Cluster(vectors, 2, VectorDistance.Euclidean, options);
+```
+
+| Distance | Meaning |
+|---|---|
+| `Euclidean` | Square root of the sum of the squared differences |
+| `SquaredEuclidean` | Sum of the squared differences |
+| `Manhattan` | Sum of the absolute differences |
+
+They compute with 32-bit numbers. The relative difference with a 64-bit computation is less than 0.001% for vectors of up to 10,000 values.
+
 ## Result
 
 | Property | Meaning |
@@ -48,6 +67,15 @@ Pass a `KMedoidsOptions` as the last argument.
 | `SampleSize` | `100 × ln(clusters × items)` | Number of items that every item is compared to. Larger is more accurate, but takes more time and memory |
 | `MemoryBudgetInBytes` | No limit | Maximum number of bytes that a run may allocate. The sample shrinks to fit in it |
 | `MaxPasses` | `100` | Maximum number of times that the search goes through all items |
+| `MaxDegreeOfParallelism` | `1` | Maximum number of threads. `-1` uses every processor |
+
+## Parallelism
+
+By default, a run stays on the calling thread. With a larger `MaxDegreeOfParallelism`, several threads compute the distances and search for better medoids:
+
+- Your distance function is then called from several threads at once, so it must support that. The functions of `VectorDistance` do.
+- The result does not depend on the number of threads.
+- A run uses at most one thread for every 64 items, and 256 threads.
 
 ## Memory
 
@@ -62,7 +90,7 @@ var options = new KMedoidsOptions { MemoryBudgetInBytes = 256_000_000 };
 var result = KMedoids.Cluster(items, 20, distance, options);
 ```
 
-The run then uses the largest sample that fits, up to the default size, or up to `SampleSize` if you set it. The budget covers the distances, the working arrays and the result. It does not cover your items, or what your distance function allocates.
+The run then uses the largest sample that fits, up to the default size, or up to `SampleSize` if you set it. The budget covers the distances, the working arrays and the result. It does not cover your items, the stacks of the threads, or what your distance function allocates.
 
 If the budget is too small for a useful sample of 40 + 2 × clusters items, an exception gives the smallest budget that works, before any distance is computed.
 
