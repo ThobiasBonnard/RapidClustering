@@ -10,6 +10,10 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Content Include="References/*.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="../../src/RapidClustering.KMedoids/RapidClustering.KMedoids.csproj" />
   </ItemGroup>
 </Project>

@@ -9,3 +9,5 @@ BenchmarkDotNet.Artifacts/
 *.nupkg
 *.snupkg
 *.user
+.venv/
+__pycache__/
