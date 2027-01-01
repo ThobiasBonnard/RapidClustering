@@ -21,6 +21,10 @@ Each algorithm has its own NuGet package, so you only install what you use. They
 
 [The benchmarks](benchmarks/README.md) compare the packages with Python on time, memory and quality, including the cases where RapidClustering is less accurate or gains little.
 
+## Sample
+
+[NBA player archetypes](samples/NbaArchetypes/README.md) groups players by playing style, and shows the real player who represents each style.
+
 ## Build
 
 You need the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0).
@@ -36,4 +40,4 @@ See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE), except the data file of the NBA sample, which is under [CC BY-SA 4.0](samples/NbaArchetypes/README.md#data).
