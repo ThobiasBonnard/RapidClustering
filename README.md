@@ -11,7 +11,7 @@ Clustering algorithms for .NET, written in C#, for data sets that are too large 
 
 ## Packages
 
-Each algorithm has its own NuGet package, so you only install what you use. They all share the `RapidClustering` namespace.
+Each algorithm has its own NuGet package, so you only install what you use. They all share the `RapidClustering` namespace and the same version number.
 
 | Package | Algorithm | NuGet |
 |---|---|---|

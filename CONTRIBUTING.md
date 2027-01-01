@@ -31,7 +31,7 @@ CI runs the same commands in a job named `build`, which must pass before a merge
 - Each algorithm has its own project in `src/`, its own test project in `tests/` and its own NuGet package, named `RapidClustering.<Algorithm>`.
 - Public types are in the `RapidClustering` namespace.
 - Code is shared between packages only once two of them need it. It goes in `src/Shared/`, is compiled into each package, and has no public type.
-- The maintainer publishes a package by pushing a tag with its name and version, such as `RapidClustering.KMedoids-v0.1.0`. The workflow publishes that package alone, then creates a GitHub release with its notes.
+- Every package has the same version number, even when only one of them changed. The maintainer publishes them all by pushing a tag with the version, such as `v0.3.0`. The workflow publishes every package of `src/`, then creates a GitHub release with its notes.
 
 ## Workflow
 
