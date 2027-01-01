@@ -6,5 +6,7 @@ public sealed class KMedoidsOptions
 
     public int? SampleSize { get; init; }
 
+    public long? MemoryBudgetInBytes { get; init; }
+
     public int MaxPasses { get; init; } = 100;
 }

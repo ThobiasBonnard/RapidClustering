@@ -16,7 +16,7 @@ public static class KMedoids
 
         var random = new Random(options.Seed);
         var itemDistances = new ItemDistances<T>(items, distance);
-        var sampleSize = SampleSizing.Choose(items.Count, clusterCount, options.SampleSize);
+        var sampleSize = SampleSizing.Choose(items.Count, clusterCount, options);
         var sample = random.DrawDistinctIndices(items.Count, sampleSize);
         var sampledDistances = SampledDistances.Measure(itemDistances, sample);
         var medoids = FindMedoids(sampledDistances, clusterCount, options.MaxPasses, random);
