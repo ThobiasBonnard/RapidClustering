@@ -18,6 +18,8 @@ Each algorithm has its own NuGet package, so you only install what you use. They
 | [`RapidClustering.Hdbscan`](src/RapidClustering.Hdbscan/README.md) | HDBSCAN: finds the number of clusters and the outliers | [![NuGet](https://img.shields.io/nuget/v/RapidClustering.Hdbscan)](https://www.nuget.org/packages/RapidClustering.Hdbscan) |
 | [`RapidClustering.KMedoids`](src/RapidClustering.KMedoids/README.md) | k-medoids with bounded memory | [![NuGet](https://img.shields.io/nuget/v/RapidClustering.KMedoids)](https://www.nuget.org/packages/RapidClustering.KMedoids) |
 
+They need [`RapidClustering.Core`](src/RapidClustering.Core/README.md), which has fast distances between vectors. NuGet installs it with them. Update all the packages together: they only work with the same version of `RapidClustering.Core`.
+
 ## Benchmarks
 
 [The benchmarks](benchmarks/README.md) compare the packages with other libraries on time, memory and quality, including the cases where RapidClustering is less accurate or gains little.

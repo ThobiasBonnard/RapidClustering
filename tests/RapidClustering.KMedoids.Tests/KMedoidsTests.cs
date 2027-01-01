@@ -23,6 +23,17 @@ public class KMedoidsTests
     private static double TotalDistance(Point[] points, IReadOnlyList<int> medoids) =>
         points.Sum(point => medoids.Min(medoid => Euclidean(point, points[medoid])));
 
+    [Fact]
+    public void WorksWithTheDistancesOfCore()
+    {
+        float[][] vectors = [[0, 0], [0, 1], [1, 0], [50, 50], [50, 51], [51, 50]];
+
+        var result = KMedoids.Cluster(vectors, 2, VectorDistance.Euclidean);
+
+        Assert.Equal(4, result.TotalDistance);
+        Assert.Equal([0, 3], result.Medoids.Order());
+    }
+
     [Theory]
     [InlineData(null)]
     [InlineData(20)]

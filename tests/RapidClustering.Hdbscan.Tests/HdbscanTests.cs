@@ -48,6 +48,21 @@ public class HdbscanTests
     }
 
     [Fact]
+    public void WorksWithTheDistancesOfCore()
+    {
+        var vectors = RandomVectors.Create(9, 400, 20, 5);
+
+        var fromCore = Hdbscan.Cluster(vectors, 10, VectorDistance.Manhattan);
+        var fromFunction = Hdbscan.Cluster(vectors, 10, Distances.Manhattan);
+
+        Assert.True(fromCore.ClusterCount > 1);
+        Assert.Equal(fromFunction.Assignments, fromCore.Assignments);
+        Assert.Equal(
+            Hdbscan.Cluster(vectors, 10).Assignments,
+            Hdbscan.Cluster(vectors, 10, VectorDistance.Euclidean).Assignments);
+    }
+
+    [Fact]
     public void WorksWithoutTheTriangleInequality()
     {
         var result = Hdbscan.Cluster(TwoGroupsAndAnOutlier, 3, (a, b) => (a - b) * (a - b));

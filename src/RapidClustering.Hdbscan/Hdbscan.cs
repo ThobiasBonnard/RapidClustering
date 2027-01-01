@@ -31,7 +31,7 @@ public static class Hdbscan
     }
 
     /// <summary>
-    /// Groups items with a distance function.
+    /// Groups items with a distance function. <see cref="VectorDistance"/> has fast distances for vectors.
     /// </summary>
     /// <typeparam name="T">The type of the items. It can be any type.</typeparam>
     /// <param name="items">The items to group.</param>

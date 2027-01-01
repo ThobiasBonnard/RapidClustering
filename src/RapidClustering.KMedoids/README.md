@@ -41,13 +41,7 @@ var options = new KMedoidsOptions { MaxDegreeOfParallelism = -1 };
 var result = KMedoids.Cluster(vectors, 2, VectorDistance.Euclidean, options);
 ```
 
-| Distance | Meaning |
-|---|---|
-| `Euclidean` | Square root of the sum of the squared differences |
-| `SquaredEuclidean` | Sum of the squared differences |
-| `Manhattan` | Sum of the absolute differences |
-
-They compute with 32-bit numbers. The relative difference with a 64-bit computation is less than 0.001% for vectors of up to 10,000 values.
+The other distances are in the README of [`RapidClustering.Core`](https://github.com/ThobiasBonnard/RapidClustering/blob/main/src/RapidClustering.Core/README.md), which is installed with this package.
 
 ### Samples
 
