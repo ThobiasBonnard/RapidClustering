@@ -7,7 +7,7 @@ from sklearn.cluster import HDBSCAN
 
 from benchmark import GIGABYTE, RUNS, WARM_UP_DATA_SET, read_items, spread
 
-DATA_SETS = ["groups-5000", "groups-20000", "covertype-20000"]
+DATA_SETS = ["groups-5000", "groups-20000", "covertype-20000", "scattered-20000"]
 MIN_CLUSTER_SIZE = 25
 
 
