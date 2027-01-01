@@ -11,3 +11,4 @@ BenchmarkDotNet.Artifacts/
 *.user
 .venv/
 __pycache__/
+benchmarks/data/
