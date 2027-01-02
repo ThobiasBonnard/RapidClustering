@@ -20,6 +20,21 @@ Each algorithm has its own NuGet package, so you only install what you use. They
 
 They need [`RapidClustering.Core`](src/RapidClustering.Core/README.md), which has fast distances between vectors. NuGet installs it with them. Update all the packages together: they only work with the same version of `RapidClustering.Core`.
 
+## Example
+
+Pass your own items and the numbers that describe them. The result has the same items, in groups:
+
+```csharp
+using RapidClustering;
+
+var result = Hdbscan.Cluster(customers, minClusterSize: 20, customer => [customer.Age, customer.Orders]);
+
+foreach (var cluster in result.Clusters)
+{
+    Console.WriteLine($"{cluster.Items.Count} customers, such as {cluster.Items[0].Name}");
+}
+```
+
 ## Benchmarks
 
 [The benchmarks](benchmarks/README.md) compare the packages with other libraries on time, memory and quality, including the cases where RapidClustering is less accurate or gains little.

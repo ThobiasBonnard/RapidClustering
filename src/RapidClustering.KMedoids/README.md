@@ -14,34 +14,69 @@ dotnet add package RapidClustering.KMedoids
 
 ## Usage
 
+Pass your items, the number of groups and the numbers that describe an item:
+
 ```csharp
 using RapidClustering;
 
-double[] prices = [10, 11, 12, 50, 52, 53, 200, 210];
+Customer[] customers =
+[
+    new("Ana", 24, 3), new("Ben", 26, 4), new("Chloe", 25, 2),
+    new("David", 61, 30), new("Emma", 63, 28), new("Farid", 60, 31),
+];
 
-var result = KMedoids.Cluster(prices, 3, (a, b) => Math.Abs(a - b));
+var result = KMedoids.Cluster(customers, 2, customer => [customer.Age, customer.Orders]);
 
-for (var i = 0; i < prices.Length; i++)
+foreach (var cluster in result.Clusters)
 {
-    var medoid = prices[result.Medoids[result.Assignments[i]]];
-    Console.WriteLine($"{prices[i]} is in the group of {medoid}");
+    Console.WriteLine($"{cluster.Items.Count} customers like {cluster.Medoid.Name}");
 }
+
+record Customer(string Name, int Age, int Orders);
 ```
 
-The items can be of any type. The distance must be symmetric, between 0 and the largest `float`, and does not have to respect the triangle inequality. An invalid distance throws an exception.
+It prints:
+
+```text
+3 customers like Ana
+3 customers like David
+```
+
+The items can be of any type, in an array, a list or a LINQ query. They are compared with the Euclidean distance, so a number with large values counts more than the others.
 
 ### Vectors
 
-`VectorDistance` has distances for `float[]` vectors, computed with SIMD instructions:
+If your items already have a vector, such as the embedding of a text, pass it directly. You can also pass vectors without items. Any type of number works, and `float` uses the least memory.
+
+```csharp
+var result = KMedoids.Cluster(documents, 20, document => document.Embedding);
+```
+
+```csharp
+double[][] vectors = [[0, 0], [0, 1], [50, 50], [50, 51]];
+
+var result = KMedoids.Cluster(vectors, 2);
+```
+
+### Any other distance
+
+Pass a function that compares two items:
+
+```csharp
+string[] words = ["cat", "car", "elephant", "elegant"];
+
+var result = KMedoids.Cluster(words, 2, (a, b) => Math.Abs(a.Length - b.Length));
+```
+
+[`VectorDistance`](https://github.com/ThobiasBonnard/RapidClustering/blob/main/src/RapidClustering.Core/README.md) has other distances between `float[]` vectors:
 
 ```csharp
 float[][] vectors = [[0, 0], [0, 1], [50, 50], [50, 51]];
 
-var options = new KMedoidsOptions { MaxDegreeOfParallelism = -1 };
-var result = KMedoids.Cluster(vectors, 2, VectorDistance.Euclidean, options);
+var result = KMedoids.Cluster(vectors, 2, VectorDistance.Manhattan);
 ```
 
-The other distances are in the README of [`RapidClustering.Core`](https://github.com/ThobiasBonnard/RapidClustering/blob/main/src/RapidClustering.Core/README.md), which is installed with this package.
+The distance must be symmetric, between 0 and the largest `float`, and does not have to respect the triangle inequality. An invalid distance throws an exception.
 
 ### Samples
 
@@ -52,6 +87,7 @@ The other distances are in the README of [`RapidClustering.Core`](https://github
 
 | Property | Meaning |
 |---|---|
+| `Clusters` | The clusters, each with its `Medoid` and its `Items` |
 | `Medoids` | For each cluster, the index of the item that represents it |
 | `Assignments` | For each item, the index of its cluster in `Medoids` |
 | `TotalDistance` | Sum of the distances between each item and its medoid |
@@ -89,7 +125,7 @@ var options = new KMedoidsOptions { MemoryBudgetInBytes = 256_000_000 };
 var result = KMedoids.Cluster(items, 20, distance, options);
 ```
 
-The run then uses the largest sample that fits, up to the default size, or up to `SampleSize` if you set it. The budget covers the distances, the working arrays and the result. It does not cover your items, the stacks of the threads, or what your distance function allocates.
+The run then uses the largest sample that fits, up to the default size, or up to `SampleSize` if you set it. The budget covers the distances, the vectors made from your items, the working arrays and the result. It does not cover your items, which are first copied if they are not in an array or a list, the stacks of the threads, or what your functions allocate.
 
 If the budget is too small for a useful sample of 40 + 2 × clusters items, an exception gives the smallest budget that works, before any distance is computed.
 

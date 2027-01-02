@@ -53,6 +53,23 @@ public class MemoryBudgetTests
         Assert.InRange(allocated, budget * 0.9, budget);
     }
 
+    [Theory]
+    [InlineData(1_000, 5, 3, 600_000)]
+    [InlineData(5_000, 20, 64, 6_000_000)]
+    [InlineData(5_000, 500, 5, 24_000_000)]
+    public void CountsTheVectorsMadeFromTheItems(int itemCount, int clusterCount, int length, long budget)
+    {
+        var items = RandomNumbers(itemCount).Select(number => Enumerable.Repeat(number, length).ToArray()).ToArray();
+        var options = new KMedoidsOptions { MemoryBudgetInBytes = budget };
+        KMedoids.Cluster(items, clusterCount, item => item, options);
+
+        var before = GC.GetAllocatedBytesForCurrentThread();
+        KMedoids.Cluster(items, clusterCount, item => item, options);
+        var allocated = GC.GetAllocatedBytesForCurrentThread() - before;
+
+        Assert.InRange(allocated, budget * 0.9, budget);
+    }
+
     [Fact]
     public void ClustersOneHundredThousandItemsWithin256Megabytes()
     {

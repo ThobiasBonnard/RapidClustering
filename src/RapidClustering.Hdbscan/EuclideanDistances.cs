@@ -23,12 +23,7 @@ internal readonly struct EuclideanDistances : IIndexedDistances
 
     public static EuclideanDistances Create(IReadOnlyList<float[]> vectors)
     {
-        var length = vectors.Count == 0 ? 0 : vectors[0]?.Length ?? 0;
-        for (var index = 0; index < vectors.Count; index++)
-        {
-            ThrowIfInvalid(vectors[index], index, length);
-        }
-
+        var length = vectors.Count == 0 ? 0 : vectors[0].Length;
         var order = length == 0 ? [.. Enumerable.Range(0, vectors.Count)] : NearbyVectorsOrder.Find(vectors);
         var width = Vector256<float>.Count;
         var paddedLength = (length + width - 1) / width * width;
@@ -52,30 +47,6 @@ internal readonly struct EuclideanDistances : IIndexedDistances
 
     public float SmallestPossibleBetweenBlocks(int firstBlock, int secondBlock) =>
         _boxes.SmallestDistanceBetween(firstBlock, secondBlock);
-
-    private static void ThrowIfInvalid(float[]? vector, int index, int length)
-    {
-        if (vector is null)
-        {
-            throw new ArgumentException($"Vector {index} is null.", "vectors");
-        }
-
-        if (vector.Length != length)
-        {
-            throw new ArgumentException(
-                $"The vectors must have the same length, but vector 0 has {length} values and vector {index} has " +
-                $"{vector.Length}.",
-                "vectors");
-        }
-
-        foreach (var value in vector)
-        {
-            if (!float.IsFinite(value))
-            {
-                throw new ArgumentException($"Vector {index} has a value that is not finite: {value}.", "vectors");
-            }
-        }
-    }
 
     private ReadOnlySpan<float> ValuesOf(int index) => _values.AsSpan(index * _paddedLength, _paddedLength);
 }
