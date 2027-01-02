@@ -129,9 +129,11 @@ The score is a guide, not a proof. On 120 generated data sets, it found the real
 |---|---|
 | `Clusters` | The clusters, each with its `Medoid` and its `Items` |
 | `Medoids` | For each cluster, the index of the item that represents it |
-| `Assignments` | For each item, the index of its cluster in `Medoids` |
+| `Assignments` | For each item, the number of its cluster, which is its position in `Clusters` and `Medoids` |
 | `TotalDistance` | Sum of the distances between each item and its medoid |
 | `MedoidSilhouette` | How well the clusters are separated, from 0 to 1. With one cluster, it is 0 |
+
+Clusters are numbered in the order of their first item, so two runs that choose the same medoids give the same result, whatever the seed. An item at the same distance from two medoids goes to the one that comes first in the data.
 
 ## Options
 

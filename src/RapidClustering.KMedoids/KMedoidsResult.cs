@@ -18,12 +18,12 @@ public abstract class KMedoidsResult
     }
 
     /// <summary>
-    /// For each cluster, the index of the item that represents it.
+    /// For each cluster, the index of the item that represents it. Clusters are in the order of their first item.
     /// </summary>
     public IReadOnlyList<int> Medoids { get; }
 
     /// <summary>
-    /// For each item, the index of its cluster in <see cref="Medoids"/>.
+    /// For each item, the number of its cluster, which is its position in <see cref="Medoids"/>.
     /// </summary>
     public IReadOnlyList<int> Assignments { get; }
 
