@@ -110,8 +110,8 @@ public class ItemsTests
         var fromVectors = Assert.Throws<ArgumentException>(
             "vectors", () => Hdbscan.Cluster(items.Select(item => new[] { item }), 2));
 
-        Assert.StartsWith($"Item 2 has the value {invalid}.", fromFeatures.Message);
-        Assert.StartsWith($"Item 2 has the value {invalid}.", fromVectors.Message);
+        Assert.StartsWith($"The vector of item 2 has the value {invalid}.", fromFeatures.Message);
+        Assert.StartsWith($"The vector of item 2 has the value {invalid}.", fromVectors.Message);
     }
 
     [Fact]

@@ -69,6 +69,17 @@ double[][] vectors = [[0, 0], [0, 1], [50, 50], [50, 51]];
 var result = KMedoids.Cluster(vectors, 2);
 ```
 
+### New items
+
+`FindCluster` puts a new item in one of the groups, without running the clustering again:
+
+```csharp
+var cluster = result.FindCluster(new Customer("Hugo", 27, 5));
+Console.WriteLine($"Hugo is like {cluster.Medoid.Name}");
+```
+
+With the first example, it prints `Hugo is like Ana`. The new item is compared to the medoids with the same numbers, scale and distance as the others. The groups do not change.
+
 ### Any other distance
 
 Pass a function that compares two items:

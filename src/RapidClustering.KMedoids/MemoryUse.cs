@@ -45,7 +45,7 @@ internal readonly record struct MemoryUse(
         BytesPerClusterToHoldMedoids
         + BytesPerClusterToCostRemoval
         + BytesPerClusterToGroupItems
-        + (2 * BytesPerComparedItem)
+        + (3 * BytesPerComparedItem)
         + BytesPerGroupedItem;
 
     private long BytesPerWorkerWithBuffer => BytesPerWorker + (ClusterCount * BytesPerClusterAndWorkerToCompareSwaps);

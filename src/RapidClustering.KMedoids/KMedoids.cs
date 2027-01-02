@@ -156,19 +156,27 @@ public static class KMedoids
         options ??= new KMedoidsOptions();
         ItemVectors.ThrowIfScaledWithoutFeatures(options.ScaleFeatures);
         var itemList = items.ToReadOnlyList();
-        return Run(itemList, itemList, distance, clusterCount, options, 0);
+        return Run(itemList, itemList, item => item, distance, clusterCount, options, 0);
     }
 
     private static KMedoidsResult<T> Run<T>(
         IReadOnlyList<T> items,
-        ItemVectors vectors,
+        ItemVectors<T> vectors,
         int clusterCount,
         KMedoidsOptions options) =>
-        Run(items, vectors.Values, EuclideanUpToLargestFloat, clusterCount, options, vectors.AllocatedBytes);
+        Run(
+            items,
+            vectors.Values,
+            vectors.Measure,
+            EuclideanUpToLargestFloat,
+            clusterCount,
+            options,
+            vectors.AllocatedBytes);
 
     private static KMedoidsResult<T> Run<T, TCompared>(
         IReadOnlyList<T> items,
         IReadOnlyList<TCompared> comparedItems,
+        Func<T, TCompared> prepare,
         Func<TCompared, TCompared, double> distance,
         int clusterCount,
         KMedoidsOptions options,
@@ -188,7 +196,10 @@ public static class KMedoids
         var search = new RepeatedSearch<TCompared>(
             itemDistances, clusterCount, sampleSize, options.MaxPasses, random, team);
         var best = search.FindBest(options.Attempts);
-        return new KMedoidsResult<T>(items, best.Medoids, best.Assignments, best.TotalDistance, best.Silhouette);
+        var finder = new MedoidFinder<T, TCompared>(
+            [.. best.Medoids.Select(medoid => comparedItems[medoid])], prepare, distance);
+        return new KMedoidsResult<T>(
+            items, best.Medoids, best.Assignments, best.TotalDistance, best.Silhouette, finder.FindNearest);
     }
 
     private static double EuclideanUpToLargestFloat(float[] a, float[] b) =>
