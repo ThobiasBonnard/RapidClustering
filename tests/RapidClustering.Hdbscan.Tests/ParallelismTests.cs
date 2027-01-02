@@ -46,5 +46,6 @@ public class ParallelismTests
 
         Assert.True(expected.ClusterCount > 1);
         Assert.Equal(expected.Assignments, actual.Assignments);
+        Assert.Equal(expected.OutlierScores, actual.OutlierScores);
     }
 }

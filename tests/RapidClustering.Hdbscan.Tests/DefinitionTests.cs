@@ -15,7 +15,7 @@ public class DefinitionTests
 
         var result = Hdbscan.Cluster(vectors, size, new HdbscanOptions { MinSamples = samples });
 
-        Assert.Equal(HdbscanDefinition.Cluster(vectors, size, samples, Distances.Euclidean), result.Assignments);
+        AssertSame(HdbscanDefinition.Cluster(vectors, size, samples, Distances.Euclidean), result);
     }
 
     [Theory]
@@ -28,7 +28,7 @@ public class DefinitionTests
         var result = Hdbscan.Cluster(
             vectors, size, Distances.Manhattan, new HdbscanOptions { MinSamples = samples });
 
-        Assert.Equal(HdbscanDefinition.Cluster(vectors, size, samples, Distances.Manhattan), result.Assignments);
+        AssertSame(HdbscanDefinition.Cluster(vectors, size, samples, Distances.Manhattan), result);
     }
 
     [Fact]
@@ -41,8 +41,14 @@ public class DefinitionTests
 
             var result = Hdbscan.Cluster(vectors, size, new HdbscanOptions { MinSamples = samples });
 
-            Assert.Equal(HdbscanDefinition.Cluster(vectors, size, samples, Distances.Euclidean), result.Assignments);
+            AssertSame(HdbscanDefinition.Cluster(vectors, size, samples, Distances.Euclidean), result);
         }
+    }
+
+    private static void AssertSame((int[] Assignments, double[] OutlierScores) expected, HdbscanResult result)
+    {
+        Assert.Equal(expected.Assignments, result.Assignments);
+        Assert.Equal(expected.OutlierScores, result.OutlierScores, (a, b) => Math.Abs(a - b) < 1e-6);
     }
 
     private static (int MinClusterSize, int MinSamples) PickSettings(int seed) =>

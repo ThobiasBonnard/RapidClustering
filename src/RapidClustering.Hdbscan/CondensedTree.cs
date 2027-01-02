@@ -16,11 +16,14 @@ internal sealed class CondensedTree
         _hierarchy = hierarchy;
         _minClusterSize = minClusterSize;
         LastClusters = new int[hierarchy.ItemCount];
+        LeavingDistances = new float[hierarchy.ItemCount];
     }
 
     public int ClusterCount => _parents.Count;
 
     public int[] LastClusters { get; }
+
+    public float[] LeavingDistances { get; }
 
     public static CondensedTree Build(MergeHierarchy hierarchy, int minClusterSize)
     {
@@ -60,7 +63,7 @@ internal sealed class CondensedTree
             if (!IsLargeEnough(part))
             {
                 CountLeaving(part, cluster, density);
-                LeaveAfter(part, cluster);
+                LeaveAfter(part, cluster, _hierarchy.DistanceOf(node));
             }
             else if (isTrueSplit)
             {
@@ -79,13 +82,14 @@ internal sealed class CondensedTree
     private void CountLeaving(int node, int cluster, double density) =>
         _stabilities[cluster] += _hierarchy.SizeOf(node) * (density - _birthDensities[cluster]);
 
-    private void LeaveAfter(int node, int cluster)
+    private void LeaveAfter(int node, int cluster, float distance)
     {
         var items = new List<int>(_hierarchy.SizeOf(node));
         _hierarchy.AddPartsBelow(node, float.NegativeInfinity, _pendingNodes, items);
         foreach (var item in items)
         {
             LastClusters[item] = cluster;
+            LeavingDistances[item] = distance;
         }
     }
 }

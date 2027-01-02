@@ -1,7 +1,7 @@
 namespace RapidClustering;
 
 /// <summary>
-/// The clusters found by <see cref="Hdbscan"/>, as the number of the cluster of each item.
+/// The clusters found by <see cref="Hdbscan"/>, as the number of the cluster and the outlier score of each item.
 /// </summary>
 public abstract class HdbscanResult
 {
@@ -10,10 +10,11 @@ public abstract class HdbscanResult
     /// </summary>
     public const int Noise = -1;
 
-    private protected HdbscanResult(int[] assignments, int clusterCount)
+    private protected HdbscanResult(int[] assignments, int clusterCount, double[] outlierScores)
     {
         Assignments = Array.AsReadOnly(assignments);
         ClusterCount = clusterCount;
+        OutlierScores = Array.AsReadOnly(outlierScores);
     }
 
     /// <summary>
@@ -25,6 +26,13 @@ public abstract class HdbscanResult
     /// The number of clusters.
     /// </summary>
     public int ClusterCount { get; }
+
+    /// <summary>
+    /// For each item, how unusual it is compared with the items around it, from 0 to 1. The score is 0 in the densest
+    /// part of a group, and close to 1 for an item that is far from the group next to it. Every score is 0 when there
+    /// are fewer items than the minimum cluster size.
+    /// </summary>
+    public IReadOnlyList<double> OutlierScores { get; }
 }
 
 /// <summary>
@@ -33,8 +41,8 @@ public abstract class HdbscanResult
 /// <typeparam name="T">The type of the items.</typeparam>
 public sealed class HdbscanResult<T> : HdbscanResult
 {
-    internal HdbscanResult(IReadOnlyList<T> items, int[] assignments, int clusterCount)
-        : base(assignments, clusterCount)
+    internal HdbscanResult(IReadOnlyList<T> items, int[] assignments, int clusterCount, double[] outlierScores)
+        : base(assignments, clusterCount, outlierScores)
     {
         var groups = items.SplitByGroup(assignments, Noise, clusterCount + 1);
         Unclustered = Array.AsReadOnly(groups[0]);

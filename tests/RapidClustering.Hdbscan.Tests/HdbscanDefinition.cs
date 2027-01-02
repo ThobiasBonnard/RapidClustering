@@ -4,14 +4,20 @@ internal sealed class HdbscanDefinition
 {
     private readonly float[][] _reachability;
     private readonly int _minClusterSize;
+    private readonly double[] _outlierScores;
 
     private HdbscanDefinition(float[][] reachability, int minClusterSize)
     {
         _reachability = reachability;
         _minClusterSize = minClusterSize;
+        _outlierScores = new double[reachability.Length];
     }
 
-    public static int[] Cluster<T>(T[] items, int minClusterSize, int minSamples, Func<T, T, double> distance)
+    public static (int[] Assignments, double[] OutlierScores) Cluster<T>(
+        T[] items,
+        int minClusterSize,
+        int minSamples,
+        Func<T, T, double> distance)
     {
         var distances = items.Select(a => items.Select(b => (float)distance(a, b)).ToArray()).ToArray();
         var coreDistances = distances.Select(row => row.Order().ElementAt(minSamples - 1)).ToArray();
@@ -31,13 +37,14 @@ internal sealed class HdbscanDefinition
             }
         }
 
-        return assignments;
+        return (assignments, definition._outlierScores);
     }
 
     private FoundCluster FindCluster(int[] members, double birthDensity)
     {
         var remaining = members;
         var stability = 0.0;
+        var leavingDistances = new Dictionary<int, float>();
         while (true)
         {
             var distance = FindDistanceThatConnects(remaining);
@@ -45,6 +52,11 @@ internal sealed class HdbscanDefinition
             var largeParts = FindPartsCloserThan(distance, remaining)
                 .Where(part => part.Length >= _minClusterSize)
                 .ToArray();
+            foreach (var member in remaining.Except(largeParts.SelectMany(part => part)))
+            {
+                leavingDistances[member] = distance;
+            }
+
             if (largeParts.Length == 1)
             {
                 stability += (remaining.Length - largeParts[0].Length) * (density - birthDensity);
@@ -55,9 +67,19 @@ internal sealed class HdbscanDefinition
             stability += remaining.Length * (density - birthDensity);
             var children = largeParts.Select(part => FindCluster(part, density)).ToArray();
             var stabilityOfChildren = children.Sum(child => child.BestStability);
+            var endDistance = children.Select(child => child.EndDistance).Append(distance).Min();
+            foreach (var (member, leavingDistance) in leavingDistances)
+            {
+                _outlierScores[member] = leavingDistance == 0 ? 0 : 1 - ((double)endDistance / leavingDistance);
+            }
+
             return stability >= stabilityOfChildren
-                ? new FoundCluster(stability, [members], children)
-                : new FoundCluster(stabilityOfChildren, [.. children.SelectMany(child => child.MostStable)], children);
+                ? new FoundCluster(stability, [members], children, endDistance)
+                : new FoundCluster(
+                    stabilityOfChildren,
+                    [.. children.SelectMany(child => child.MostStable)],
+                    children,
+                    endDistance);
         }
     }
 
@@ -100,5 +122,9 @@ internal sealed class HdbscanDefinition
         return parts;
     }
 
-    private sealed record FoundCluster(double BestStability, int[][] MostStable, FoundCluster[] Children);
+    private sealed record FoundCluster(
+        double BestStability,
+        int[][] MostStable,
+        FoundCluster[] Children,
+        float EndDistance);
 }
