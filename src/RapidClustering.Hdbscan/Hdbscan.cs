@@ -142,7 +142,7 @@ public static class Hdbscan
 
     private static HdbscanResult<T> Run<T>(
         IReadOnlyList<T> items,
-        ItemVectors vectors,
+        ItemVectors<T> vectors,
         int minClusterSize,
         HdbscanOptions options) =>
         Run(items, EuclideanDistances.Create(vectors.Values), minClusterSize, options);

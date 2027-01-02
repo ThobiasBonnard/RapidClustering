@@ -48,14 +48,18 @@ public abstract class KMedoidsResult
 /// <typeparam name="T">The type of the items.</typeparam>
 public sealed class KMedoidsResult<T> : KMedoidsResult
 {
+    private readonly Func<T, int> _findNearestMedoid;
+
     internal KMedoidsResult(
         IReadOnlyList<T> items,
         int[] medoids,
         int[] assignments,
         double totalDistance,
-        double medoidSilhouette)
+        double medoidSilhouette,
+        Func<T, int> findNearestMedoid)
         : base(medoids, assignments, totalDistance, medoidSilhouette)
     {
+        _findNearestMedoid = findNearestMedoid;
         var groups = items.SplitByGroup(assignments, 0, medoids.Length);
         var clusters = new KMedoidsCluster<T>[medoids.Length];
         for (var cluster = 0; cluster < clusters.Length; cluster++)
@@ -70,4 +74,18 @@ public sealed class KMedoidsResult<T> : KMedoidsResult
     /// The clusters, in the same order as <see cref="KMedoidsResult.Medoids"/>.
     /// </summary>
     public IReadOnlyList<KMedoidsCluster<T>> Clusters { get; }
+
+    /// <summary>
+    /// Finds the cluster of an item that was not in the data set: the one with the nearest medoid.
+    /// </summary>
+    /// <remarks>
+    /// The item is compared in the same way as the others, and the clusters do not change.
+    /// It can be called from several threads at once if your functions support it.
+    /// </remarks>
+    /// <param name="item">The new item.</param>
+    /// <returns>The cluster whose medoid is the nearest to the item.</returns>
+    /// <exception cref="ArgumentException">
+    /// The vector of the item or its distance to a medoid is not valid.
+    /// </exception>
+    public KMedoidsCluster<T> FindCluster(T item) => Clusters[_findNearestMedoid(item)];
 }
