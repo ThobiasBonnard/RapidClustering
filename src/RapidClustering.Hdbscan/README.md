@@ -46,7 +46,18 @@ Group: David, Emma, Farid
 No group: Grace
 ```
 
-The items can be of any type, in an array, a list or a LINQ query. They are compared with the Euclidean distance, so a number with large values counts more than the others.
+The items can be of any type, in an array, a list or a LINQ query. They are compared with the Euclidean distance.
+
+### Numbers with different units
+
+An income goes up to tens of thousands and an age to about a hundred. Compared as they are, the income decides almost alone. Set `ScaleFeatures` to make them count the same:
+
+```csharp
+var options = new HdbscanOptions { ScaleFeatures = true };
+var result = Hdbscan.Cluster(customers, 20, customer => [customer.Age, customer.Income], options);
+```
+
+Each number is divided by its standard deviation over all the items. Leave the option off when the numbers already have the same unit, such as the coordinates of a point or the values of an embedding.
 
 ### Vectors
 
@@ -109,6 +120,7 @@ Pass an `HdbscanOptions` as the last argument.
 
 | Option | Default | Meaning |
 |---|---|---|
+| `ScaleFeatures` | `false` | Whether numbers with different units count the same. It cannot be used with a distance function |
 | `MinSamples` | The minimum cluster size | Number of items, including the item itself, that must be close to an item for it to be in a dense area. A larger number leaves more items out |
 | `MaxDegreeOfParallelism` | `1` | Maximum number of threads. `-1` uses every processor |
 

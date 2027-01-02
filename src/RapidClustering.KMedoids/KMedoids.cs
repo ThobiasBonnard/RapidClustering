@@ -80,8 +80,9 @@ public static class KMedoids
     {
         ArgumentNullException.ThrowIfNull(items);
         ArgumentNullException.ThrowIfNull(features);
+        options ??= new KMedoidsOptions();
         var itemList = items.ToReadOnlyList();
-        return Run(itemList, ItemVectors.Measure(itemList, features), clusterCount, options);
+        return Run(itemList, ItemVectors.Measure(itemList, features, options.ScaleFeatures), clusterCount, options);
     }
 
     /// <summary>
@@ -112,8 +113,10 @@ public static class KMedoids
         where TNumber : INumber<TNumber>
     {
         ArgumentNullException.ThrowIfNull(vectors);
+        options ??= new KMedoidsOptions();
         var vectorList = vectors.ToReadOnlyList();
-        return Run(vectorList, ItemVectors.Convert(vectorList, nameof(vectors)), clusterCount, options);
+        var converted = ItemVectors.Convert(vectorList, options.ScaleFeatures, nameof(vectors));
+        return Run(vectorList, converted, clusterCount, options);
     }
 
     /// <summary>
@@ -152,6 +155,8 @@ public static class KMedoids
     {
         ArgumentNullException.ThrowIfNull(items);
         ArgumentNullException.ThrowIfNull(distance);
+        options ??= new KMedoidsOptions();
+        ItemVectors.ThrowIfScaledWithoutFeatures(options.ScaleFeatures);
         var itemList = items.ToReadOnlyList();
         return Run(itemList, itemList, distance, clusterCount, options, 0);
     }
@@ -160,7 +165,7 @@ public static class KMedoids
         IReadOnlyList<T> items,
         ItemVectors vectors,
         int clusterCount,
-        KMedoidsOptions? options) =>
+        KMedoidsOptions options) =>
         Run(items, vectors.Values, EuclideanUpToLargestFloat, clusterCount, options, vectors.AllocatedBytes);
 
     private static KMedoidsResult<T> Run<T, TCompared>(
@@ -168,10 +173,9 @@ public static class KMedoids
         IReadOnlyList<TCompared> comparedItems,
         Func<TCompared, TCompared, double> distance,
         int clusterCount,
-        KMedoidsOptions? options,
+        KMedoidsOptions options,
         long allocatedBytes)
     {
-        options ??= new KMedoidsOptions();
         ThrowIfInvalidClusterCount(clusterCount, items.Count);
         ThrowIfInvalidMaxPasses(options.MaxPasses);
         var workerCount = WorkerTeam.ChooseSize(options.MaxDegreeOfParallelism, items.Count);

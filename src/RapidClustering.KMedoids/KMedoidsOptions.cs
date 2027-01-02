@@ -6,6 +6,16 @@ namespace RapidClustering;
 public sealed class KMedoidsOptions
 {
     /// <summary>
+    /// Whether each feature is divided by its standard deviation, so that they all count the same. The default is
+    /// <see langword="false"/>.
+    /// </summary>
+    /// <remarks>
+    /// Use it when the features have different units, such as an age and an income. A feature with the same value for
+    /// every item is ignored. It cannot be used with a distance function.
+    /// </remarks>
+    public bool ScaleFeatures { get; init; }
+
+    /// <summary>
     /// The seed of the random draws. The default is 0.
     /// </summary>
     /// <remarks>
