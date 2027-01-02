@@ -1,0 +1,967 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1008 910" role="img">
+<title>6 playing styles of 428 NBA players</title>
+<style>.surface { fill: #ffffff } .title { fill: #191919; font: 600 20px system-ui, sans-serif }
+.heading { fill: #191919; font: 600 14px system-ui, sans-serif } .note { fill: #666666; font: 12px system-ui, sans-serif }
+.label { fill: #191919; font: 12px system-ui, sans-serif; paint-order: stroke; stroke: #ffffff; stroke-width: 3px }
+.typical { font-weight: 700 } .axis { stroke: #d9d9d9 } .link { stroke: #8c8c8c } .other { fill: #dcdcdc } .player { fill: #257de0; stroke: #ffffff }
+@media (prefers-color-scheme: dark) {
+  .surface { fill: #191919 } .title, .heading { fill: #efefef } .note { fill: #9c9c9c }
+  .label { fill: #efefef; stroke: #191919 } .axis { stroke: #3d3d3d } .other { fill: #3a3a3a }
+  .player { fill: #338ced; stroke: #191919 }
+}</style>
+<rect class="surface" width="1008" height="910"/>
+<text class="title" x="24.0" y="32.0">6 playing styles of 428 NBA players</text>
+<text class="note" x="24.0" y="54.0">Each dot is a player. Higher: more points. To the left: more assists. To the right: more rebounds and blocks, and a better shooting percentage.</text>
+<defs><g id="everyone" class="other">
+<circle cx="206.0" cy="211.9" r="2.5"/>
+<circle cx="164.4" cy="203.1" r="2.5"/>
+<circle cx="229.8" cy="155.3" r="2.5"/>
+<circle cx="231.7" cy="183.0" r="2.5"/>
+<circle cx="224.4" cy="191.4" r="2.5"/>
+<circle cx="252.0" cy="174.1" r="2.5"/>
+<circle cx="394.6" cy="229.2" r="2.5"/>
+<circle cx="238.1" cy="196.1" r="2.5"/>
+<circle cx="166.9" cy="167.3" r="2.5"/>
+<circle cx="236.5" cy="201.1" r="2.5"/>
+<circle cx="192.8" cy="212.1" r="2.5"/>
+<circle cx="205.4" cy="181.1" r="2.5"/>
+<circle cx="308.6" cy="149.6" r="2.5"/>
+<circle cx="212.8" cy="192.2" r="2.5"/>
+<circle cx="185.6" cy="143.9" r="2.5"/>
+<circle cx="269.8" cy="207.1" r="2.5"/>
+<circle cx="201.1" cy="176.8" r="2.5"/>
+<circle cx="337.8" cy="216.4" r="2.5"/>
+<circle cx="26.2" cy="163.8" r="2.5"/>
+<circle cx="246.9" cy="171.9" r="2.5"/>
+<circle cx="180.8" cy="155.7" r="2.5"/>
+<circle cx="184.2" cy="173.2" r="2.5"/>
+<circle cx="306.8" cy="142.7" r="2.5"/>
+<circle cx="217.9" cy="88.8" r="2.5"/>
+<circle cx="332.2" cy="226.0" r="2.5"/>
+<circle cx="281.2" cy="183.4" r="2.5"/>
+<circle cx="246.6" cy="205.2" r="2.5"/>
+<circle cx="148.9" cy="128.8" r="2.5"/>
+<circle cx="181.6" cy="163.0" r="2.5"/>
+<circle cx="252.3" cy="141.9" r="2.5"/>
+<circle cx="224.1" cy="225.5" r="2.5"/>
+<circle cx="123.5" cy="206.7" r="2.5"/>
+<circle cx="203.4" cy="216.3" r="2.5"/>
+<circle cx="218.4" cy="151.8" r="2.5"/>
+<circle cx="229.3" cy="187.6" r="2.5"/>
+<circle cx="155.2" cy="190.1" r="2.5"/>
+<circle cx="270.2" cy="157.2" r="2.5"/>
+<circle cx="175.3" cy="198.5" r="2.5"/>
+<circle cx="139.9" cy="171.3" r="2.5"/>
+<circle cx="193.8" cy="185.0" r="2.5"/>
+<circle cx="306.6" cy="174.8" r="2.5"/>
+<circle cx="173.2" cy="178.2" r="2.5"/>
+<circle cx="213.7" cy="137.3" r="2.5"/>
+<circle cx="204.5" cy="130.4" r="2.5"/>
+<circle cx="130.4" cy="152.6" r="2.5"/>
+<circle cx="215.8" cy="139.5" r="2.5"/>
+<circle cx="158.2" cy="205.8" r="2.5"/>
+<circle cx="289.8" cy="202.3" r="2.5"/>
+<circle cx="227.5" cy="227.4" r="2.5"/>
+<circle cx="223.6" cy="200.7" r="2.5"/>
+<circle cx="112.7" cy="204.2" r="2.5"/>
+<circle cx="210.9" cy="180.8" r="2.5"/>
+<circle cx="165.9" cy="139.5" r="2.5"/>
+<circle cx="21.9" cy="119.8" r="2.5"/>
+<circle cx="152.0" cy="173.8" r="2.5"/>
+<circle cx="221.1" cy="228.5" r="2.5"/>
+<circle cx="216.5" cy="209.4" r="2.5"/>
+<circle cx="56.3" cy="182.8" r="2.5"/>
+<circle cx="151.3" cy="141.6" r="2.5"/>
+<circle cx="259.3" cy="167.4" r="2.5"/>
+<circle cx="227.0" cy="199.7" r="2.5"/>
+<circle cx="171.7" cy="202.1" r="2.5"/>
+<circle cx="257.2" cy="204.9" r="2.5"/>
+<circle cx="194.4" cy="220.5" r="2.5"/>
+<circle cx="222.5" cy="167.2" r="2.5"/>
+<circle cx="243.8" cy="192.3" r="2.5"/>
+<circle cx="320.3" cy="176.2" r="2.5"/>
+<circle cx="190.4" cy="203.8" r="2.5"/>
+<circle cx="376.5" cy="150.0" r="2.5"/>
+<circle cx="223.6" cy="192.3" r="2.5"/>
+<circle cx="220.9" cy="190.5" r="2.5"/>
+<circle cx="233.1" cy="204.9" r="2.5"/>
+<circle cx="364.5" cy="218.8" r="2.5"/>
+<circle cx="132.7" cy="126.5" r="2.5"/>
+<circle cx="223.6" cy="209.4" r="2.5"/>
+<circle cx="221.2" cy="182.7" r="2.5"/>
+<circle cx="121.0" cy="188.5" r="2.5"/>
+<circle cx="299.6" cy="201.7" r="2.5"/>
+<circle cx="156.3" cy="135.3" r="2.5"/>
+<circle cx="201.1" cy="140.2" r="2.5"/>
+<circle cx="215.3" cy="175.8" r="2.5"/>
+<circle cx="230.9" cy="162.9" r="2.5"/>
+<circle cx="160.4" cy="234.5" r="2.5"/>
+<circle cx="241.4" cy="183.6" r="2.5"/>
+<circle cx="232.0" cy="195.2" r="2.5"/>
+<circle cx="259.1" cy="192.6" r="2.5"/>
+<circle cx="394.6" cy="189.4" r="2.5"/>
+<circle cx="88.0" cy="184.1" r="2.5"/>
+<circle cx="223.8" cy="191.8" r="2.5"/>
+<circle cx="60.7" cy="142.2" r="2.5"/>
+<circle cx="181.8" cy="178.4" r="2.5"/>
+<circle cx="62.1" cy="219.9" r="2.5"/>
+<circle cx="278.2" cy="182.7" r="2.5"/>
+<circle cx="97.9" cy="147.5" r="2.5"/>
+<circle cx="207.4" cy="168.4" r="2.5"/>
+<circle cx="182.9" cy="165.9" r="2.5"/>
+<circle cx="310.9" cy="206.3" r="2.5"/>
+<circle cx="247.3" cy="233.7" r="2.5"/>
+<circle cx="400.9" cy="184.6" r="2.5"/>
+<circle cx="124.5" cy="156.9" r="2.5"/>
+<circle cx="121.2" cy="114.0" r="2.5"/>
+<circle cx="74.7" cy="187.9" r="2.5"/>
+<circle cx="271.9" cy="198.1" r="2.5"/>
+<circle cx="220.3" cy="182.4" r="2.5"/>
+<circle cx="285.8" cy="205.6" r="2.5"/>
+<circle cx="149.7" cy="178.3" r="2.5"/>
+<circle cx="184.1" cy="147.4" r="2.5"/>
+<circle cx="109.3" cy="100.3" r="2.5"/>
+<circle cx="161.0" cy="178.1" r="2.5"/>
+<circle cx="213.5" cy="185.7" r="2.5"/>
+<circle cx="225.4" cy="131.8" r="2.5"/>
+<circle cx="235.2" cy="168.2" r="2.5"/>
+<circle cx="309.3" cy="219.5" r="2.5"/>
+<circle cx="373.8" cy="188.6" r="2.5"/>
+<circle cx="129.9" cy="85.3" r="2.5"/>
+<circle cx="160.2" cy="200.4" r="2.5"/>
+<circle cx="211.6" cy="238.5" r="2.5"/>
+<circle cx="204.6" cy="221.5" r="2.5"/>
+<circle cx="114.6" cy="224.7" r="2.5"/>
+<circle cx="216.2" cy="191.1" r="2.5"/>
+<circle cx="145.0" cy="212.1" r="2.5"/>
+<circle cx="213.6" cy="188.5" r="2.5"/>
+<circle cx="261.0" cy="196.7" r="2.5"/>
+<circle cx="376.3" cy="229.4" r="2.5"/>
+<circle cx="146.2" cy="168.5" r="2.5"/>
+<circle cx="152.7" cy="212.0" r="2.5"/>
+<circle cx="153.5" cy="196.8" r="2.5"/>
+<circle cx="137.2" cy="210.4" r="2.5"/>
+<circle cx="297.1" cy="155.5" r="2.5"/>
+<circle cx="204.9" cy="130.1" r="2.5"/>
+<circle cx="282.8" cy="153.8" r="2.5"/>
+<circle cx="162.6" cy="228.4" r="2.5"/>
+<circle cx="255.1" cy="178.9" r="2.5"/>
+<circle cx="190.6" cy="203.6" r="2.5"/>
+<circle cx="221.7" cy="66.1" r="2.5"/>
+<circle cx="369.5" cy="200.6" r="2.5"/>
+<circle cx="233.8" cy="191.4" r="2.5"/>
+<circle cx="234.1" cy="177.1" r="2.5"/>
+<circle cx="237.8" cy="206.6" r="2.5"/>
+<circle cx="145.4" cy="155.8" r="2.5"/>
+<circle cx="216.4" cy="187.0" r="2.5"/>
+<circle cx="215.4" cy="204.5" r="2.5"/>
+<circle cx="231.1" cy="178.7" r="2.5"/>
+<circle cx="184.6" cy="221.7" r="2.5"/>
+<circle cx="298.1" cy="230.1" r="2.5"/>
+<circle cx="94.4" cy="170.3" r="2.5"/>
+<circle cx="228.1" cy="186.1" r="2.5"/>
+<circle cx="232.8" cy="213.8" r="2.5"/>
+<circle cx="22.0" cy="185.5" r="2.5"/>
+<circle cx="229.0" cy="191.9" r="2.5"/>
+<circle cx="283.3" cy="203.3" r="2.5"/>
+<circle cx="372.8" cy="195.7" r="2.5"/>
+<circle cx="231.6" cy="168.2" r="2.5"/>
+<circle cx="360.7" cy="189.0" r="2.5"/>
+<circle cx="334.8" cy="182.2" r="2.5"/>
+<circle cx="39.6" cy="136.9" r="2.5"/>
+<circle cx="234.4" cy="208.0" r="2.5"/>
+<circle cx="278.6" cy="187.4" r="2.5"/>
+<circle cx="282.2" cy="205.3" r="2.5"/>
+<circle cx="210.7" cy="155.0" r="2.5"/>
+<circle cx="254.5" cy="182.8" r="2.5"/>
+<circle cx="254.6" cy="208.1" r="2.5"/>
+<circle cx="195.1" cy="220.7" r="2.5"/>
+<circle cx="245.3" cy="219.6" r="2.5"/>
+<circle cx="333.8" cy="191.7" r="2.5"/>
+<circle cx="81.4" cy="108.6" r="2.5"/>
+<circle cx="362.1" cy="123.9" r="2.5"/>
+<circle cx="187.0" cy="132.0" r="2.5"/>
+<circle cx="116.9" cy="136.6" r="2.5"/>
+<circle cx="151.9" cy="214.3" r="2.5"/>
+<circle cx="224.9" cy="207.0" r="2.5"/>
+<circle cx="319.5" cy="176.0" r="2.5"/>
+<circle cx="111.9" cy="174.1" r="2.5"/>
+<circle cx="127.3" cy="150.6" r="2.5"/>
+<circle cx="213.4" cy="182.3" r="2.5"/>
+<circle cx="245.2" cy="186.0" r="2.5"/>
+<circle cx="96.9" cy="115.3" r="2.5"/>
+<circle cx="14.9" cy="228.1" r="2.5"/>
+<circle cx="187.1" cy="194.4" r="2.5"/>
+<circle cx="60.1" cy="126.5" r="2.5"/>
+<circle cx="233.2" cy="191.6" r="2.5"/>
+<circle cx="258.5" cy="207.8" r="2.5"/>
+<circle cx="253.8" cy="201.7" r="2.5"/>
+<circle cx="207.7" cy="186.8" r="2.5"/>
+<circle cx="202.3" cy="179.4" r="2.5"/>
+<circle cx="293.3" cy="138.8" r="2.5"/>
+<circle cx="263.0" cy="234.0" r="2.5"/>
+<circle cx="345.7" cy="156.9" r="2.5"/>
+<circle cx="190.2" cy="194.6" r="2.5"/>
+<circle cx="131.9" cy="179.0" r="2.5"/>
+<circle cx="269.1" cy="201.3" r="2.5"/>
+<circle cx="383.2" cy="196.3" r="2.5"/>
+<circle cx="338.5" cy="186.4" r="2.5"/>
+<circle cx="170.9" cy="84.5" r="2.5"/>
+<circle cx="241.5" cy="219.3" r="2.5"/>
+<circle cx="220.4" cy="181.0" r="2.5"/>
+<circle cx="225.0" cy="206.9" r="2.5"/>
+<circle cx="245.5" cy="176.5" r="2.5"/>
+<circle cx="232.5" cy="177.9" r="2.5"/>
+<circle cx="172.3" cy="141.1" r="2.5"/>
+<circle cx="234.2" cy="141.7" r="2.5"/>
+<circle cx="166.8" cy="159.7" r="2.5"/>
+<circle cx="343.2" cy="235.3" r="2.5"/>
+<circle cx="227.1" cy="188.3" r="2.5"/>
+<circle cx="181.2" cy="198.9" r="2.5"/>
+<circle cx="166.6" cy="139.4" r="2.5"/>
+<circle cx="363.2" cy="176.2" r="2.5"/>
+<circle cx="282.4" cy="180.2" r="2.5"/>
+<circle cx="240.6" cy="88.5" r="2.5"/>
+<circle cx="322.2" cy="173.6" r="2.5"/>
+<circle cx="213.3" cy="182.7" r="2.5"/>
+<circle cx="215.5" cy="193.5" r="2.5"/>
+<circle cx="255.1" cy="222.0" r="2.5"/>
+<circle cx="308.0" cy="222.6" r="2.5"/>
+<circle cx="227.9" cy="167.9" r="2.5"/>
+<circle cx="262.6" cy="213.3" r="2.5"/>
+<circle cx="210.7" cy="178.4" r="2.5"/>
+<circle cx="207.3" cy="203.0" r="2.5"/>
+<circle cx="217.5" cy="201.7" r="2.5"/>
+<circle cx="162.9" cy="204.6" r="2.5"/>
+<circle cx="213.5" cy="186.0" r="2.5"/>
+<circle cx="147.3" cy="160.3" r="2.5"/>
+<circle cx="306.1" cy="222.3" r="2.5"/>
+<circle cx="110.7" cy="206.4" r="2.5"/>
+<circle cx="46.2" cy="166.5" r="2.5"/>
+<circle cx="236.8" cy="226.8" r="2.5"/>
+<circle cx="178.6" cy="201.0" r="2.5"/>
+<circle cx="284.8" cy="188.8" r="2.5"/>
+<circle cx="242.6" cy="234.3" r="2.5"/>
+<circle cx="86.9" cy="160.3" r="2.5"/>
+<circle cx="268.2" cy="200.0" r="2.5"/>
+<circle cx="257.6" cy="207.0" r="2.5"/>
+<circle cx="290.2" cy="196.5" r="2.5"/>
+<circle cx="222.9" cy="179.7" r="2.5"/>
+<circle cx="162.3" cy="136.4" r="2.5"/>
+<circle cx="306.6" cy="190.4" r="2.5"/>
+<circle cx="206.0" cy="199.7" r="2.5"/>
+<circle cx="202.4" cy="195.2" r="2.5"/>
+<circle cx="95.6" cy="223.9" r="2.5"/>
+<circle cx="283.6" cy="134.5" r="2.5"/>
+<circle cx="356.3" cy="200.4" r="2.5"/>
+<circle cx="217.6" cy="76.8" r="2.5"/>
+<circle cx="279.2" cy="195.6" r="2.5"/>
+<circle cx="399.4" cy="173.5" r="2.5"/>
+<circle cx="273.3" cy="156.7" r="2.5"/>
+<circle cx="262.7" cy="187.5" r="2.5"/>
+<circle cx="225.6" cy="191.6" r="2.5"/>
+<circle cx="157.4" cy="199.6" r="2.5"/>
+<circle cx="256.0" cy="218.0" r="2.5"/>
+<circle cx="280.0" cy="177.1" r="2.5"/>
+<circle cx="203.4" cy="115.8" r="2.5"/>
+<circle cx="200.4" cy="187.4" r="2.5"/>
+<circle cx="92.6" cy="168.3" r="2.5"/>
+<circle cx="247.6" cy="225.7" r="2.5"/>
+<circle cx="105.1" cy="119.0" r="2.5"/>
+<circle cx="371.4" cy="204.8" r="2.5"/>
+<circle cx="168.9" cy="188.0" r="2.5"/>
+<circle cx="211.6" cy="164.3" r="2.5"/>
+<circle cx="228.5" cy="205.8" r="2.5"/>
+<circle cx="210.1" cy="207.4" r="2.5"/>
+<circle cx="198.2" cy="150.5" r="2.5"/>
+<circle cx="162.6" cy="235.5" r="2.5"/>
+<circle cx="252.9" cy="236.9" r="2.5"/>
+<circle cx="251.0" cy="131.7" r="2.5"/>
+<circle cx="201.3" cy="217.3" r="2.5"/>
+<circle cx="252.0" cy="177.4" r="2.5"/>
+<circle cx="219.7" cy="175.1" r="2.5"/>
+<circle cx="172.5" cy="171.6" r="2.5"/>
+<circle cx="31.0" cy="116.9" r="2.5"/>
+<circle cx="216.8" cy="197.5" r="2.5"/>
+<circle cx="229.9" cy="214.8" r="2.5"/>
+<circle cx="263.2" cy="104.7" r="2.5"/>
+<circle cx="115.1" cy="140.1" r="2.5"/>
+<circle cx="237.5" cy="222.5" r="2.5"/>
+<circle cx="296.5" cy="174.5" r="2.5"/>
+<circle cx="225.6" cy="199.4" r="2.5"/>
+<circle cx="239.1" cy="223.5" r="2.5"/>
+<circle cx="89.9" cy="58.1" r="2.5"/>
+<circle cx="309.2" cy="174.3" r="2.5"/>
+<circle cx="203.3" cy="202.9" r="2.5"/>
+<circle cx="337.0" cy="222.0" r="2.5"/>
+<circle cx="186.2" cy="201.6" r="2.5"/>
+<circle cx="240.6" cy="206.2" r="2.5"/>
+<circle cx="155.6" cy="157.2" r="2.5"/>
+<circle cx="128.4" cy="187.6" r="2.5"/>
+<circle cx="171.3" cy="219.0" r="2.5"/>
+<circle cx="385.4" cy="175.2" r="2.5"/>
+<circle cx="335.4" cy="169.1" r="2.5"/>
+<circle cx="279.4" cy="158.6" r="2.5"/>
+<circle cx="247.5" cy="201.5" r="2.5"/>
+<circle cx="223.8" cy="194.5" r="2.5"/>
+<circle cx="219.4" cy="180.5" r="2.5"/>
+<circle cx="325.3" cy="181.5" r="2.5"/>
+<circle cx="207.2" cy="223.8" r="2.5"/>
+<circle cx="267.4" cy="173.8" r="2.5"/>
+<circle cx="227.0" cy="111.2" r="2.5"/>
+<circle cx="205.6" cy="190.4" r="2.5"/>
+<circle cx="112.7" cy="234.6" r="2.5"/>
+<circle cx="211.6" cy="160.2" r="2.5"/>
+<circle cx="179.2" cy="184.8" r="2.5"/>
+<circle cx="448.0" cy="225.2" r="2.5"/>
+<circle cx="244.7" cy="188.6" r="2.5"/>
+<circle cx="208.7" cy="197.6" r="2.5"/>
+<circle cx="243.2" cy="160.1" r="2.5"/>
+<circle cx="245.0" cy="181.6" r="2.5"/>
+<circle cx="285.0" cy="226.0" r="2.5"/>
+<circle cx="415.1" cy="210.1" r="2.5"/>
+<circle cx="356.4" cy="225.2" r="2.5"/>
+<circle cx="311.6" cy="189.1" r="2.5"/>
+<circle cx="238.5" cy="194.1" r="2.5"/>
+<circle cx="284.6" cy="205.2" r="2.5"/>
+<circle cx="198.5" cy="170.0" r="2.5"/>
+<circle cx="272.4" cy="168.5" r="2.5"/>
+<circle cx="383.2" cy="199.3" r="2.5"/>
+<circle cx="258.1" cy="194.7" r="2.5"/>
+<circle cx="356.4" cy="197.4" r="2.5"/>
+<circle cx="183.9" cy="140.9" r="2.5"/>
+<circle cx="87.3" cy="95.4" r="2.5"/>
+<circle cx="179.3" cy="191.5" r="2.5"/>
+<circle cx="118.6" cy="195.9" r="2.5"/>
+<circle cx="240.9" cy="165.7" r="2.5"/>
+<circle cx="197.9" cy="215.1" r="2.5"/>
+<circle cx="213.7" cy="180.5" r="2.5"/>
+<circle cx="245.2" cy="185.6" r="2.5"/>
+<circle cx="231.0" cy="219.5" r="2.5"/>
+<circle cx="106.3" cy="198.6" r="2.5"/>
+<circle cx="226.3" cy="171.6" r="2.5"/>
+<circle cx="208.9" cy="111.6" r="2.5"/>
+<circle cx="259.0" cy="173.2" r="2.5"/>
+<circle cx="202.0" cy="146.1" r="2.5"/>
+<circle cx="278.2" cy="165.5" r="2.5"/>
+<circle cx="262.1" cy="176.6" r="2.5"/>
+<circle cx="308.1" cy="180.6" r="2.5"/>
+<circle cx="296.5" cy="227.1" r="2.5"/>
+<circle cx="181.3" cy="200.4" r="2.5"/>
+<circle cx="290.3" cy="184.9" r="2.5"/>
+<circle cx="300.7" cy="191.4" r="2.5"/>
+<circle cx="202.0" cy="190.3" r="2.5"/>
+<circle cx="181.5" cy="137.0" r="2.5"/>
+<circle cx="208.7" cy="115.4" r="2.5"/>
+<circle cx="99.7" cy="201.9" r="2.5"/>
+<circle cx="190.0" cy="158.9" r="2.5"/>
+<circle cx="349.7" cy="160.3" r="2.5"/>
+<circle cx="175.9" cy="191.8" r="2.5"/>
+<circle cx="262.5" cy="208.9" r="2.5"/>
+<circle cx="275.0" cy="175.9" r="2.5"/>
+<circle cx="317.5" cy="194.1" r="2.5"/>
+<circle cx="184.0" cy="185.7" r="2.5"/>
+<circle cx="143.4" cy="175.0" r="2.5"/>
+<circle cx="255.6" cy="187.6" r="2.5"/>
+<circle cx="208.0" cy="138.8" r="2.5"/>
+<circle cx="285.7" cy="206.3" r="2.5"/>
+<circle cx="156.9" cy="194.5" r="2.5"/>
+<circle cx="218.8" cy="219.2" r="2.5"/>
+<circle cx="172.7" cy="170.0" r="2.5"/>
+<circle cx="445.1" cy="199.9" r="2.5"/>
+<circle cx="256.9" cy="180.8" r="2.5"/>
+<circle cx="231.2" cy="194.7" r="2.5"/>
+<circle cx="252.9" cy="196.5" r="2.5"/>
+<circle cx="205.9" cy="215.1" r="2.5"/>
+<circle cx="417.4" cy="214.5" r="2.5"/>
+<circle cx="283.5" cy="198.5" r="2.5"/>
+<circle cx="437.1" cy="210.7" r="2.5"/>
+<circle cx="8.0" cy="213.5" r="2.5"/>
+<circle cx="128.6" cy="163.6" r="2.5"/>
+<circle cx="219.7" cy="156.1" r="2.5"/>
+<circle cx="234.8" cy="207.8" r="2.5"/>
+<circle cx="193.3" cy="178.4" r="2.5"/>
+<circle cx="266.2" cy="171.1" r="2.5"/>
+<circle cx="241.8" cy="173.8" r="2.5"/>
+<circle cx="145.6" cy="159.0" r="2.5"/>
+<circle cx="195.5" cy="163.1" r="2.5"/>
+<circle cx="141.8" cy="170.4" r="2.5"/>
+<circle cx="199.1" cy="178.9" r="2.5"/>
+<circle cx="203.8" cy="121.8" r="2.5"/>
+<circle cx="136.8" cy="58.0" r="2.5"/>
+<circle cx="205.6" cy="232.7" r="2.5"/>
+<circle cx="209.0" cy="172.8" r="2.5"/>
+<circle cx="189.3" cy="241.6" r="2.5"/>
+<circle cx="291.6" cy="237.1" r="2.5"/>
+<circle cx="149.7" cy="84.6" r="2.5"/>
+<circle cx="60.4" cy="159.1" r="2.5"/>
+<circle cx="307.8" cy="228.5" r="2.5"/>
+<circle cx="209.2" cy="196.9" r="2.5"/>
+<circle cx="39.0" cy="163.5" r="2.5"/>
+<circle cx="266.0" cy="197.8" r="2.5"/>
+<circle cx="217.1" cy="197.4" r="2.5"/>
+<circle cx="278.0" cy="200.6" r="2.5"/>
+<circle cx="172.2" cy="225.8" r="2.5"/>
+<circle cx="204.7" cy="185.2" r="2.5"/>
+<circle cx="308.5" cy="172.7" r="2.5"/>
+<circle cx="282.8" cy="197.9" r="2.5"/>
+<circle cx="227.3" cy="172.0" r="2.5"/>
+<circle cx="228.4" cy="179.2" r="2.5"/>
+<circle cx="252.3" cy="185.6" r="2.5"/>
+<circle cx="225.9" cy="200.3" r="2.5"/>
+<circle cx="44.2" cy="139.2" r="2.5"/>
+<circle cx="203.4" cy="172.6" r="2.5"/>
+<circle cx="115.0" cy="168.4" r="2.5"/>
+<circle cx="154.1" cy="188.2" r="2.5"/>
+<circle cx="195.7" cy="197.6" r="2.5"/>
+<circle cx="201.8" cy="145.8" r="2.5"/>
+<circle cx="238.2" cy="199.9" r="2.5"/>
+<circle cx="106.3" cy="112.0" r="2.5"/>
+<circle cx="183.4" cy="137.5" r="2.5"/>
+<circle cx="81.7" cy="201.7" r="2.5"/>
+<circle cx="126.9" cy="108.0" r="2.5"/>
+<circle cx="150.5" cy="175.7" r="2.5"/>
+<circle cx="96.5" cy="244.0" r="2.5"/>
+<circle cx="182.2" cy="185.5" r="2.5"/>
+<circle cx="382.6" cy="81.4" r="2.5"/>
+<circle cx="238.8" cy="182.1" r="2.5"/>
+<circle cx="220.4" cy="200.2" r="2.5"/>
+<circle cx="286.2" cy="179.5" r="2.5"/>
+<circle cx="79.0" cy="203.7" r="2.5"/>
+<circle cx="288.4" cy="199.9" r="2.5"/>
+<circle cx="228.0" cy="219.2" r="2.5"/>
+<circle cx="195.7" cy="182.8" r="2.5"/>
+<circle cx="364.7" cy="190.2" r="2.5"/>
+<circle cx="365.4" cy="226.4" r="2.5"/>
+<circle cx="270.7" cy="192.2" r="2.5"/>
+<circle cx="259.2" cy="172.3" r="2.5"/>
+<circle cx="358.5" cy="171.0" r="2.5"/>
+<circle cx="219.3" cy="146.9" r="2.5"/>
+<circle cx="291.8" cy="215.0" r="2.5"/>
+<circle cx="242.0" cy="187.7" r="2.5"/>
+<circle cx="251.6" cy="120.3" r="2.5"/>
+<circle cx="200.6" cy="175.1" r="2.5"/>
+</g></defs>
+<g transform="translate(24 76)">
+<text class="heading" x="0.0" y="14.0">Like Franz Wagner, 50 players</text>
+<text class="note" x="0.0" y="32.0">high points</text>
+<line class="axis" x1="0" y1="250" x2="456" y2="250"/>
+<use href="#everyone"/>
+<circle class="player" cx="170.9" cy="84.5" r="4.5"><title>Jaylen Brown</title></circle>
+<circle class="player" cx="203.4" cy="115.8" r="4.5"><title>Kevin Durant</title></circle>
+<circle class="player" cx="217.6" cy="76.8" r="4.5"><title>Kawhi Leonard</title></circle>
+<circle class="player" cx="217.9" cy="88.8" r="4.5"><title>Anthony Edwards</title></circle>
+<circle class="player" cx="109.3" cy="100.3" r="4.5"><title>Devin Booker</title></circle>
+<circle class="player" cx="162.3" cy="136.4" r="4.5"><title>Julius Randle</title></circle>
+<circle class="player" cx="213.7" cy="137.3" r="4.5"><title>Brandon Ingram</title></circle>
+<circle class="player" cx="184.1" cy="147.4" r="4.5"><title>Desmond Bane</title></circle>
+<circle class="player" cx="181.5" cy="137.0" r="4.5"><title>Paolo Banchero</title></circle>
+<circle class="player" cx="121.2" cy="114.0" r="4.5"><title>Deni Avdija</title></circle>
+<circle class="player" cx="198.2" cy="150.5" r="4.5"><title>Kon Knueppel</title></circle>
+<circle class="player" cx="208.7" cy="115.4" r="4.5"><title>Pascal Siakam</title></circle>
+<circle class="player" cx="201.1" cy="140.2" r="4.5"><title>Cooper Flagg</title></circle>
+<circle class="player" cx="165.9" cy="139.5" r="4.5"><title>CJ McCollum</title></circle>
+<circle class="player" cx="201.8" cy="145.8" r="4.5"><title>Trey Murphy III</title></circle>
+<circle class="player" cx="211.6" cy="160.2" r="4.5"><title>Miles Bridges</title></circle>
+<circle class="player" cx="204.5" cy="130.4" r="4.5"><title>Brandon Miller</title></circle>
+<circle class="player" cx="251.6" cy="120.3" r="4.5"><title>Zion Williamson</title></circle>
+<circle class="player" cx="219.7" cy="156.1" r="4.5"><title>Saddiq Bey</title></circle>
+<circle class="player" cx="208.9" cy="111.6" r="4.5"><title>Norman Powell</title></circle>
+<circle class="player" cx="227.0" cy="111.2" r="4.5"><title>Michael Porter Jr.</title></circle>
+<circle class="player" cx="148.9" cy="128.8" r="4.5"><title>Austin Reaves</title></circle>
+<circle class="player" cx="149.7" cy="84.6" r="4.5"><title>Stephen Curry</title></circle>
+<circle class="player" cx="225.4" cy="131.8" r="4.5"><title>Dillon Brooks</title></circle>
+<circle class="player" cx="198.5" cy="170.0" r="4.5"><title>Naji Marshall</title></circle>
+<circle class="player" cx="263.2" cy="104.7" r="4.5"><title>Lauri Markkanen</title></circle>
+<circle class="player" cx="215.8" cy="139.5" r="4.5"><title>Brice Sensabaugh</title></circle>
+<circle class="player" cx="208.0" cy="138.8" r="4.5"><title>RJ Barrett</title></circle>
+<circle class="player" cx="273.3" cy="156.7" r="4.5"><title>Keldon Johnson</title></circle>
+<circle class="player" cx="234.2" cy="141.7" r="4.5"><title>Jerami Grant</title></circle>
+<circle class="player" cx="203.8" cy="121.8" r="4.5"><title>Shaedon Sharpe</title></circle>
+<circle class="player" cx="240.6" cy="88.5" r="4.5"><title>Joel Embiid</title></circle>
+<circle class="player" cx="181.6" cy="163.0" r="4.5"><title>Ayo Dosunmu</title></circle>
+<circle class="player" cx="221.7" cy="66.1" r="4.5"><title>Giannis Antetokounmpo</title></circle>
+<circle class="player" cx="218.4" cy="151.8" r="4.5"><title>Bennedict Mathurin</title></circle>
+<circle class="player" cx="270.2" cy="157.2" r="4.5"><title>Bobby Portis</title></circle>
+<circle class="player" cx="132.7" cy="126.5" r="4.5"><title>Coby White</title></circle>
+<circle class="player" cx="222.5" cy="167.2" r="4.5"><title>Cedric Coward</title></circle>
+<circle class="player" cx="204.9" cy="130.1" r="4.5"><title>Franz Wagner</title></circle>
+<circle class="player" cx="183.4" cy="137.5" r="4.5"><title>Tyler Herro</title></circle>
+<circle class="player" cx="229.8" cy="155.3" r="4.5"><title>Aaron Gordon</title></circle>
+<circle class="player" cx="187.0" cy="132.0" r="4.5"><title>Jalen Green</title></circle>
+<circle class="player" cx="151.3" cy="141.6" r="4.5"><title>Cam Thomas</title></circle>
+<circle class="player" cx="278.2" cy="165.5" r="4.5"><title>Olivier-Maxence Prosper</title></circle>
+<circle class="player" cx="227.9" cy="167.9" r="4.5"><title>Jonathan Kuminga</title></circle>
+<circle class="player" cx="172.3" cy="141.1" r="4.5"><title>Jayson Tatum</title></circle>
+<circle class="player" cx="202.0" cy="146.1" r="4.5"><title>Obi Toppin</title></circle>
+<circle class="player" cx="243.2" cy="160.1" r="4.5"><title>Moritz Wagner</title></circle>
+<circle class="player" cx="230.9" cy="162.9" r="4.5"><title>Cormac Ryan</title></circle>
+<circle class="player" cx="200.6" cy="175.1" r="4.5"><title>Zyon Pullin</title></circle>
+<line class="link" x1="204.9" y1="130.1" x2="136.9" y2="62.1"/>
+<text class="label typical" x="45.7" y="59.1">Franz Wagner</text>
+<text class="label" x="71.7" y="73.5">Jaylen Brown</text>
+<line class="link" x1="203.4" y1="115.8" x2="251.4" y2="67.8"/>
+<text class="label" x="251.4" y="64.8">Kevin Durant</text>
+<line class="link" x1="217.6" y1="76.8" x2="249.6" y2="76.8"/>
+<text class="label" x="249.6" y="80.8">Kawhi Leonard</text>
+<line class="link" x1="217.9" y1="88.8" x2="265.9" y2="136.8"/>
+<text class="label" x="265.9" y="147.8">Anthony Edwards</text>
+<text class="label" x="10.1" y="104.3">Devin Booker</text>
+</g>
+<g transform="translate(504 76)">
+<text class="heading" x="0.0" y="14.0">Like Brandon Williams, 69 players</text>
+<text class="note" x="0.0" y="32.0">high assists, low rebounds, high points</text>
+<line class="axis" x1="0" y1="250" x2="456" y2="250"/>
+<use href="#everyone"/>
+<circle class="player" cx="89.9" cy="58.1" r="4.5"><title>Luka Dončić</title></circle>
+<circle class="player" cx="136.8" cy="58.0" r="4.5"><title>Shai Gilgeous-Alexander</title></circle>
+<circle class="player" cx="126.9" cy="108.0" r="4.5"><title>Tyrese Maxey</title></circle>
+<circle class="player" cx="129.9" cy="85.3" r="4.5"><title>Donovan Mitchell</title></circle>
+<circle class="player" cx="81.4" cy="108.6" r="4.5"><title>Jalen Brunson</title></circle>
+<circle class="player" cx="96.9" cy="115.3" r="4.5"><title>Jamal Murray</title></circle>
+<circle class="player" cx="87.3" cy="95.4" r="4.5"><title>Nikola Jokić</title></circle>
+<circle class="player" cx="60.1" cy="126.5" r="4.5"><title>James Harden</title></circle>
+<circle class="player" cx="183.9" cy="140.9" r="4.5"><title>Nickeil Alexander-Walker</title></circle>
+<circle class="player" cx="116.9" cy="136.6" r="4.5"><title>Jalen Johnson</title></circle>
+<circle class="player" cx="21.9" cy="119.8" r="4.5"><title>Cade Cunningham</title></circle>
+<circle class="player" cx="31.0" cy="116.9" r="4.5"><title>LaMelo Ball</title></circle>
+<circle class="player" cx="201.1" cy="176.8" r="4.5"><title>Amen Thompson</title></circle>
+<circle class="player" cx="97.9" cy="147.5" r="4.5"><title>De&#39;Aaron Fox</title></circle>
+<circle class="player" cx="128.6" cy="163.6" r="4.5"><title>Ryan Rollins</title></circle>
+<circle class="player" cx="105.1" cy="119.0" r="4.5"><title>Keyonte George</title></circle>
+<circle class="player" cx="149.7" cy="178.3" r="4.5"><title>Derrick White</title></circle>
+<circle class="player" cx="115.1" cy="140.1" r="4.5"><title>LeBron James</title></circle>
+<circle class="player" cx="166.8" cy="159.7" r="4.5"><title>Jeremiah Fears</title></circle>
+<circle class="player" cx="94.4" cy="170.3" r="4.5"><title>Immanuel Quickley</title></circle>
+<circle class="player" cx="60.4" cy="159.1" r="4.5"><title>Stephon Castle</title></circle>
+<circle class="player" cx="173.2" cy="178.2" r="4.5"><title>Brandin Podziemski</title></circle>
+<circle class="player" cx="156.3" cy="135.3" r="4.5"><title>Collin Sexton</title></circle>
+<circle class="player" cx="121.0" cy="188.5" r="4.5"><title>Collin Gillespie</title></circle>
+<circle class="player" cx="26.2" cy="163.8" r="4.5"><title>Andrew Nembhard</title></circle>
+<circle class="player" cx="184.2" cy="173.2" r="4.5"><title>Anthony Black</title></circle>
+<circle class="player" cx="46.2" cy="166.5" r="4.5"><title>Josh Giddey</title></circle>
+<circle class="player" cx="115.0" cy="168.4" r="4.5"><title>Tre Jones</title></circle>
+<circle class="player" cx="86.9" cy="160.3" r="4.5"><title>Jrue Holiday</title></circle>
+<circle class="player" cx="130.4" cy="152.6" r="4.5"><title>Brandon Williams</title></circle>
+<circle class="player" cx="60.7" cy="142.2" r="4.5"><title>Darius Garland</title></circle>
+<circle class="player" cx="145.4" cy="155.8" r="4.5"><title>Grayson Allen</title></circle>
+<circle class="player" cx="146.2" cy="168.5" r="4.5"><title>Dylan Harper</title></circle>
+<circle class="player" cx="56.3" cy="182.8" r="4.5"><title>Cam Spencer</title></circle>
+<circle class="player" cx="111.9" cy="174.1" r="4.5"><title>Jalen Suggs</title></circle>
+<circle class="player" cx="166.9" cy="167.3" r="4.5"><title>Ajay Mitchell</title></circle>
+<circle class="player" cx="166.6" cy="139.4" r="4.5"><title>Jimmy Butler</title></circle>
+<circle class="player" cx="74.7" cy="187.9" r="4.5"><title>Dennis Schr&#246;der</title></circle>
+<circle class="player" cx="22.0" cy="185.5" r="4.5"><title>Isaiah Collier</title></circle>
+<circle class="player" cx="88.0" cy="184.1" r="4.5"><title>Daniss Jenkins</title></circle>
+<circle class="player" cx="92.6" cy="168.3" r="4.5"><title>Kevin Porter Jr.</title></circle>
+<circle class="player" cx="62.1" cy="219.9" r="4.5"><title>Davion Mitchell</title></circle>
+<circle class="player" cx="190.0" cy="158.9" r="4.5"><title>Paul George</title></circle>
+<circle class="player" cx="139.9" cy="171.3" r="4.5"><title>Bones Hyland</title></circle>
+<circle class="player" cx="114.6" cy="224.7" r="4.5"><title>Draymond Green</title></circle>
+<circle class="player" cx="127.3" cy="150.6" r="4.5"><title>Jalen Williams</title></circle>
+<circle class="player" cx="14.9" cy="228.1" r="4.5"><title>Jamal Shead</title></circle>
+<circle class="player" cx="79.0" cy="203.7" r="4.5"><title>Walter Clayton Jr.</title></circle>
+<circle class="player" cx="39.0" cy="163.5" r="4.5"><title>T. J. McConnell</title></circle>
+<circle class="player" cx="110.7" cy="206.4" r="4.5"><title>Jose Alvarado</title></circle>
+<circle class="player" cx="106.3" cy="198.6" r="4.5"><title>Nolan Traor&#233;</title></circle>
+<circle class="player" cx="99.7" cy="201.9" r="4.5"><title>Pat Spencer</title></circle>
+<circle class="player" cx="143.4" cy="175.0" r="4.5"><title>Quenton Jackson</title></circle>
+<circle class="player" cx="145.6" cy="159.0" r="4.5"><title>Scoot Henderson</title></circle>
+<circle class="player" cx="131.9" cy="179.0" r="4.5"><title>Javon Small</title></circle>
+<circle class="player" cx="8.0" cy="213.5" r="4.5"><title>Ryan Nembhard</title></circle>
+<circle class="player" cx="39.6" cy="136.9" r="4.5"><title>Ja Morant</title></circle>
+<circle class="player" cx="161.0" cy="178.1" r="4.5"><title>Devin Carter</title></circle>
+<circle class="player" cx="123.5" cy="206.7" r="4.5"><title>Ben Saraf</title></circle>
+<circle class="player" cx="106.3" cy="112.0" r="4.5"><title>Ty Jerome</title></circle>
+<circle class="player" cx="81.7" cy="201.7" r="4.5"><title>Tyler Kolek</title></circle>
+<circle class="player" cx="150.5" cy="175.7" r="4.5"><title>Tyrese Proctor</title></circle>
+<circle class="player" cx="44.2" cy="139.2" r="4.5"><title>Trae Young</title></circle>
+<circle class="player" cx="124.5" cy="156.9" r="4.5"><title>Dejounte Murray</title></circle>
+<circle class="player" cx="128.4" cy="187.6" r="4.5"><title>Marcus Sasser</title></circle>
+<circle class="player" cx="155.2" cy="190.1" r="4.5"><title>Blake Wesley</title></circle>
+<circle class="player" cx="141.8" cy="170.4" r="4.5"><title>Scotty Pippen Jr.</title></circle>
+<circle class="player" cx="118.6" cy="195.9" r="4.5"><title>Nikola Topić</title></circle>
+<circle class="player" cx="181.8" cy="178.4" r="4.5"><title>David Jones Garc&#237;a</title></circle>
+<line class="link" x1="130.4" y1="152.6" x2="162.4" y2="120.6"/>
+<text class="label typical" x="162.4" y="117.6">Brandon Williams</text>
+<text class="label" x="48.1" y="77.1">Luka Dončić</text>
+<text class="label" x="144.8" y="62.0">Shai Gilgeous-Alexander</text>
+<text class="label" x="134.9" y="97.0">Tyrese Maxey</text>
+<line class="link" x1="129.9" y1="85.3" x2="197.9" y2="153.3"/>
+<text class="label" x="197.9" y="164.3">Donovan Mitchell</text>
+<text class="label" x="191.9" y="144.9">Nickeil Alexander-Walker</text>
+</g>
+<g transform="translate(24 346)">
+<text class="heading" x="0.0" y="14.0">Like Onyeka Okongwu, 83 players</text>
+<text class="note" x="0.0" y="32.0">high rebounds, high blocks</text>
+<line class="axis" x1="0" y1="250" x2="456" y2="250"/>
+<use href="#everyone"/>
+<circle class="player" cx="283.6" cy="134.5" r="4.5"><title>Karl-Anthony Towns</title></circle>
+<circle class="player" cx="185.6" cy="143.9" r="4.5"><title>Alperen Şeng&#252;n</title></circle>
+<circle class="player" cx="252.3" cy="141.9" r="4.5"><title>Bam Adebayo</title></circle>
+<circle class="player" cx="195.5" cy="163.1" r="4.5"><title>Scottie Barnes</title></circle>
+<circle class="player" cx="279.4" cy="158.6" r="4.5"><title>Matas Buzelis</title></circle>
+<circle class="player" cx="297.1" cy="155.5" r="4.5"><title>Evan Mobley</title></circle>
+<circle class="player" cx="262.1" cy="176.6" r="4.5"><title>Onyeka Okongwu</title></circle>
+<circle class="player" cx="254.5" cy="182.8" r="4.5"><title>Jaden McDaniels</title></circle>
+<circle class="player" cx="246.9" cy="171.9" r="4.5"><title>Andrew Wiggins</title></circle>
+<circle class="player" cx="272.4" cy="168.5" r="4.5"><title>Naz Reid</title></circle>
+<circle class="player" cx="240.9" cy="165.7" r="4.5"><title>Nikola Vučević</title></circle>
+<circle class="player" cx="220.3" cy="182.4" r="4.5"><title>Derik Queen</title></circle>
+<circle class="player" cx="322.2" cy="173.6" r="4.5"><title>John Collins</title></circle>
+<circle class="player" cx="293.3" cy="138.8" r="4.5"><title>Jaren Jackson Jr.</title></circle>
+<circle class="player" cx="325.3" cy="181.5" r="4.5"><title>Maxime Raynaud</title></circle>
+<circle class="player" cx="288.4" cy="199.9" r="4.5"><title>Wendell Carter Jr.</title></circle>
+<circle class="player" cx="266.2" cy="171.1" r="4.5"><title>Sandro Mamukelashvili</title></circle>
+<circle class="player" cx="252.0" cy="177.4" r="4.5"><title>Kyle Filipowski</title></circle>
+<circle class="player" cx="311.6" cy="189.1" r="4.5"><title>Myles Turner</title></circle>
+<circle class="player" cx="258.1" cy="194.7" r="4.5"><title>Nic Claxton</title></circle>
+<circle class="player" cx="290.3" cy="184.9" r="4.5"><title>P. J. Washington</title></circle>
+<circle class="player" cx="178.6" cy="201.0" r="4.5"><title>Josh Hart</title></circle>
+<circle class="player" cx="275.0" cy="175.9" r="4.5"><title>Peyton Watson</title></circle>
+<circle class="player" cx="308.6" cy="149.6" r="4.5"><title>Alex Sarr</title></circle>
+<circle class="player" cx="338.5" cy="186.4" r="4.5"><title>Jay Huff</title></circle>
+<circle class="player" cx="317.5" cy="194.1" r="4.5"><title>Precious Achiuwa</title></circle>
+<circle class="player" cx="282.4" cy="180.2" r="4.5"><title>Jock Landale</title></circle>
+<circle class="player" cx="172.5" cy="171.6" r="4.5"><title>Kyshawn George</title></circle>
+<circle class="player" cx="282.8" cy="153.8" r="4.5"><title>GG Jackson</title></circle>
+<circle class="player" cx="289.8" cy="202.3" r="4.5"><title>Brook Lopez</title></circle>
+<circle class="player" cx="241.8" cy="173.8" r="4.5"><title>Santi Aldama</title></circle>
+<circle class="player" cx="306.6" cy="190.4" r="4.5"><title>Justin Champagnie</title></circle>
+<circle class="player" cx="309.2" cy="174.3" r="4.5"><title>Luka Garza</title></circle>
+<circle class="player" cx="309.3" cy="219.5" r="4.5"><title>Dominick Barlow</title></circle>
+<circle class="player" cx="319.5" cy="176.0" r="4.5"><title>Jalen Smith</title></circle>
+<circle class="player" cx="278.2" cy="182.7" r="4.5"><title>Day&#39;Ron Sharpe</title></circle>
+<circle class="player" cx="251.0" cy="131.7" r="4.5"><title>Kristaps Porziņģis</title></circle>
+<circle class="player" cx="255.6" cy="187.6" r="4.5"><title>Quinten Post</title></circle>
+<circle class="player" cx="223.8" cy="191.8" r="4.5"><title>Danny Wolf</title></circle>
+<circle class="player" cx="299.6" cy="201.7" r="4.5"><title>Collin Murray-Boyles</title></circle>
+<circle class="player" cx="225.0" cy="206.9" r="4.5"><title>Jaylin Williams</title></circle>
+<circle class="player" cx="267.4" cy="173.8" r="4.5"><title>Micah Potter</title></circle>
+<circle class="player" cx="202.4" cy="195.2" r="4.5"><title>Jusuf Nurkić</title></circle>
+<circle class="player" cx="306.8" cy="142.7" r="4.5"><title>Anthony Davis</title></circle>
+<circle class="player" cx="337.8" cy="216.4" r="4.5"><title>Andre Drummond</title></circle>
+<circle class="player" cx="236.5" cy="201.1" r="4.5"><title>Al Horford</title></circle>
+<circle class="player" cx="308.5" cy="172.7" r="4.5"><title>Thomas Bryant</title></circle>
+<circle class="player" cx="284.6" cy="205.2" r="4.5"><title>Nae&#39;Qwan Tomlin</title></circle>
+<circle class="player" cx="296.5" cy="174.5" r="4.5"><title>Leonard Miller</title></circle>
+<circle class="player" cx="195.7" cy="197.6" r="4.5"><title>Trendon Watford</title></circle>
+<circle class="player" cx="279.2" cy="195.6" r="4.5"><title>Keegan Murray</title></circle>
+<circle class="player" cx="235.2" cy="168.2" r="4.5"><title>Domantas Sabonis</title></circle>
+<circle class="player" cx="356.4" cy="197.4" r="4.5"><title>Nick Richards</title></circle>
+<circle class="player" cx="282.2" cy="205.3" r="4.5"><title>Jabari Walker</title></circle>
+<circle class="player" cx="306.6" cy="174.8" r="4.5"><title>Branden Carlson</title></circle>
+<circle class="player" cx="281.2" cy="183.4" r="4.5"><title>Asa Newell</title></circle>
+<circle class="player" cx="231.0" cy="219.5" r="4.5"><title>Noah Penda</title></circle>
+<circle class="player" cx="282.8" cy="197.9" r="4.5"><title>Tidjane Sala&#252;n</title></circle>
+<circle class="player" cx="308.1" cy="180.6" r="4.5"><title>Oscar Tshiebwe</title></circle>
+<circle class="player" cx="291.8" cy="215.0" r="4.5"><title>Zeke Nnaji</title></circle>
+<circle class="player" cx="307.8" cy="228.5" r="4.5"><title>Steven Adams</title></circle>
+<circle class="player" cx="238.5" cy="194.1" r="4.5"><title>Myron Gardner</title></circle>
+<circle class="player" cx="290.2" cy="196.5" r="4.5"><title>Julian Reese</title></circle>
+<circle class="player" cx="243.8" cy="192.3" r="4.5"><title>Chaney Johnson</title></circle>
+<circle class="player" cx="280.0" cy="177.1" r="4.5"><title>Keshad Johnson</title></circle>
+<circle class="player" cx="308.0" cy="222.6" r="4.5"><title>Jonathan Isaac</title></circle>
+<circle class="player" cx="300.7" cy="191.4" r="4.5"><title>PJ Hall</title></circle>
+<circle class="player" cx="259.2" cy="172.3" r="4.5"><title>Zach Collins</title></circle>
+<circle class="player" cx="286.2" cy="179.5" r="4.5"><title>Walker Kessler</title></circle>
+<circle class="player" cx="262.6" cy="213.3" r="4.5"><title>Jonathan Mogbo</title></circle>
+<circle class="player" cx="247.6" cy="225.7" r="4.5"><title>Kevon Looney</title></circle>
+<circle class="player" cx="252.3" cy="185.6" r="4.5"><title>Tolu Smith</title></circle>
+<circle class="player" cx="310.9" cy="206.3" r="4.5"><title>DeAndre Jordan</title></circle>
+<circle class="player" cx="269.8" cy="207.1" r="4.5"><title>Amari Williams</title></circle>
+<circle class="player" cx="271.9" cy="198.1" r="4.5"><title>Dereck Lively II</title></circle>
+<circle class="player" cx="234.1" cy="177.1" r="4.5"><title>Grant Nelson</title></circle>
+<circle class="player" cx="226.3" cy="171.6" r="4.5"><title>Norchad Omier</title></circle>
+<circle class="player" cx="256.9" cy="180.8" r="4.5"><title>Rocco Zikarsky</title></circle>
+<circle class="player" cx="232.5" cy="177.9" r="4.5"><title>Jayson Kent</title></circle>
+<circle class="player" cx="244.7" cy="188.6" r="4.5"><title>Mo Bamba</title></circle>
+<circle class="player" cx="215.5" cy="193.5" r="4.5"><title>Johni Broome</title></circle>
+<circle class="player" cx="238.8" cy="182.1" r="4.5"><title>Vladislav Goldin</title></circle>
+<circle class="player" cx="221.2" cy="182.7" r="4.5"><title>Colin Castleton</title></circle>
+<line class="link" x1="262.1" y1="176.6" x2="214.1" y2="128.6"/>
+<text class="label typical" x="107.7" y="125.6">Onyeka Okongwu</text>
+<text class="label" x="215.2" y="123.5">Karl-Anthony Towns</text>
+<text class="label" x="71.2" y="147.9">Alperen Şeng&#252;n</text>
+<line class="link" x1="252.3" y1="141.9" x2="284.3" y2="109.9"/>
+<text class="label" x="284.3" y="106.9">Bam Adebayo</text>
+<line class="link" x1="195.5" y1="163.1" x2="163.5" y2="163.1"/>
+<text class="label" x="57.1" y="167.1">Scottie Barnes</text>
+<line class="link" x1="279.4" y1="158.6" x2="327.4" y2="158.6"/>
+<text class="label" x="327.4" y="162.6">Matas Buzelis</text>
+</g>
+<g transform="translate(504 346)">
+<text class="heading" x="0.0" y="14.0">Like Devin Vassell, 131 players</text>
+<text class="note" x="0.0" y="32.0">low rebounds, low field goal percentage, low blocks, low steals</text>
+<line class="axis" x1="0" y1="250" x2="456" y2="250"/>
+<use href="#everyone"/>
+<circle class="player" cx="278.6" cy="187.4" r="4.5"><title>Jabari Smith Jr.</title></circle>
+<circle class="player" cx="182.2" cy="185.5" r="4.5"><title>V. J. Edgecombe</title></circle>
+<circle class="player" cx="205.6" cy="190.4" r="4.5"><title>Mikal Bridges</title></circle>
+<circle class="player" cx="225.9" cy="200.3" r="4.5"><title>Toumani Camara</title></circle>
+<circle class="player" cx="227.3" cy="172.0" r="4.5"><title>Tim Hardaway Jr.</title></circle>
+<circle class="player" cx="184.0" cy="185.7" r="4.5"><title>Quentin Grimes</title></circle>
+<circle class="player" cx="160.2" cy="200.4" r="4.5"><title>Donte DiVincenzo</title></circle>
+<circle class="player" cx="252.0" cy="174.1" r="4.5"><title>Ace Bailey</title></circle>
+<circle class="player" cx="223.8" cy="194.5" r="4.5"><title>Max Christie</title></circle>
+<circle class="player" cx="213.6" cy="188.5" r="4.5"><title>Duncan Robinson</title></circle>
+<circle class="player" cx="213.5" cy="185.7" r="4.5"><title>Devin Vassell</title></circle>
+<circle class="player" cx="268.2" cy="200.0" r="4.5"><title>Julian Champagnie</title></circle>
+<circle class="player" cx="219.7" cy="175.1" r="4.5"><title>Kyle Kuzma</title></circle>
+<circle class="player" cx="207.7" cy="186.8" r="4.5"><title>Jarace Walker</title></circle>
+<circle class="player" cx="112.7" cy="204.2" r="4.5"><title>Bub Carrington</title></circle>
+<circle class="player" cx="245.5" cy="176.5" r="4.5"><title>Jaylon Tyson</title></circle>
+<circle class="player" cx="220.4" cy="181.0" r="4.5"><title>Jaylen Wells</title></circle>
+<circle class="player" cx="228.4" cy="179.2" r="4.5"><title>Tobias Harris</title></circle>
+<circle class="player" cx="245.2" cy="185.6" r="4.5"><title>Noah Clowney</title></circle>
+<circle class="player" cx="206.0" cy="211.9" r="4.5"><title>A. J. Green</title></circle>
+<circle class="player" cx="211.6" cy="164.3" r="4.5"><title>Klay Thompson</title></circle>
+<circle class="player" cx="175.9" cy="191.8" r="4.5"><title>Pelle Larsson</title></circle>
+<circle class="player" cx="231.6" cy="168.2" r="4.5"><title>Isaiah Joe</title></circle>
+<circle class="player" cx="180.8" cy="155.7" r="4.5"><title>Anfernee Simons</title></circle>
+<circle class="player" cx="283.5" cy="198.5" r="4.5"><title>Rui Hachimura</title></circle>
+<circle class="player" cx="155.6" cy="157.2" r="4.5"><title>Malik Monk</title></circle>
+<circle class="player" cx="205.9" cy="215.1" r="4.5"><title>Royce O&#39;Neale</title></circle>
+<circle class="player" cx="215.4" cy="204.5" r="4.5"><title>Harrison Barnes</title></circle>
+<circle class="player" cx="238.2" cy="199.9" r="4.5"><title>Tristan da Silva</title></circle>
+<circle class="player" cx="195.7" cy="182.8" r="4.5"><title>Will Riley</title></circle>
+<circle class="player" cx="219.3" cy="146.9" r="4.5"><title>Zach LaVine</title></circle>
+<circle class="player" cx="203.4" cy="172.6" r="4.5"><title>Tre Johnson</title></circle>
+<circle class="player" cx="245.0" cy="181.6" r="4.5"><title>Moses Moody</title></circle>
+<circle class="player" cx="234.8" cy="207.8" r="4.5"><title>Sam Hauser</title></circle>
+<circle class="player" cx="200.4" cy="187.4" r="4.5"><title>Kevin Huerter</title></circle>
+<circle class="player" cx="193.3" cy="178.4" r="4.5"><title>Sam Merrill</title></circle>
+<circle class="player" cx="227.0" cy="199.7" r="4.5"><title>Cameron Johnson</title></circle>
+<circle class="player" cx="203.3" cy="202.9" r="4.5"><title>Luke Kennard</title></circle>
+<circle class="player" cx="197.9" cy="215.1" r="4.5"><title>Nique Clifford</title></circle>
+<circle class="player" cx="168.9" cy="188.0" r="4.5"><title>Khris Middleton</title></circle>
+<circle class="player" cx="231.7" cy="183.0" r="4.5"><title>Aaron Nesmith</title></circle>
+<circle class="player" cx="210.7" cy="178.4" r="4.5"><title>Jordan Clarkson</title></circle>
+<circle class="player" cx="207.4" cy="168.4" r="4.5"><title>De&#39;Andre Hunter</title></circle>
+<circle class="player" cx="224.4" cy="191.4" r="4.5"><title>Aaron Wiggins</title></circle>
+<circle class="player" cx="213.5" cy="186.0" r="4.5"><title>Jordan Miller</title></circle>
+<circle class="player" cx="209.0" cy="172.8" r="4.5"><title>Simone Fontecchio</title></circle>
+<circle class="player" cx="223.6" cy="209.4" r="4.5"><title>Cody Williams</title></circle>
+<circle class="player" cx="232.8" cy="213.8" r="4.5"><title>Isaac Okoro</title></circle>
+<circle class="player" cx="239.1" cy="223.5" r="4.5"><title>Luguentz Dort</title></circle>
+<circle class="player" cx="202.3" cy="179.4" r="4.5"><title>Jared McCain</title></circle>
+<circle class="player" cx="220.4" cy="200.2" r="4.5"><title>V&#237;t Krejč&#237;</title></circle>
+<circle class="player" cx="153.5" cy="196.8" r="4.5"><title>Egor D&#235;min</title></circle>
+<circle class="player" cx="215.3" cy="175.8" r="4.5"><title>Corey Kispert</title></circle>
+<circle class="player" cx="233.1" cy="204.9" r="4.5"><title>Christian Braun</title></circle>
+<circle class="player" cx="190.6" cy="203.6" r="4.5"><title>Gary Trent Jr.</title></circle>
+<circle class="player" cx="210.7" cy="155.0" r="4.5"><title>Jaden Hardy</title></circle>
+<circle class="player" cx="147.3" cy="160.3" r="4.5"><title>Jordan Poole</title></circle>
+<circle class="player" cx="152.0" cy="173.8" r="4.5"><title>Caleb Love</title></circle>
+<circle class="player" cx="285.8" cy="205.6" r="4.5"><title>Derrick Jones Jr.</title></circle>
+<circle class="player" cx="210.1" cy="207.4" r="4.5"><title>Kobe Sanders</title></circle>
+<circle class="player" cx="179.2" cy="184.8" r="4.5"><title>Miles McBride</title></circle>
+<circle class="player" cx="216.8" cy="197.5" r="4.5"><title>Landry Shamet</title></circle>
+<circle class="player" cx="209.2" cy="196.9" r="4.5"><title>Sviatoslav Mykhailiuk</title></circle>
+<circle class="player" cx="203.4" cy="216.3" r="4.5"><title>Ben Sheppard</title></circle>
+<circle class="player" cx="233.8" cy="191.4" r="4.5"><title>Gradey Dick</title></circle>
+<circle class="player" cx="172.2" cy="225.8" r="4.5"><title>Terance Mann</title></circle>
+<circle class="player" cx="189.3" cy="241.6" r="4.5"><title>Sion James</title></circle>
+<circle class="player" cx="181.3" cy="200.4" r="4.5"><title>Ousmane Dieng</title></circle>
+<circle class="player" cx="157.4" cy="199.6" r="4.5"><title>Kentavious Caldwell-Pope</title></circle>
+<circle class="player" cx="224.1" cy="225.5" r="4.5"><title>Baylor Scheierman</title></circle>
+<circle class="player" cx="222.9" cy="179.7" r="4.5"><title>Julian Strawther</title></circle>
+<circle class="player" cx="204.6" cy="221.5" r="4.5"><title>Drake Powell</title></circle>
+<circle class="player" cx="213.4" cy="182.3" r="4.5"><title>Jalen Wilson</title></circle>
+<circle class="player" cx="210.9" cy="180.8" r="4.5"><title>Buddy Hield</title></circle>
+<circle class="player" cx="205.6" cy="232.7" r="4.5"><title>Sidy Cissoko</title></circle>
+<circle class="player" cx="225.6" cy="191.6" r="4.5"><title>Kenrich Williams</title></circle>
+<circle class="player" cx="228.5" cy="205.8" r="4.5"><title>Kobe Brown</title></circle>
+<circle class="player" cx="232.0" cy="195.2" r="4.5"><title>Daeqwon Plowden</title></circle>
+<circle class="player" cx="179.3" cy="191.5" r="4.5"><title>Nikola Jović</title></circle>
+<circle class="player" cx="247.3" cy="233.7" r="4.5"><title>Dean Wade</title></circle>
+<circle class="player" cx="223.6" cy="200.7" r="4.5"><title>Bryce McGowens</title></circle>
+<circle class="player" cx="227.1" cy="188.3" r="4.5"><title>Jett Howard</title></circle>
+<circle class="player" cx="257.2" cy="204.9" r="4.5"><title>Carter Bryant</title></circle>
+<circle class="player" cx="154.1" cy="188.2" r="4.5"><title>Tre Mann</title></circle>
+<circle class="player" cx="187.1" cy="194.4" r="4.5"><title>Jamaree Bouyea</title></circle>
+<circle class="player" cx="217.5" cy="201.7" r="4.5"><title>Jordan Hawkins</title></circle>
+<circle class="player" cx="151.9" cy="214.3" r="4.5"><title>Jalen Pickett</title></circle>
+<circle class="player" cx="262.5" cy="208.9" r="4.5"><title>Pete Nance</title></circle>
+<circle class="player" cx="237.8" cy="206.6" r="4.5"><title>Grant Williams</title></circle>
+<circle class="player" cx="236.8" cy="226.8" r="4.5"><title>Josh Green</title></circle>
+<circle class="player" cx="208.7" cy="197.6" r="4.5"><title>Mohamed Diawara</title></circle>
+<circle class="player" cx="112.7" cy="234.6" r="4.5"><title>Mike Conley</title></circle>
+<circle class="player" cx="204.7" cy="185.2" r="4.5"><title>Terrence Shannon Jr.</title></circle>
+<circle class="player" cx="217.1" cy="197.4" r="4.5"><title>Taurean Prince</title></circle>
+<circle class="player" cx="190.2" cy="194.6" r="4.5"><title>Jase Richardson</title></circle>
+<circle class="player" cx="285.7" cy="206.3" r="4.5"><title>Rasheer Fleming</title></circle>
+<circle class="player" cx="162.6" cy="228.4" r="4.5"><title>Gabe Vincent</title></circle>
+<circle class="player" cx="259.1" cy="192.6" r="4.5"><title>Dalton Knecht</title></circle>
+<circle class="player" cx="245.2" cy="186.0" r="4.5"><title>Jamal Cain</title></circle>
+<circle class="player" cx="96.5" cy="244.0" r="4.5"><title>Tyus Jones</title></circle>
+<circle class="player" cx="259.3" cy="167.4" r="4.5"><title>Cam Whitmore</title></circle>
+<circle class="player" cx="253.8" cy="201.7" r="4.5"><title>Jamison Battle</title></circle>
+<circle class="player" cx="255.1" cy="222.0" r="4.5"><title>Johnny Furphy</title></circle>
+<circle class="player" cx="175.3" cy="198.5" r="4.5"><title>Bogdan Bogdanović</title></circle>
+<circle class="player" cx="95.6" cy="223.9" r="4.5"><title>Kam Jones</title></circle>
+<circle class="player" cx="164.4" cy="203.1" r="4.5"><title>AJ Johnson</title></circle>
+<circle class="player" cx="216.5" cy="209.4" r="4.5"><title>Cam Christie</title></circle>
+<circle class="player" cx="219.4" cy="180.5" r="4.5"><title>Max Strus</title></circle>
+<circle class="player" cx="225.6" cy="199.4" r="4.5"><title>Liam McNeeley</title></circle>
+<circle class="player" cx="254.6" cy="208.1" r="4.5"><title>Jae&#39;Sean Tate</title></circle>
+<circle class="player" cx="186.2" cy="201.6" r="4.5"><title>Malachi Smith</title></circle>
+<circle class="player" cx="211.6" cy="238.5" r="4.5"><title>Dorian Finney-Smith</title></circle>
+<circle class="player" cx="231.2" cy="194.7" r="4.5"><title>Ron Harper Jr.</title></circle>
+<circle class="player" cx="261.0" cy="196.7" r="4.5"><title>Duop Reath</title></circle>
+<circle class="player" cx="241.4" cy="183.6" r="4.5"><title>DaRon Holmes II</title></circle>
+<circle class="player" cx="216.2" cy="191.1" r="4.5"><title>Drew Timme</title></circle>
+<circle class="player" cx="190.4" cy="203.8" r="4.5"><title>Chaz Lanier</title></circle>
+<circle class="player" cx="156.9" cy="194.5" r="4.5"><title>RayJ Dennis</title></circle>
+<circle class="player" cx="220.9" cy="190.5" r="4.5"><title>Chris Youngblood</title></circle>
+<circle class="player" cx="227.5" cy="227.4" r="4.5"><title>Brooks Barnhizer</title></circle>
+<circle class="player" cx="212.8" cy="192.2" r="4.5"><title>Alijah Martin</title></circle>
+<circle class="player" cx="202.0" cy="190.3" r="4.5"><title>Pac&#244;me Dadiet</title></circle>
+<circle class="player" cx="193.8" cy="185.0" r="4.5"><title>Bradley Beal</title></circle>
+<circle class="player" cx="229.0" cy="191.9" r="4.5"><title>Isaiah Crawford</title></circle>
+<circle class="player" cx="213.3" cy="182.7" r="4.5"><title>John Tonje</title></circle>
+<circle class="player" cx="199.1" cy="178.9" r="4.5"><title>Sean Pedulla</title></circle>
+<circle class="player" cx="233.2" cy="191.6" r="4.5"><title>James Wiseman</title></circle>
+<circle class="player" cx="231.1" cy="178.7" r="4.5"><title>Harrison Ingram</title></circle>
+<circle class="player" cx="228.1" cy="186.1" r="4.5"><title>Isaac Jones</title></circle>
+<circle class="player" cx="205.4" cy="181.1" r="4.5"><title>Alex Morales</title></circle>
+<circle class="player" cx="213.7" cy="180.5" r="4.5"><title>Noa Essengue</title></circle>
+<line class="link" x1="213.5" y1="185.7" x2="245.5" y2="153.7"/>
+<text class="label typical" x="245.5" y="150.7">Devin Vassell</text>
+<text class="label" x="286.6" y="176.4">Jabari Smith Jr.</text>
+<line class="link" x1="182.2" y1="185.5" x2="150.2" y2="153.5"/>
+<text class="label" x="36.2" y="150.5">V. J. Edgecombe</text>
+<line class="link" x1="205.6" y1="190.4" x2="137.6" y2="122.4"/>
+<text class="label" x="38.8" y="119.4">Mikal Bridges</text>
+<line class="link" x1="225.9" y1="200.3" x2="257.9" y2="232.3"/>
+<text class="label" x="257.9" y="243.3">Toumani Camara</text>
+<line class="link" x1="227.3" y1="172.0" x2="227.3" y2="124.0"/>
+<text class="label" x="166.5" y="121.0">Tim Hardaway Jr.</text>
+</g>
+<g transform="translate(24 616)">
+<text class="heading" x="0.0" y="14.0">Like Neemias Queta, 39 players</text>
+<text class="note" x="0.0" y="32.0">high field goal percentage, high rebounds, high blocks, low assists, low steals</text>
+<line class="axis" x1="0" y1="250" x2="456" y2="250"/>
+<use href="#everyone"/>
+<circle class="player" cx="382.6" cy="81.4" r="4.5"><title>Victor Wembanyama</title></circle>
+<circle class="player" cx="362.1" cy="123.9" r="4.5"><title>Jalen Duren</title></circle>
+<circle class="player" cx="376.5" cy="150.0" r="4.5"><title>Chet Holmgren</title></circle>
+<circle class="player" cx="373.8" cy="188.6" r="4.5"><title>Donovan Clingan</title></circle>
+<circle class="player" cx="400.9" cy="184.6" r="4.5"><title>Deandre Ayton</title></circle>
+<circle class="player" cx="345.7" cy="156.9" r="4.5"><title>Jarrett Allen</title></circle>
+<circle class="player" cx="399.4" cy="173.5" r="4.5"><title>Kel&#39;el Ware</title></circle>
+<circle class="player" cx="417.4" cy="214.5" r="4.5"><title>Rudy Gobert</title></circle>
+<circle class="player" cx="383.2" cy="199.3" r="4.5"><title>Neemias Queta</title></circle>
+<circle class="player" cx="385.4" cy="175.2" r="4.5"><title>Mark Williams</title></circle>
+<circle class="player" cx="334.8" cy="182.2" r="4.5"><title>Ivica Zubac</title></circle>
+<circle class="player" cx="335.4" cy="169.1" r="4.5"><title>Marvin Bagley III</title></circle>
+<circle class="player" cx="360.7" cy="189.0" r="4.5"><title>Isaiah Stewart</title></circle>
+<circle class="player" cx="356.4" cy="225.2" r="4.5"><title>Moussa Diabat&#233;</title></circle>
+<circle class="player" cx="296.5" cy="227.1" r="4.5"><title>Oso Ighodaro</title></circle>
+<circle class="player" cx="437.1" cy="210.7" r="4.5"><title>Ryan Kalkbrenner</title></circle>
+<circle class="player" cx="394.6" cy="189.4" r="4.5"><title>Daniel Gafford</title></circle>
+<circle class="player" cx="349.7" cy="160.3" r="4.5"><title>Paul Reed</title></circle>
+<circle class="player" cx="383.2" cy="196.3" r="4.5"><title>Jaxson Hayes</title></circle>
+<circle class="player" cx="333.8" cy="191.7" r="4.5"><title>Jakob P&#246;ltl</title></circle>
+<circle class="player" cx="337.0" cy="222.0" r="4.5"><title>Luke Kornet</title></circle>
+<circle class="player" cx="283.3" cy="203.3" r="4.5"><title>Isaiah Hartenstein</title></circle>
+<circle class="player" cx="445.1" cy="199.9" r="4.5"><title>Robert Williams III</title></circle>
+<circle class="player" cx="369.5" cy="200.6" r="4.5"><title>Goga Bitadze</title></circle>
+<circle class="player" cx="365.4" cy="226.4" r="4.5"><title>Yves Missi</title></circle>
+<circle class="player" cx="372.8" cy="195.7" r="4.5"><title>Isaiah Jackson</title></circle>
+<circle class="player" cx="356.3" cy="200.4" r="4.5"><title>Karlo Matković</title></circle>
+<circle class="player" cx="448.0" cy="225.2" r="4.5"><title>Mitchell Robinson</title></circle>
+<circle class="player" cx="394.6" cy="229.2" r="4.5"><title>Adem Bona</title></circle>
+<circle class="player" cx="343.2" cy="235.3" r="4.5"><title>Jericho Sims</title></circle>
+<circle class="player" cx="364.5" cy="218.8" r="4.5"><title>Clint Capela</title></circle>
+<circle class="player" cx="376.3" cy="229.4" r="4.5"><title>Dylan Cardwell</title></circle>
+<circle class="player" cx="364.7" cy="190.2" r="4.5"><title>Yanic Konan Niederh&#228;user</title></circle>
+<circle class="player" cx="415.1" cy="210.1" r="4.5"><title>Moussa Ciss&#233;</title></circle>
+<circle class="player" cx="363.2" cy="176.2" r="4.5"><title>Joan Beringer</title></circle>
+<circle class="player" cx="358.5" cy="171.0" r="4.5"><title>Zach Edey</title></circle>
+<circle class="player" cx="371.4" cy="204.8" r="4.5"><title>Khaman Maluach</title></circle>
+<circle class="player" cx="332.2" cy="226.0" r="4.5"><title>Ariel Hukporti</title></circle>
+<circle class="player" cx="320.3" cy="176.2" r="4.5"><title>Charles Bassey</title></circle>
+<line class="link" x1="383.2" y1="199.3" x2="335.2" y2="151.3"/>
+<text class="label typical" x="236.4" y="148.3">Neemias Queta</text>
+<text class="label" x="245.4" y="85.4">Victor Wembanyama</text>
+<text class="label" x="370.1" y="127.9">Jalen Duren</text>
+<line class="link" x1="376.5" y1="150.0" x2="356.5" y2="130.0"/>
+<text class="label" x="257.7" y="127.0">Chet Holmgren</text>
+<line class="link" x1="373.8" y1="188.6" x2="325.8" y2="188.6"/>
+<text class="label" x="211.8" y="192.6">Donovan Clingan</text>
+<line class="link" x1="345.7" y1="156.9" x2="345.7" y2="108.9"/>
+<text class="label" x="296.3" y="105.9">Jarrett Allen</text>
+</g>
+<g transform="translate(504 616)">
+<text class="heading" x="0.0" y="14.0">Like Jake LaRavia, 56 players</text>
+<text class="note" x="0.0" y="32.0">high steals, low points</text>
+<line class="axis" x1="0" y1="250" x2="456" y2="250"/>
+<use href="#everyone"/>
+<circle class="player" cx="259.0" cy="173.2" r="4.5"><title>OG Anunoby</title></circle>
+<circle class="player" cx="172.7" cy="170.0" r="4.5"><title>Reed Sheppard</title></circle>
+<circle class="player" cx="152.7" cy="212.0" r="4.5"><title>Dyson Daniels</title></circle>
+<circle class="player" cx="246.6" cy="205.2" r="4.5"><title>Ausar Thompson</title></circle>
+<circle class="player" cx="262.7" cy="187.5" r="4.5"><title>Kelly Oubre Jr.</title></circle>
+<circle class="player" cx="245.3" cy="219.6" r="4.5"><title>Jake LaRavia</title></circle>
+<circle class="player" cx="194.4" cy="220.5" r="4.5"><title>Cason Wallace</title></circle>
+<circle class="player" cx="229.3" cy="187.6" r="4.5"><title>Bilal Coulibaly</title></circle>
+<circle class="player" cx="270.7" cy="192.2" r="4.5"><title>Zaccharie Risacher</title></circle>
+<circle class="player" cx="252.9" cy="196.5" r="4.5"><title>Ron Holland II</title></circle>
+<circle class="player" cx="266.0" cy="197.8" r="4.5"><title>Tari Eason</title></circle>
+<circle class="player" cx="216.4" cy="187.0" r="4.5"><title>Gui Santos</title></circle>
+<circle class="player" cx="207.3" cy="203.0" r="4.5"><title>Jordan Goodwin</title></circle>
+<circle class="player" cx="182.9" cy="165.9" r="4.5"><title>De&#39;Anthony Melton</title></circle>
+<circle class="player" cx="162.6" cy="235.5" r="4.5"><title>Kris Dunn</title></circle>
+<circle class="player" cx="171.3" cy="219.0" r="4.5"><title>Marcus Smart</title></circle>
+<circle class="player" cx="242.0" cy="187.7" r="4.5"><title>Ziaire Williams</title></circle>
+<circle class="player" cx="269.1" cy="201.3" r="4.5"><title>Javonte Green</title></circle>
+<circle class="player" cx="255.1" cy="178.9" r="4.5"><title>Gary Payton II</title></circle>
+<circle class="player" cx="234.4" cy="208.0" r="4.5"><title>Ja&#39;Kobe Walter</title></circle>
+<circle class="player" cx="184.6" cy="221.7" r="4.5"><title>Herbert Jones</title></circle>
+<circle class="player" cx="256.0" cy="218.0" r="4.5"><title>Keon Ellis</title></circle>
+<circle class="player" cx="171.7" cy="202.1" r="4.5"><title>Caris LeVert</title></circle>
+<circle class="player" cx="228.0" cy="219.2" r="4.5"><title>Will Richard</title></circle>
+<circle class="player" cx="278.0" cy="200.6" r="4.5"><title>Taylor Hendricks</title></circle>
+<circle class="player" cx="145.0" cy="212.1" r="4.5"><title>Dru Smith</title></circle>
+<circle class="player" cx="206.0" cy="199.7" r="4.5"><title>Justin Edwards</title></circle>
+<circle class="player" cx="258.5" cy="207.8" r="4.5"><title>Jamir Watkins</title></circle>
+<circle class="player" cx="306.1" cy="222.3" r="4.5"><title>Jordan Walsh</title></circle>
+<circle class="player" cx="284.8" cy="188.8" r="4.5"><title>Josh Minott</title></circle>
+<circle class="player" cx="291.6" cy="237.1" r="4.5"><title>Spencer Jones</title></circle>
+<circle class="player" cx="242.6" cy="234.3" r="4.5"><title>Josh Okogie</title></circle>
+<circle class="player" cx="192.8" cy="212.1" r="4.5"><title>Alex Caruso</title></circle>
+<circle class="player" cx="181.2" cy="198.9" r="4.5"><title>Jevon Carter</title></circle>
+<circle class="player" cx="285.0" cy="226.0" r="4.5"><title>Mouhamed Gueye</title></circle>
+<circle class="player" cx="218.8" cy="219.2" r="4.5"><title>Rayan Rupert</title></circle>
+<circle class="player" cx="252.9" cy="236.9" r="4.5"><title>Kris Murray</title></circle>
+<circle class="player" cx="298.1" cy="230.1" r="4.5"><title>Hugo Gonz&#225;lez</title></circle>
+<circle class="player" cx="160.4" cy="234.5" r="4.5"><title>Craig Porter Jr.</title></circle>
+<circle class="player" cx="263.0" cy="234.0" r="4.5"><title>Jarred Vanderbilt</title></circle>
+<circle class="player" cx="241.5" cy="219.3" r="4.5"><title>Jaylen Clark</title></circle>
+<circle class="player" cx="201.3" cy="217.3" r="4.5"><title>Kyle Anderson</title></circle>
+<circle class="player" cx="207.2" cy="223.8" r="4.5"><title>Micah Peavy</title></circle>
+<circle class="player" cx="221.1" cy="228.5" r="4.5"><title>Caleb Martin</title></circle>
+<circle class="player" cx="195.1" cy="220.7" r="4.5"><title>Jahmai Mashack</title></circle>
+<circle class="player" cx="137.2" cy="210.4" r="4.5"><title>Elijah Harkless</title></circle>
+<circle class="player" cx="247.5" cy="201.5" r="4.5"><title>Matisse Thybulle</title></circle>
+<circle class="player" cx="257.6" cy="207.0" r="4.5"><title>Julian Phillips</title></circle>
+<circle class="player" cx="229.9" cy="214.8" r="4.5"><title>Larry Nance Jr.</title></circle>
+<circle class="player" cx="158.2" cy="205.8" r="4.5"><title>Bronny James</title></circle>
+<circle class="player" cx="237.5" cy="222.5" r="4.5"><title>Leaky Black</title></circle>
+<circle class="player" cx="224.9" cy="207.0" r="4.5"><title>Jalen Slawson</title></circle>
+<circle class="player" cx="162.9" cy="204.6" r="4.5"><title>Jordan McLaughlin</title></circle>
+<circle class="player" cx="240.6" cy="206.2" r="4.5"><title>Malevy Leons</title></circle>
+<circle class="player" cx="238.1" cy="196.1" r="4.5"><title>Adou Thiero</title></circle>
+<circle class="player" cx="223.6" cy="192.3" r="4.5"><title>Chris Ma&#241;on</title></circle>
+<line class="link" x1="245.3" y1="219.6" x2="313.3" y2="219.6"/>
+<text class="label typical" x="313.3" y="223.6">Jake LaRavia</text>
+<text class="label" x="267.0" y="177.2">OG Anunoby</text>
+<text class="label" x="65.9" y="174.0">Reed Sheppard</text>
+<text class="label" x="45.9" y="201.0">Dyson Daniels</text>
+<line class="link" x1="246.6" y1="205.2" x2="246.6" y2="157.2"/>
+<text class="label" x="193.4" y="154.2">Ausar Thompson</text>
+<line class="link" x1="262.7" y1="187.5" x2="310.7" y2="139.5"/>
+<text class="label" x="310.7" y="136.5">Kelly Oubre Jr.</text>
+</g>
+</svg>

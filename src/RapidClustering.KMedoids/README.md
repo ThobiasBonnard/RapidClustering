@@ -121,7 +121,7 @@ The score is a guide, not a proof. On 120 generated data sets, it found the real
 ### Samples
 
 - [Atlantic storm tracks](https://github.com/ThobiasBonnard/RapidClustering/blob/main/samples/StormTracks/README.md) groups paths of different lengths, and compares several numbers of clusters.
-- [NBA player archetypes](https://github.com/ThobiasBonnard/RapidClustering/blob/main/samples/NbaArchetypes/README.md) groups players by playing style.
+- [NBA player archetypes](https://github.com/ThobiasBonnard/RapidClustering/blob/main/samples/NbaArchetypes/README.md) gives a playing style to 428 players. It uses `ScaleFeatures`, `Attempts`, `MedoidSilhouette` and `FindCluster`.
 
 ## Result
 

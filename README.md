@@ -42,7 +42,7 @@ foreach (var cluster in result.Clusters)
 ## Samples
 
 - [Atlantic storm tracks](samples/StormTracks/README.md) analyzes where storms form and which routes they follow. It uses both packages, and a distance between paths of different lengths.
-- [NBA player archetypes](samples/NbaArchetypes/README.md) groups players by playing style, and shows the real player who represents each style.
+- [NBA player archetypes](samples/NbaArchetypes/README.md) gives a playing style to 428 players, finds who plays like whom, and draws a map of the league.
 
 ## Build
 
@@ -59,4 +59,4 @@ See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
-[MIT](LICENSE), except the data file of the NBA sample, which is under [CC BY-SA 4.0](samples/NbaArchetypes/README.md#data).
+[MIT](LICENSE), except the data file and the map of the NBA sample, which are under [CC BY-SA 4.0](samples/NbaArchetypes/README.md#data).
