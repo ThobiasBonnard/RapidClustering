@@ -17,7 +17,10 @@ internal readonly struct ItemVectors
 
     public long AllocatedBytes { get; }
 
-    public static ItemVectors Measure<T, TNumber>(IReadOnlyList<T> items, Func<T, TNumber[]> features)
+    public static ItemVectors Measure<T, TNumber>(
+        IReadOnlyList<T> items,
+        Func<T, TNumber[]> features,
+        bool scale)
         where TNumber : INumber<TNumber>
     {
         var vectors = new TNumber[items.Count][];
@@ -26,11 +29,14 @@ internal readonly struct ItemVectors
             vectors[index] = features(items[index]);
         }
 
-        var converted = Convert(vectors, nameof(features));
+        var converted = Convert(vectors, scale, nameof(features));
         return new ItemVectors(converted.Values, converted.AllocatedBytes + BytesOfArray<TNumber[]>(vectors.Length));
     }
 
-    public static ItemVectors Convert<TNumber>(IReadOnlyList<TNumber[]> vectors, string parameterName)
+    public static ItemVectors Convert<TNumber>(
+        IReadOnlyList<TNumber[]> vectors,
+        bool scale,
+        string parameterName)
         where TNumber : INumber<TNumber>
     {
         var length = vectors.Count == 0 ? 0 : vectors[0]?.Length ?? 0;
@@ -39,57 +45,33 @@ internal readonly struct ItemVectors
             ThrowIfInvalid(vectors[index], index, length, parameterName);
         }
 
-        if (vectors is IReadOnlyList<float[]> alreadyConverted)
+        if (!scale && vectors is IReadOnlyList<float[]> alreadyConverted)
         {
             return new ItemVectors(alreadyConverted, 0);
         }
 
-        var origin = FindOrigin(vectors, length);
+        var units = scale ? FeatureUnits.MakeEqual(vectors, length) : FeatureUnits.Keep(vectors, length);
         var converted = new float[vectors.Count][];
         for (var index = 0; index < converted.Length; index++)
         {
-            converted[index] = MeasureFrom(origin, vectors[index]);
+            converted[index] = units.Measure(vectors[index]);
         }
 
         return new ItemVectors(
             converted,
             BytesOfArray<float[]>(converted.Length)
                 + (converted.Length * BytesOfArray<float>(length))
-                + BytesOfArray<double>(length));
+                + (2 * BytesOfArray<double>(length)));
     }
 
-    private static double[] FindOrigin<TNumber>(IReadOnlyList<TNumber[]> vectors, int length)
-        where TNumber : INumber<TNumber>
+    public static void ThrowIfScaledWithoutFeatures(bool scaleFeatures)
     {
-        var origin = new double[length];
-        for (var index = 0; index < vectors.Count; index++)
+        if (scaleFeatures)
         {
-            var vector = vectors[index];
-            for (var dimension = 0; dimension < length; dimension++)
-            {
-                origin[dimension] += ToDouble(vector[dimension]);
-            }
+            throw new ArgumentException(
+                "Only features and vectors can be scaled. A distance function compares the items as they are.",
+                "ScaleFeatures");
         }
-
-        for (var dimension = 0; dimension < length; dimension++)
-        {
-            origin[dimension] = Math.Round(origin[dimension] / vectors.Count);
-        }
-
-        return origin;
-    }
-
-    private static float[] MeasureFrom<TNumber>(double[] origin, TNumber[] vector)
-        where TNumber : INumber<TNumber>
-    {
-        var measured = new float[origin.Length];
-        for (var dimension = 0; dimension < measured.Length; dimension++)
-        {
-            var value = ToDouble(vector[dimension]) - origin[dimension];
-            measured[dimension] = (float)Math.Clamp(value, -float.MaxValue, float.MaxValue);
-        }
-
-        return measured;
     }
 
     private static void ThrowIfInvalid<TNumber>(TNumber[]? vector, int index, int length, string parameterName)
@@ -110,7 +92,7 @@ internal readonly struct ItemVectors
 
         foreach (var value in vector)
         {
-            if (!(Math.Abs(ToDouble(value)) <= float.MaxValue))
+            if (!(Math.Abs(double.CreateSaturating(value)) <= float.MaxValue))
             {
                 throw new ArgumentException(
                     $"Item {index} has the value {value}. Values must be between {-float.MaxValue} and " +
@@ -119,9 +101,6 @@ internal readonly struct ItemVectors
             }
         }
     }
-
-    private static double ToDouble<TNumber>(TNumber value)
-        where TNumber : INumber<TNumber> => double.CreateSaturating(value);
 
     private static long BytesOfArray<TElement>(int length) =>
         BytesPerArrayObject + (((((long)length * Unsafe.SizeOf<TElement>()) + sizeof(long) - 1) / sizeof(long)) * sizeof(long));

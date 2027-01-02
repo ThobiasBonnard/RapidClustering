@@ -69,8 +69,9 @@ public static class Hdbscan
     {
         ArgumentNullException.ThrowIfNull(items);
         ArgumentNullException.ThrowIfNull(features);
+        options ??= new HdbscanOptions();
         var itemList = items.ToReadOnlyList();
-        return Run(itemList, ItemVectors.Measure(itemList, features), minClusterSize, options);
+        return Run(itemList, ItemVectors.Measure(itemList, features, options.ScaleFeatures), minClusterSize, options);
     }
 
     /// <summary>
@@ -96,8 +97,10 @@ public static class Hdbscan
         where TNumber : INumber<TNumber>
     {
         ArgumentNullException.ThrowIfNull(vectors);
+        options ??= new HdbscanOptions();
         var vectorList = vectors.ToReadOnlyList();
-        return Run(vectorList, ItemVectors.Convert(vectorList, nameof(vectors)), minClusterSize, options);
+        var converted = ItemVectors.Convert(vectorList, options.ScaleFeatures, nameof(vectors));
+        return Run(vectorList, converted, minClusterSize, options);
     }
 
     /// <summary>
@@ -131,6 +134,8 @@ public static class Hdbscan
     {
         ArgumentNullException.ThrowIfNull(items);
         ArgumentNullException.ThrowIfNull(distance);
+        options ??= new HdbscanOptions();
+        ItemVectors.ThrowIfScaledWithoutFeatures(options.ScaleFeatures);
         var itemList = items.ToReadOnlyList();
         return Run(itemList, new CustomDistances<T>(itemList, distance), minClusterSize, options);
     }
@@ -139,17 +144,17 @@ public static class Hdbscan
         IReadOnlyList<T> items,
         ItemVectors vectors,
         int minClusterSize,
-        HdbscanOptions? options) =>
+        HdbscanOptions options) =>
         Run(items, EuclideanDistances.Create(vectors.Values), minClusterSize, options);
 
     private static HdbscanResult<T> Run<T, TDistances>(
         IReadOnlyList<T> items,
         TDistances distances,
         int minClusterSize,
-        HdbscanOptions? options)
+        HdbscanOptions options)
         where TDistances : struct, IIndexedDistances
     {
-        var (assignments, clusterCount) = FindClusters(distances, minClusterSize, options ?? new HdbscanOptions());
+        var (assignments, clusterCount) = FindClusters(distances, minClusterSize, options);
         return new HdbscanResult<T>(items, assignments, clusterCount);
     }
 
