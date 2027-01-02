@@ -4,13 +4,6 @@ internal static class ClusterSelection
 {
     private const int NotNumbered = -2;
 
-    public static (int[] Assignments, int ClusterCount) LeaveEveryItemOut(int itemCount)
-    {
-        var assignments = new int[itemCount];
-        Array.Fill(assignments, HdbscanResult.Noise);
-        return (assignments, 0);
-    }
-
     public static (int[] Assignments, int ClusterCount) SelectMostStable(CondensedTree tree)
     {
         var selected = FindSelectedClusters(tree, FindClustersMoreStableThanTheirParts(tree));

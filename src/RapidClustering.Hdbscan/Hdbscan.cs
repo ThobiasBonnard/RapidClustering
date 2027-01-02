@@ -154,29 +154,28 @@ public static class Hdbscan
         HdbscanOptions options)
         where TDistances : struct, IIndexedDistances
     {
-        var (assignments, clusterCount) = FindClusters(distances, minClusterSize, options);
-        return new HdbscanResult<T>(items, assignments, clusterCount);
-    }
-
-    private static (int[] Assignments, int ClusterCount) FindClusters<TDistances>(
-        TDistances distances,
-        int minClusterSize,
-        HdbscanOptions options)
-        where TDistances : struct, IIndexedDistances
-    {
         ArgumentOutOfRangeException.ThrowIfLessThan(minClusterSize, SmallestClusterSize);
         var workerCount = WorkerTeam.ChooseSize(options.MaxDegreeOfParallelism, distances.ItemCount);
         ThrowIfInvalidMinSamples(options.MinSamples, distances.ItemCount);
         if (distances.ItemCount < minClusterSize)
         {
-            return ClusterSelection.LeaveEveryItemOut(distances.ItemCount);
+            return LeaveEveryItemOut(items);
         }
 
         using var team = new WorkerTeam(workerCount);
         var coreDistances = CoreDistances.Measure(distances, options.MinSamples ?? minClusterSize, team);
         var spanningTree = SpanningTree.Connect(distances, coreDistances, team);
         var hierarchy = MergeHierarchy.Build(spanningTree);
-        return ClusterSelection.SelectMostStable(CondensedTree.Build(hierarchy, minClusterSize));
+        var tree = CondensedTree.Build(hierarchy, minClusterSize);
+        var (assignments, clusterCount) = ClusterSelection.SelectMostStable(tree);
+        return new HdbscanResult<T>(items, assignments, clusterCount, OutlierScores.Measure(tree));
+    }
+
+    private static HdbscanResult<T> LeaveEveryItemOut<T>(IReadOnlyList<T> items)
+    {
+        var assignments = new int[items.Count];
+        Array.Fill(assignments, HdbscanResult.Noise);
+        return new HdbscanResult<T>(items, assignments, clusterCount: 0, new double[items.Count]);
     }
 
     private static void ThrowIfInvalidMinSamples(int? minSamples, int itemCount)

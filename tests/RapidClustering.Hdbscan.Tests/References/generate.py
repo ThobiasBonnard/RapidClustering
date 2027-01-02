@@ -1,6 +1,7 @@
 import json
 from pathlib import Path
 
+import hdbscan
 import numpy as np
 from sklearn.cluster import HDBSCAN
 
@@ -24,10 +25,14 @@ def write_reference(name, points, metric, min_cluster_size, min_samples):
     model = HDBSCAN(
         min_cluster_size=min_cluster_size, min_samples=min_samples, metric=metric, algorithm="brute", copy=True)
     assignments = number_in_order_of_items(model.fit(points.astype(np.float64)).labels_)
+    scorer = hdbscan.HDBSCAN(
+        min_cluster_size=min_cluster_size, min_samples=min_samples - 1, metric=metric, algorithm="generic")
+    outlier_scores = scorer.fit(points.astype(np.float64)).outlier_scores_
     reference = {
         "minClusterSize": min_cluster_size,
         "minSamples": min_samples,
         "assignments": assignments,
+        "outlierScores": [round(score, 4) for score in outlier_scores.tolist()],
         "items": [[round(value, 4) for value in point] for point in points.tolist()],
     }
     path = Path(__file__).parent / f"{name}.json"

@@ -48,6 +48,23 @@ No group: Grace
 
 The items can be of any type, in an array, a list or a LINQ query. They are compared with the Euclidean distance.
 
+### The most unusual items
+
+`OutlierScores` tells how unusual each item is, from 0 to 1, in the same order as the items:
+
+```csharp
+foreach (var (customer, score) in customers.Zip(result.OutlierScores).OrderByDescending(pair => pair.Second).Take(3))
+{
+    Console.WriteLine($"{customer.Name}: {score:F2}");
+}
+```
+
+With the customers above, Grace gets 0.97 and everyone else 0.
+
+An item is compared with the group next to it, not with the whole data set. The same gap can be normal around a sparse group and unusual around a dense one. Items that belong to a cluster have a score too, so you can also find those at its edge.
+
+There is no limit that works for every data set: sort the items, and look at the first ones.
+
 ### Numbers with different units
 
 An income goes up to tens of thousands and an age to about a hundred. Compared as they are, the income decides almost alone. Set `ScaleFeatures` to make them count the same:
@@ -109,6 +126,7 @@ The distance must be symmetric, between 0 and the largest `float`, and does not 
 | `Unclustered` | The items that are in no cluster |
 | `Assignments` | For each item, the number of its cluster, or `HdbscanResult.Noise` (-1) if it is in no cluster |
 | `ClusterCount` | The number of clusters |
+| `OutlierScores` | For each item, how unusual it is compared with the items around it, from 0 to 1 |
 
 Clusters are numbered in the order of their first item. There is no random draw, and the order of the items does not change the groups.
 
@@ -144,5 +162,6 @@ Items at exactly the same distance are separated at the same time, as in the def
 ## Papers
 
 - R. J. G. B. Campello, D. Moulavi, J. Sander, [Density-Based Clustering Based on Hierarchical Density Estimates](https://doi.org/10.1007/978-3-642-37456-2_14), 2013: the algorithm
+- R. J. G. B. Campello, D. Moulavi, A. Zimek, J. Sander, [Hierarchical Density Estimates for Data Clustering, Visualization, and Outlier Detection](https://doi.org/10.1145/2733381), 2015: the outlier scores, called GLOSH
 - L. McInnes, J. Healy, [Accelerated Hierarchical Density Based Clustering](https://arxiv.org/abs/1705.07321), 2017: the definitions used here, and the search for the shortest link of every group at once
 - J. H. Friedman, J. L. Bentley, R. A. Finkel, [An Algorithm for Finding Best Matches in Logarithmic Expected Time](https://doi.org/10.1145/355744.355745), 1977: the blocks of close vectors, split in two along the widest dimension

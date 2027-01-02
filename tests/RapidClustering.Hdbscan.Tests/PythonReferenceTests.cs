@@ -6,6 +6,7 @@ namespace RapidClustering.Tests;
 public class PythonReferenceTests
 {
     private const double LargestShareOfDifferentItems = 0.005;
+    private const double ScorePrecision = 0.001;
 
     [Theory]
     [InlineData("plane-euclidean")]
@@ -30,12 +31,20 @@ public class PythonReferenceTests
     private static void AssertCloseToPython(Reference reference, HdbscanResult result)
     {
         var differences = reference.Assignments.Zip(result.Assignments).Count(pair => pair.First != pair.Second);
+        var scoreDifferences = reference.OutlierScores.Zip(result.OutlierScores)
+            .Count(pair => Math.Abs(pair.First - pair.Second) > ScorePrecision);
 
         Assert.Equal(reference.Assignments.Max() + 1, result.ClusterCount);
         Assert.InRange(differences, 0, reference.Items.Length * LargestShareOfDifferentItems);
+        Assert.InRange(scoreDifferences, 0, reference.Items.Length * LargestShareOfDifferentItems);
     }
 
-    private sealed record Reference(int MinClusterSize, int MinSamples, int[] Assignments, float[][] Items)
+    private sealed record Reference(
+        int MinClusterSize,
+        int MinSamples,
+        int[] Assignments,
+        double[] OutlierScores,
+        float[][] Items)
     {
         public HdbscanOptions Options => new() { MinSamples = MinSamples };
 
