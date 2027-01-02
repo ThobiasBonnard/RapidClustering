@@ -21,6 +21,7 @@ internal readonly record struct MemoryUse(
     private const long BytesPerSampledItemToWeigh = sizeof(double) + sizeof(int);
     private const long BytesPerSampledItemToTrackNearest = sizeof(int) + (2 * sizeof(float));
     private const long BytesPerClusterToHoldMedoids = 5 * sizeof(int);
+    private const long BytesPerClusterToNumber = sizeof(int);
     private const long BytesPerClusterToCostRemoval = sizeof(double);
     private const long BytesPerClusterToGroupItems = 112;
     private const long BytesPerClusterAndWorkerToCompareSwaps = sizeof(double);
@@ -43,6 +44,7 @@ internal readonly record struct MemoryUse(
 
     private long BytesPerCluster =>
         BytesPerClusterToHoldMedoids
+        + BytesPerClusterToNumber
         + BytesPerClusterToCostRemoval
         + BytesPerClusterToGroupItems
         + (3 * BytesPerComparedItem)

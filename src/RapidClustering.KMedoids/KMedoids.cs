@@ -196,8 +196,9 @@ public static class KMedoids
         var search = new RepeatedSearch<TCompared>(
             itemDistances, clusterCount, sampleSize, options.MaxPasses, random, team);
         var best = search.FindBest(options.Attempts);
+        best.NumberClustersInOrderOfItems();
         var finder = new MedoidFinder<T, TCompared>(
-            [.. best.Medoids.Select(medoid => comparedItems[medoid])], prepare, distance);
+            best.Medoids, [.. best.Medoids.Select(medoid => comparedItems[medoid])], prepare, distance);
         return new KMedoidsResult<T>(
             items, best.Medoids, best.Assignments, best.TotalDistance, best.Silhouette, finder.FindNearest);
     }

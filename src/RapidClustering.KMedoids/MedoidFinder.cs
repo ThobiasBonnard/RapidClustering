@@ -1,6 +1,7 @@
 namespace RapidClustering;
 
 internal sealed class MedoidFinder<T, TCompared>(
+    int[] medoidIndexes,
     TCompared[] medoids,
     Func<T, TCompared> prepare,
     Func<TCompared, TCompared, double> distance)
@@ -18,7 +19,8 @@ internal sealed class MedoidFinder<T, TCompared>(
                 throw ItemDistances.Invalid(value, $"the new item and medoid {cluster}");
             }
 
-            if (value < nearestDistance)
+            if (value < nearestDistance
+                || (value == nearestDistance && medoidIndexes[cluster] < medoidIndexes[nearest]))
             {
                 nearest = cluster;
                 nearestDistance = value;

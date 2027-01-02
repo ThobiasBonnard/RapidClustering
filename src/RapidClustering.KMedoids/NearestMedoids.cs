@@ -3,6 +3,7 @@ namespace RapidClustering;
 internal sealed class NearestMedoids<T>(ItemDistances<T> distances, int clusterCount)
 {
     private const int ItemsPerBlock = 64;
+    private const int NotNumbered = -1;
 
     private readonly T[] _medoidItems = new T[clusterCount];
     private readonly double[] _blockTotals = new double[((distances.ItemCount - 1) / ItemsPerBlock) + 1];
@@ -19,7 +20,8 @@ internal sealed class NearestMedoids<T>(ItemDistances<T> distances, int clusterC
     public void Assign(ReadOnlySpan<int> medoids, WorkerTeam team)
     {
         medoids.CopyTo(Medoids);
-        distances.CopyTo(_medoidItems, medoids);
+        Array.Sort(Medoids);
+        distances.CopyTo(_medoidItems, Medoids);
         team.ForEachBlock(distances.ItemCount, ItemsPerBlock, (_, start, end) =>
         {
             var total = 0.0;
@@ -37,6 +39,25 @@ internal sealed class NearestMedoids<T>(ItemDistances<T> distances, int clusterC
 
         TotalDistance = _blockTotals.Sum();
         Silhouette = clusterCount == 1 ? 0 : _blockSilhouettes.Sum() / distances.ItemCount;
+    }
+
+    public void NumberClustersInOrderOfItems()
+    {
+        var numbers = new int[clusterCount];
+        Array.Fill(numbers, NotNumbered);
+        var numberedClusters = 0;
+        for (var index = 0; index < Assignments.Length; index++)
+        {
+            var cluster = Assignments[index];
+            if (numbers[cluster] == NotNumbered)
+            {
+                numbers[cluster] = numberedClusters++;
+            }
+
+            Assignments[index] = numbers[cluster];
+        }
+
+        Array.Sort(numbers, Medoids);
     }
 
     private (double Nearest, double SecondNearest) AssignItem(int index)
