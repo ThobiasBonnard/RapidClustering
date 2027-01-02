@@ -111,7 +111,7 @@ With 20,000 items that form groups and all threads, RapidClustering is about 25 
 ### Where RapidClustering is slower or gains little
 
 - **Without groups and with 1 thread, `HdbscanSharp` is faster**: 11 seconds instead of 14 on `scattered-20000`. RapidClustering is fast because it skips the vectors that are too far to matter, and there are none in this data set.
-- **With a distance function, nothing is skipped.** These results only apply to `Hdbscan.Cluster(vectors, minClusterSize)`.
+- **With a distance function, nothing is skipped.** These results only apply to the Euclidean distance between vectors or features.
 - **`HdbscanSharp` uses little memory too**: 0.06 GB instead of 0.05 GB on `groups-20000`.
 
 ### What is measured for HDBSCAN

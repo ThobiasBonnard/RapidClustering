@@ -1,5 +1,3 @@
-using System.Runtime.CompilerServices;
-
 namespace RapidClustering;
 
 internal static class SampleSizing
@@ -8,15 +6,15 @@ internal static class SampleSizing
     private const int SmallestUsefulSampleWithoutClusters = 40;
     private const int SmallestUsefulSamplePerCluster = 2;
 
-    public static int Choose<T>(int itemCount, int clusterCount, KMedoidsOptions options)
+    public static int Choose(MemoryUse memoryUse, KMedoidsOptions options)
     {
+        var (itemCount, clusterCount) = (memoryUse.ItemCount, memoryUse.ClusterCount);
         ThrowIfSmallerThanClusterCount(options.SampleSize, clusterCount);
 
         var wantedSize = options.SampleSize ?? Math.Max(clusterCount, GrowWithLogarithm(itemCount, clusterCount));
         var sampleSize = Math.Min(wantedSize, itemCount);
         if (options.MemoryBudgetInBytes is { } budget)
         {
-            var memoryUse = new MemoryUse(itemCount, clusterCount, Unsafe.SizeOf<T>());
             sampleSize = ShrinkToBudget(sampleSize, budget, memoryUse);
         }
 

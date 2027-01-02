@@ -1,6 +1,11 @@
 namespace RapidClustering;
 
-internal readonly record struct MemoryUse(int ItemCount, int ClusterCount, int BytesPerItemCopy)
+internal readonly record struct MemoryUse(
+    int ItemCount,
+    int ClusterCount,
+    int BytesPerComparedItem,
+    int BytesPerGroupedItem,
+    long BytesAlreadyAllocated)
 {
     private const long BytesForObjectHeaders = 2560;
     private const long BytesPerWorker = 384;
@@ -15,26 +20,36 @@ internal readonly record struct MemoryUse(int ItemCount, int ClusterCount, int B
     private const long BytesPerSampledItemToTrackNearest = sizeof(int) + (2 * sizeof(float));
     private const long BytesPerClusterToDraw = sizeof(int);
     private const long BytesPerClusterToCostRemoval = sizeof(double);
+    private const long BytesPerClusterToGroupItems = 112;
     private const long BytesPerClusterAndWorkerToCompareSwaps = sizeof(double);
 
-    private static long BytesPerItem =>
+    private long BytesPerItem =>
         BytesPerItemToDraw
         + BytesPerItemToRank
         + BytesPerItemToMarkMedoids
         + BytesPerItemToAssign
-        + BytesPerItemToSumByBlock;
+        + BytesPerItemToSumByBlock
+        + BytesPerGroupedItem;
 
     private long BytesWithoutSample =>
         BytesForObjectHeaders
+        + BytesAlreadyAllocated
         + (WorkerTeam.LargestSizeFor(ItemCount) * BytesPerWorkerWithBuffer)
         + (ItemCount * BytesPerItem)
-        + (ClusterCount * (BytesPerClusterToDraw + BytesPerClusterToCostRemoval + BytesPerItemCopy));
+        + (ClusterCount * BytesPerCluster);
+
+    private long BytesPerCluster =>
+        BytesPerClusterToDraw
+        + BytesPerClusterToCostRemoval
+        + BytesPerClusterToGroupItems
+        + BytesPerComparedItem
+        + BytesPerGroupedItem;
 
     private long BytesPerWorkerWithBuffer => BytesPerWorker + (ClusterCount * BytesPerClusterAndWorkerToCompareSwaps);
 
     private long BytesPerSampledItem =>
         (ItemCount * BytesPerDistance)
-        + BytesPerItemCopy
+        + BytesPerComparedItem
         + BytesPerSampledItemToDraw
         + BytesPerSampledItemToWeigh
         + BytesPerSampledItemToTrackNearest;

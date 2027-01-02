@@ -4,14 +4,14 @@ internal static class ClusterSelection
 {
     private const int NotNumbered = -2;
 
-    public static HdbscanResult LeaveEveryItemOut(int itemCount)
+    public static (int[] Assignments, int ClusterCount) LeaveEveryItemOut(int itemCount)
     {
         var assignments = new int[itemCount];
         Array.Fill(assignments, HdbscanResult.Noise);
-        return new HdbscanResult(assignments, 0);
+        return (assignments, 0);
     }
 
-    public static HdbscanResult SelectMostStable(CondensedTree tree)
+    public static (int[] Assignments, int ClusterCount) SelectMostStable(CondensedTree tree)
     {
         var selected = FindSelectedClusters(tree, FindClustersMoreStableThanTheirParts(tree));
         var numbers = new int[tree.ClusterCount];
@@ -35,7 +35,7 @@ internal static class ClusterSelection
             assignments[item] = numbers[cluster];
         }
 
-        return new HdbscanResult(assignments, clusterCount);
+        return (assignments, clusterCount);
     }
 
     private static bool[] FindClustersMoreStableThanTheirParts(CondensedTree tree)

@@ -9,9 +9,12 @@ public class InvalidInputTests
     [Fact]
     public void RejectsMissingArguments()
     {
-        Assert.Throws<ArgumentNullException>("vectors", () => Hdbscan.Cluster(null!, 2));
+        Assert.Throws<ArgumentNullException>("vectors", () => Hdbscan.Cluster<float>(null!, 2));
         Assert.Throws<ArgumentNullException>("items", () => Hdbscan.Cluster<double>(null!, 2, Gap));
-        Assert.Throws<ArgumentNullException>("distance", () => Hdbscan.Cluster(Items, 2, null!));
+        Assert.Throws<ArgumentNullException>("distance", () => Hdbscan.Cluster(Items, 2, distance: null!));
+        Assert.Throws<ArgumentNullException>("items", () => Hdbscan.Cluster<double>(null!, 2, item => [item]));
+        Assert.Throws<ArgumentNullException>(
+            "features", () => Hdbscan.Cluster(Items, 2, (Func<double, double[]>)null!));
     }
 
     [Theory]

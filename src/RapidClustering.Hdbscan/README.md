@@ -14,35 +14,70 @@ dotnet add package RapidClustering.Hdbscan
 
 ## Usage
 
+Pass your items and the numbers that describe them:
+
 ```csharp
 using RapidClustering;
 
-float[][] vectors = [[1, 1], [1, 2], [2, 1], [50, 50], [50, 51], [51, 50], [200, 0]];
+Customer[] customers =
+[
+    new("Ana", 24, 3), new("Ben", 26, 4), new("Chloe", 25, 2),
+    new("David", 61, 30), new("Emma", 63, 28), new("Farid", 60, 31),
+    new("Grace", 40, 95),
+];
+
+var result = Hdbscan.Cluster(customers, minClusterSize: 3, customer => [customer.Age, customer.Orders]);
+
+foreach (var cluster in result.Clusters)
+{
+    Console.WriteLine($"Group: {string.Join(", ", cluster.Items.Select(customer => customer.Name))}");
+}
+
+Console.WriteLine($"No group: {string.Join(", ", result.Unclustered.Select(customer => customer.Name))}");
+
+record Customer(string Name, int Age, int Orders);
+```
+
+It prints:
+
+```text
+Group: Ana, Ben, Chloe
+Group: David, Emma, Farid
+No group: Grace
+```
+
+The items can be of any type, in an array, a list or a LINQ query. They are compared with the Euclidean distance, so a number with large values counts more than the others.
+
+### Vectors
+
+If your items already have a vector, such as the embedding of a text, pass it directly. You can also pass vectors without items. Any type of number works, and `float` uses the least memory.
+
+```csharp
+var result = Hdbscan.Cluster(documents, minClusterSize: 10, document => document.Embedding);
+```
+
+```csharp
+double[][] vectors = [[1, 1], [1, 2], [2, 1], [50, 50], [50, 51], [51, 50], [200, 0]];
 
 var result = Hdbscan.Cluster(vectors, minClusterSize: 3);
-
-for (var i = 0; i < vectors.Length; i++)
-{
-    var cluster = result.Assignments[i];
-    var group = cluster == HdbscanResult.Noise ? "no group" : $"group {cluster}";
-    Console.WriteLine($"({string.Join(", ", vectors[i])}) is in {group}");
-}
 ```
 
-Vectors are compared with the Euclidean distance, computed with 32-bit numbers and SIMD instructions. For another distance, pass a function of [`VectorDistance`](https://github.com/ThobiasBonnard/RapidClustering/blob/main/src/RapidClustering.Core/README.md):
+### Any other distance
+
+Pass a function that compares two items:
 
 ```csharp
+string[] words = ["cat", "car", "cap", "elephant", "elephants", "elegant"];
+
+var result = Hdbscan.Cluster(words, minClusterSize: 3, (a, b) => Math.Abs(a.Length - b.Length));
+```
+
+[`VectorDistance`](https://github.com/ThobiasBonnard/RapidClustering/blob/main/src/RapidClustering.Core/README.md) has other distances between `float[]` vectors:
+
+```csharp
+float[][] vectors = [[1, 1], [1, 2], [2, 1], [50, 50], [50, 51], [51, 50], [200, 0]];
+
 var result = Hdbscan.Cluster(vectors, minClusterSize: 3, VectorDistance.Manhattan);
-```
-
-### Any other item
-
-The items can be of any type if you pass a distance function:
-
-```csharp
-double[] prices = [10, 11, 12, 50, 52, 53, 200];
-
-var result = Hdbscan.Cluster(prices, minClusterSize: 3, (a, b) => Math.Abs(a - b));
 ```
 
 The distance must be symmetric, between 0 and the largest `float`, and does not have to respect the triangle inequality. An invalid distance throws an exception.
@@ -59,6 +94,8 @@ The distance must be symmetric, between 0 and the largest `float`, and does not 
 
 | Property | Meaning |
 |---|---|
+| `Clusters` | The clusters, each with its `Items` |
+| `Unclustered` | The items that are in no cluster |
 | `Assignments` | For each item, the number of its cluster, or `HdbscanResult.Noise` (-1) if it is in no cluster |
 | `ClusterCount` | The number of clusters |
 
@@ -81,10 +118,10 @@ With more than one thread, your distance function is called from several threads
 
 The distances are computed when they are needed and never stored, so the memory is proportional to the number of items.
 
-- **With vectors and no distance function**, vectors that are close to each other are kept in blocks of 64, and blocks that are too far to matter are skipped. The result is the same, and large data sets are much faster. It does not help when the vectors are scattered evenly in many dimensions.
+- **Without a distance function**, vectors that are close to each other are kept in blocks of 64, and blocks that are too far to matter are skipped. The result is the same, and large data sets are much faster. It does not help when the vectors are scattered evenly in many dimensions.
 - **With a distance function**, almost every pair of items is compared, because nothing is known about the distance. The time is then proportional to the square of the number of items: twice as many items take about four times longer.
 
-For the Euclidean distance, `Hdbscan.Cluster(vectors, minClusterSize)` is therefore much faster than passing `VectorDistance.Euclidean`.
+The Euclidean distance is computed with 32-bit numbers and SIMD instructions. Passing `VectorDistance.Euclidean` gives the same result, but is much slower.
 
 [The benchmarks](https://github.com/ThobiasBonnard/RapidClustering/blob/main/benchmarks/README.md#hdbscan) compare this package with `HdbscanSharp` and scikit-learn.
 

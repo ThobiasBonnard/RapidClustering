@@ -1,7 +1,7 @@
 namespace RapidClustering;
 
 /// <summary>
-/// The options of <see cref="KMedoids.Cluster{T}"/>.
+/// The options of <see cref="KMedoids"/>.
 /// </summary>
 public sealed class KMedoidsOptions
 {
@@ -27,8 +27,9 @@ public sealed class KMedoidsOptions
     /// The maximum number of bytes that a run may allocate. The default, <see langword="null"/>, sets no limit.
     /// </summary>
     /// <remarks>
-    /// The sample shrinks to fit in the budget. The budget does not cover the items, the stacks of the threads, or
-    /// what the distance function allocates. If it is too small, the exception gives the smallest budget that works.
+    /// The sample shrinks to fit in the budget. The budget does not cover the items, which are first copied if they are
+    /// not in a list, the stacks of the threads, or what your functions allocate. If it is too small, the exception
+    /// gives the smallest budget that works.
     /// </remarks>
     public long? MemoryBudgetInBytes { get; init; }
 
