@@ -8,8 +8,6 @@ namespace RapidClustering;
 /// </summary>
 public static class KMedoids
 {
-    private const int ItemsPerBlock = 64;
-
     /// <summary>
     /// Groups items with the Euclidean distance between their features.
     /// </summary>
@@ -177,76 +175,24 @@ public static class KMedoids
         long allocatedBytes)
     {
         ThrowIfInvalidClusterCount(clusterCount, items.Count);
-        ThrowIfInvalidMaxPasses(options.MaxPasses);
+        ThrowIfLessThanOne(options.MaxPasses, nameof(KMedoidsOptions.MaxPasses), "maximum number of passes");
+        ThrowIfLessThanOne(options.Attempts, nameof(KMedoidsOptions.Attempts), "number of attempts");
         var workerCount = WorkerTeam.ChooseSize(options.MaxDegreeOfParallelism, items.Count);
         var memoryUse = new MemoryUse(
-            items.Count, clusterCount, Unsafe.SizeOf<TCompared>(), Unsafe.SizeOf<T>(), allocatedBytes);
+            items.Count, clusterCount, Unsafe.SizeOf<TCompared>(), Unsafe.SizeOf<T>(), allocatedBytes, options.Attempts);
 
+        var sampleSize = SampleSizing.Choose(memoryUse, options);
         var random = new Random(options.Seed);
         var itemDistances = new ItemDistances<TCompared>(comparedItems, distance);
-        var sampleSize = SampleSizing.Choose(memoryUse, options);
-        var sample = random.DrawDistinctIndices(items.Count, sampleSize);
-        Array.Sort(sample);
         using var team = new WorkerTeam(workerCount);
-        var sampledDistances = SampledDistances.Measure(itemDistances, sample, team);
-        var medoids = FindMedoids(sampledDistances, clusterCount, options.MaxPasses, random, team);
-        var (assignments, totalDistance) = AssignToNearestMedoid(itemDistances, medoids, team);
-
-        return new KMedoidsResult<T>(items, medoids, assignments, totalDistance);
+        var search = new RepeatedSearch<TCompared>(
+            itemDistances, clusterCount, sampleSize, options.MaxPasses, random, team);
+        var best = search.FindBest(options.Attempts);
+        return new KMedoidsResult<T>(items, best.Medoids, best.Assignments, best.TotalDistance, best.Silhouette);
     }
 
     private static double EuclideanUpToLargestFloat(float[] a, float[] b) =>
         Math.Min(float.MaxValue, VectorDistance.Euclidean(a, b));
-
-    private static int[] FindMedoids(
-        SampledDistances distances,
-        int clusterCount,
-        int maxPasses,
-        Random random,
-        WorkerTeam team)
-    {
-        if (clusterCount == 1)
-        {
-            return [distances.FindMostCentralItem(team)];
-        }
-
-        var initialMedoids = random.DrawDistinctIndices(distances.ItemCount, clusterCount);
-        return new SwapSearch(distances, initialMedoids, team).SwapWhileItHelps(maxPasses);
-    }
-
-    private static (int[] Assignments, double TotalDistance) AssignToNearestMedoid<T>(
-        ItemDistances<T> distances,
-        int[] medoids,
-        WorkerTeam team)
-    {
-        var medoidItems = distances.Pick(medoids);
-        var assignments = new int[distances.ItemCount];
-        var blockTotals = new double[((distances.ItemCount - 1) / ItemsPerBlock) + 1];
-        team.ForEachBlock(distances.ItemCount, ItemsPerBlock, (_, start, end) =>
-        {
-            var blockTotal = 0.0;
-            for (var index = start; index < end; index++)
-            {
-                var item = distances[index];
-                var nearestDistance = double.PositiveInfinity;
-                for (var cluster = 0; cluster < medoids.Length; cluster++)
-                {
-                    var distance = distances.Between(item, index, medoidItems[cluster], medoids[cluster]);
-                    if (distance < nearestDistance || (distance == nearestDistance && medoids[cluster] == index))
-                    {
-                        nearestDistance = distance;
-                        assignments[index] = cluster;
-                    }
-                }
-
-                blockTotal += nearestDistance;
-            }
-
-            blockTotals[start / ItemsPerBlock] = blockTotal;
-        });
-
-        return (assignments, blockTotals.Sum());
-    }
 
     private static void ThrowIfInvalidClusterCount(int clusterCount, int itemCount)
     {
@@ -259,12 +205,11 @@ public static class KMedoids
         }
     }
 
-    private static void ThrowIfInvalidMaxPasses(int maxPasses)
+    private static void ThrowIfLessThanOne(int value, string option, string description)
     {
-        if (maxPasses < 1)
+        if (value < 1)
         {
-            throw new ArgumentOutOfRangeException(
-                nameof(KMedoidsOptions.MaxPasses), maxPasses, "The maximum number of passes must be at least 1.");
+            throw new ArgumentOutOfRangeException(option, value, $"The {description} must be at least 1.");
         }
     }
 }

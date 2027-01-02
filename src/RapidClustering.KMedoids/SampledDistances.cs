@@ -5,54 +5,63 @@ internal sealed class SampledDistances
     private const int ItemsPerBlock = 64;
 
     private readonly float[] _values;
+    private readonly int[] _sample;
+    private readonly int[] _nearestItemCounts;
+    private readonly int[] _itemsToDraw;
 
-    private SampledDistances(float[] values, double[] sampleWeights, int itemCount)
+    public SampledDistances(int itemCount, int sampleSize)
     {
-        _values = values;
-        SampleWeights = sampleWeights;
         ItemCount = itemCount;
+        SampleWeights = new double[sampleSize];
+        _values = new float[itemCount * sampleSize];
+        _sample = new int[sampleSize];
+        _nearestItemCounts = new int[sampleSize];
+        _itemsToDraw = [.. Enumerable.Range(0, itemCount)];
     }
 
     public int ItemCount { get; }
 
-    public int SampleSize => SampleWeights.Length;
+    public int SampleSize => _sample.Length;
+
+    public bool EveryItemIsSampled => SampleSize == ItemCount;
 
     public double[] SampleWeights { get; }
 
-    public static SampledDistances Measure<T>(ItemDistances<T> distances, int[] sample, WorkerTeam team)
+    public void MeasureNewSample<T>(ItemDistances<T> distances, T[] sampledItems, Random random, WorkerTeam team)
     {
-        var itemCount = distances.ItemCount;
-        var everyItemIsSampled = sample.Length == itemCount;
-        var sampledItems = distances.Pick(sample);
-        var values = new float[itemCount * sample.Length];
-        var nearestItemCounts = new int[sample.Length];
-        team.ForEachBlock(itemCount, ItemsPerBlock, (_, start, end) =>
+        random.DrawToFront(_itemsToDraw, SampleSize).CopyTo(_sample);
+        Array.Sort(_sample);
+        Array.Clear(_nearestItemCounts);
+        distances.CopyTo(sampledItems, _sample);
+        team.ForEachBlock(ItemCount, ItemsPerBlock, (_, start, end) =>
         {
             for (var index = start; index < end; index++)
             {
                 var item = distances[index];
-                var itemValues = values.AsSpan(index * sample.Length, sample.Length);
+                var itemValues = _values.AsSpan(index * SampleSize, SampleSize);
                 for (var sampled = 0; sampled < itemValues.Length; sampled++)
                 {
                     itemValues[sampled] =
-                        (float)distances.Between(item, index, sampledItems[sampled], sample[sampled]);
+                        (float)distances.Between(item, index, sampledItems[sampled], _sample[sampled]);
                 }
 
-                if (!everyItemIsSampled)
+                if (!EveryItemIsSampled)
                 {
-                    Interlocked.Increment(ref nearestItemCounts[IndexExtensions.IndexOfSmallest<float>(itemValues)]);
+                    Interlocked.Increment(ref _nearestItemCounts[IndexExtensions.IndexOfSmallest<float>(itemValues)]);
                 }
             }
         });
 
-        return new SampledDistances(values, WeighSample(nearestItemCounts, everyItemIsSampled), itemCount);
+        for (var sampled = 0; sampled < SampleWeights.Length; sampled++)
+        {
+            SampleWeights[sampled] = EveryItemIsSampled ? 1 : _nearestItemCounts[sampled];
+        }
     }
 
     public ReadOnlySpan<float> From(int item) => _values.AsSpan(item * SampleSize, SampleSize);
 
-    public int FindMostCentralItem(WorkerTeam team)
+    public int FindMostCentralItem(double[] weightedTotals, WorkerTeam team)
     {
-        var weightedTotals = new double[ItemCount];
         team.ForEachBlock(ItemCount, ItemsPerBlock, (_, start, end) =>
         {
             for (var item = start; item < end; item++)
@@ -62,17 +71,6 @@ internal sealed class SampledDistances
         });
 
         return weightedTotals.IndexOfSmallest();
-    }
-
-    private static double[] WeighSample(int[] nearestItemCounts, bool everyItemIsSampled)
-    {
-        var weights = new double[nearestItemCounts.Length];
-        for (var sampled = 0; sampled < weights.Length; sampled++)
-        {
-            weights[sampled] = everyItemIsSampled ? 1 : nearestItemCounts[sampled];
-        }
-
-        return weights;
     }
 
     private double SumWeightedDistances(int item)

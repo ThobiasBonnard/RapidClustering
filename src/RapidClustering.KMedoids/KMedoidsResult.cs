@@ -5,11 +5,16 @@ namespace RapidClustering;
 /// </summary>
 public abstract class KMedoidsResult
 {
-    private protected KMedoidsResult(int[] medoids, int[] assignments, double totalDistance)
+    private protected KMedoidsResult(
+        int[] medoids,
+        int[] assignments,
+        double totalDistance,
+        double medoidSilhouette)
     {
         Medoids = Array.AsReadOnly(medoids);
         Assignments = Array.AsReadOnly(assignments);
         TotalDistance = totalDistance;
+        MedoidSilhouette = medoidSilhouette;
     }
 
     /// <summary>
@@ -26,6 +31,15 @@ public abstract class KMedoidsResult
     /// The sum of the distances between each item and its medoid.
     /// </summary>
     public double TotalDistance { get; }
+
+    /// <summary>
+    /// How well the clusters are separated, from 0 to 1. Compare it between results to choose the number of clusters.
+    /// </summary>
+    /// <remarks>
+    /// It is the average of 1 - a / b, where a is the distance between an item and its medoid, and b the distance to
+    /// the second nearest medoid. It is 0 when there is only one cluster.
+    /// </remarks>
+    public double MedoidSilhouette { get; }
 }
 
 /// <summary>
@@ -34,8 +48,13 @@ public abstract class KMedoidsResult
 /// <typeparam name="T">The type of the items.</typeparam>
 public sealed class KMedoidsResult<T> : KMedoidsResult
 {
-    internal KMedoidsResult(IReadOnlyList<T> items, int[] medoids, int[] assignments, double totalDistance)
-        : base(medoids, assignments, totalDistance)
+    internal KMedoidsResult(
+        IReadOnlyList<T> items,
+        int[] medoids,
+        int[] assignments,
+        double totalDistance,
+        double medoidSilhouette)
+        : base(medoids, assignments, totalDistance, medoidSilhouette)
     {
         var groups = items.SplitByGroup(assignments, 0, medoids.Length);
         var clusters = new KMedoidsCluster<T>[medoids.Length];

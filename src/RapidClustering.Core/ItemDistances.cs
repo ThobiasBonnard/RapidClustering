@@ -8,15 +8,12 @@ internal sealed class ItemDistances<T>(IReadOnlyList<T> items, Func<T, T, double
 
     public T this[int index] => items[index];
 
-    public T[] Pick(int[] indices)
+    public void CopyTo(T[] copies, ReadOnlySpan<int> indices)
     {
-        var picked = new T[indices.Length];
         for (var position = 0; position < indices.Length; position++)
         {
-            picked[position] = items[indices[position]];
+            copies[position] = items[indices[position]];
         }
-
-        return picked;
     }
 
     public double Between(T first, int firstIndex, T second, int secondIndex)
