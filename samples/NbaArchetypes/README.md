@@ -1,6 +1,8 @@
 # NBA player archetypes
 
-This demo groups NBA players by playing style with [`RapidClustering.KMedoids`](../../src/RapidClustering.KMedoids/README.md). Each group is represented by a real player, its medoid: the one whose style is the closest to the rest of the group.
+This demo gives a playing style to 428 NBA players with [`RapidClustering.KMedoids`](../../src/RapidClustering.KMedoids/README.md). Each style is represented by a real player, its medoid: the one whose statistics are the closest to the rest of the group.
+
+![A map of the 428 players for each style](styles.svg)
 
 ## Run it
 
@@ -10,44 +12,65 @@ You need the .NET 10 SDK. From the root of the repository:
 dotnet run --project samples/NbaArchetypes
 ```
 
+It prints every player of each style. To look for one player, by any part of the name:
+
+```sh
+dotnet run --project samples/NbaArchetypes -- Wembanyama
+```
+
+```text
+Victor Wembanyama, 1,869 minutes
+  Style:        like Neemias Queta (high field goal percentage, high rebounds, high blocks, low assists, low steals)
+  Most similar: Alex Sarr, Chet Holmgren, Anthony Davis, Donovan Clingan, Jay Huff
+```
+
+To draw the map again, use `-- --map styles.svg`.
+
 ## Result
 
 | Medoid | In short | Players | Style | Also in the group |
 |---|---|---|---|---|
-| **Austin Reaves** | Scorers | 40 | high points, high assists | Luka Dončić, Shai Gilgeous-Alexander, Jaylen Brown, Kevin Durant |
-| **Santi Aldama** | Versatile bigs | 50 | high rebounds, high blocks | Paolo Banchero, Karl-Anthony Towns, Cooper Flagg, Alperen Şengün |
-| **Javon Small** | Playmakers | 39 | high assists, low blocks, low rebounds | Jalen Johnson, De'Aaron Fox, Ryan Rollins, Derrick White |
-| **Devin Vassell** | Wings in a supporting role | 85 | low rebounds, low steals, low blocks, low field goal percentage | Kon Knueppel, Miles Bridges, Saddiq Bey, Jabari Smith Jr. |
-| **Neemias Queta** | Rim protectors | 33 | high field goal percentage, high blocks, high rebounds, low assists | Victor Wembanyama, Jalen Duren, Chet Holmgren, Donovan Clingan |
-| **Jake LaRavia** | Ball thieves | 42 | high steals, low points | OG Anunoby, Reed Sheppard, Ausar Thompson, Kelly Oubre Jr. |
+| **Franz Wagner** | Scorers | 50 | high points | Jaylen Brown, Kevin Durant, Kawhi Leonard, Anthony Edwards |
+| **Brandon Williams** | Playmakers | 69 | high assists, low rebounds, high points | Luka Dončić, Shai Gilgeous-Alexander, Tyrese Maxey, Donovan Mitchell |
+| **Onyeka Okongwu** | Versatile bigs | 83 | high rebounds, high blocks | Karl-Anthony Towns, Alperen Şengün, Bam Adebayo, Scottie Barnes |
+| **Devin Vassell** | Wings in a supporting role | 131 | low rebounds, low field goal percentage, low blocks, low steals | Jabari Smith Jr., V. J. Edgecombe, Mikal Bridges, Toumani Camara |
+| **Neemias Queta** | Rim protectors | 39 | high field goal percentage, high rebounds, high blocks, low assists, low steals | Victor Wembanyama, Jalen Duren, Chet Holmgren, Donovan Clingan |
+| **Jake LaRavia** | Ball thieves | 56 | high steals, low points | OG Anunoby, Reed Sheppard, Dyson Daniels, Ausar Thompson |
 
 The names in the second column were chosen by hand. The program prints the rest.
 
-A group is a style, not a level: Javon Small represents the playmakers for having the most typical statistics, not the best ones. The averages are per 36 minutes.
-
-The styles overlap, so the limits between groups are not sharp. For example, Victor Wembanyama and Rudy Gobert are in the same group, although one scores much more than the other.
+A group is a style, not a level: Brandon Williams represents the playmakers for having the most typical statistics, not the best ones.
 
 ## How it works
 
-**Players.** The 289 players of the 2025-26 regular season with at least 41 games and 15 minutes per game, among those who were in an NBA team when the data was downloaded, on 2027-01-01.
+**Players.** Everyone who was in an NBA team on 2027-01-01 and played in the 2025-26 regular season. Rookies and players who missed that whole season are not there.
 
 **Statistics.** Points, rebounds, assists, steals and blocks per 36 minutes, and the field goal percentage. Counting per 36 minutes compares styles instead of playing time. The three-point percentage is left out, because the source does not give the number of attempts: a player with 1 shot made out of 2 would look like a great shooter.
 
-**Scale.** Each statistic is scaled to a mean of 0 and a standard deviation of 1, so that points do not count more than blocks. The distance is `VectorDistance.Euclidean`.
+**Playing time.** With 24 minutes in the whole season, Norchad Omier scored 25 points per 36 minutes, as much as a star. That says little, so the statistics of each player are mixed with the average of the league. A player with 250 minutes counts for half, and a player with 2,000 minutes for 89%. The 37 players below 250 minutes have a `*` in the results.
 
-**Number of groups.** The demo prints the average silhouette for 2 to 10 groups. It goes from -1 to 1, and higher means better separated groups:
+**Styles first, then everyone.** The styles are found with the 269 players who have at least 1,000 minutes, so that a medoid is always a regular player. `FindCluster` then puts each of the 428 players in the nearest style.
 
-| Groups | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+**Scale.** With `ScaleFeatures`, points do not count more than blocks.
+
+**Number of styles.** `MedoidSilhouette` goes from 0 to 1, and higher means better separated groups. Here it barely changes, so it does not decide alone:
+
+| Styles | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
 |---|---|---|---|---|---|---|---|---|---|
-| Silhouette | 0.269 | 0.230 | 0.219 | 0.202 | **0.201** | 0.186 | 0.140 | 0.158 | 0.121 |
+| Score | 0.289 | 0.345 | 0.354 | 0.334 | **0.329** | 0.326 | 0.333 | 0.328 | 0.325 |
+| Players who keep their style | | 87% | 75% | 96% | **90%** | 84% | 76% | 71% | 70% |
 
-The best value is for 2 groups, but they only separate the bigs, who play close to the basket, from the others. Going from 5 to 6 groups costs almost nothing, and the value falls after 7. The demo uses 6, to show as many styles as possible before that.
+The second row was measured apart. It tells how many players keep the same style when a regular player has at least 700, 800, and up to 1,300 minutes. With 10 styles, Wembanyama, Holmgren and Mobley get their own group, which is tempting, but almost one player in three changes group with the limit. The demo uses 6, the largest number that keeps 90% of them.
 
-**Search.** The demo runs k-medoids with 20 seeds and keeps the smallest total distance.
+## Limits
+
+- **The styles overlap.** They summarize the league, they are not separate families. Victor Wembanyama and Rudy Gobert are in the same group, although one scores much more than the other. The list of similar players is more precise than the style.
+- **The choices matter.** With another limit for the regular players, 83% to 100% of the players keep the same style. With 100 or 500 minutes instead of 250 for the playing time, 96% or 97% do.
+- **Six statistics do not describe a player.** Shooting from far away, defense without steals or blocks, and the role in the team are not there.
 
 ## Data
 
-`players.csv` comes from the career statistics tables of the [English Wikipedia](https://en.wikipedia.org) articles of 428 players, written by Wikipedia contributors. It is available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), not under the MIT license of the code.
+`players.csv` comes from the career statistics tables of the [English Wikipedia](https://en.wikipedia.org) articles of 428 players, written by Wikipedia contributors. It is available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), not under the MIT license of the code. The map is made from it, so it has the same license.
 
 - `Revision` is the version of the article that was read. Open `https://en.wikipedia.org/w/index.php?oldid=<Revision>` to see it with its authors.
 - When a player changed teams during the season, the rows were merged into one average, weighted by the number of games. For the field goal percentage, this is an approximation.

@@ -2,61 +2,87 @@ using System.Globalization;
 using NbaArchetypes;
 using RapidClustering;
 
-const int SmallestNumberOfGames = 41;
-const int SmallestMinutesPerGame = 15;
-const int ArchetypeCount = 6;
-const int LargestArchetypeCountToCompare = 10;
-const int Attempts = 20;
-const int MembersToShow = 6;
-const double NotableDeviation = 0.5;
+const int StyleCount = 6;
+const int LargestStyleCountToCompare = 10;
+const int SimilarPlayersToShow = 5;
+const int LineLength = 100;
+const string MapOption = "--map";
 
 CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
 
-var players = Player.ReadAll(Path.Combine(AppContext.BaseDirectory, "players.csv"))
-    .Where(player => player.Games >= SmallestNumberOfGames && player.MinutesPerGame >= SmallestMinutesPerGame)
+var players = Player.ReadAll(Path.Combine(AppContext.BaseDirectory, "players.csv"));
+var regulars = players.Where(player => player.IsRegular).ToArray();
+var league = new League(players);
+var options = new KMedoidsOptions { ScaleFeatures = true, Attempts = 50 };
+
+var clusters = FindStyles(StyleCount);
+var styles = players
+    .GroupBy(clusters.FindCluster)
+    .Select(group => Style.Describe(group.Key.Medoid, [.. group], group.Key.Items, league))
+    .OrderByDescending(style => style.Typical.Statistics[0])
     .ToArray();
-var styles = StyleScale.Standardize(players);
 
-Console.WriteLine($"{players.Length} players, 2025-26 regular season, averages per 36 minutes");
-Console.WriteLine();
-Console.WriteLine("Archetypes  Average silhouette");
-for (var count = 2; count <= LargestArchetypeCountToCompare; count++)
+if (args is [MapOption, var path])
 {
-    var silhouette = Silhouette.Average(styles, FindArchetypes(count).Assignments, count);
-    Console.WriteLine($"{count,10}  {silhouette:F3}{(count == ArchetypeCount ? "  <- used below" : "")}");
+    StyleMap.Save(path, styles, players, league);
+    Console.WriteLine($"The map is in {Path.GetFullPath(path)}");
+}
+else if (args.Length > 0)
+{
+    ShowPlayer(league.Find(string.Join(' ', args)));
+}
+else
+{
+    ShowScores();
+    foreach (var style in styles)
+    {
+        ShowStyle(style);
+    }
 }
 
-var archetypes = FindArchetypes(ArchetypeCount);
-foreach (var group in Enumerable.Range(0, players.Length)
-    .GroupBy(player => archetypes.Assignments[player])
-    .OrderByDescending(group => group.Average(player => players[player].PointsPerGame)))
+KMedoidsResult<Player> FindStyles(int count) =>
+    KMedoids.Cluster(regulars, count, player => player.Statistics, options);
+
+void ShowScores()
 {
-    Describe(archetypes.Medoids[group.Key], [.. group]);
-}
-
-KMedoidsResult FindArchetypes(int count) =>
-    Enumerable.Range(0, Attempts)
-        .Select(seed => KMedoids.Cluster(styles, count, VectorDistance.Euclidean, new KMedoidsOptions { Seed = seed }))
-        .MinBy(result => result.TotalDistance)!;
-
-void Describe(int medoid, int[] members)
-{
-    var statistics = Player.StyleNames.Select((name, statistic) => (
-        Name: name,
-        Average: members.Average(member => players[member].Style[statistic]),
-        Deviation: members.Average(member => styles[member][statistic]))).ToArray();
-    var notable = statistics
-        .Where(statistic => Math.Abs(statistic.Deviation) >= NotableDeviation)
-        .OrderByDescending(statistic => Math.Abs(statistic.Deviation))
-        .Select(statistic => $"{(statistic.Deviation > 0 ? "high" : "low")} {statistic.Name}");
-    var otherScorers = members.Where(member => member != medoid)
-        .OrderByDescending(member => players[member].TotalPoints)
-        .Take(MembersToShow)
-        .Select(member => players[member].Name);
-
+    Console.WriteLine($"{players.Length} players, 2025-26 regular season, {regulars.Length} of them regular");
     Console.WriteLine();
-    Console.WriteLine($"{players[medoid].Name} ({members.Length} players)");
-    Console.WriteLine($"  Style:   {string.Join(", ", notable.DefaultIfEmpty("close to the average on everything"))}");
-    Console.WriteLine($"  Average: {string.Join(", ", statistics.Select(s => $"{s.Average:F1} {s.Name}"))}");
-    Console.WriteLine($"  Also:    {string.Join(", ", otherScorers)}");
+    Console.WriteLine("Styles  Score");
+    for (var count = 2; count <= LargestStyleCountToCompare; count++)
+    {
+        var score = FindStyles(count).MedoidSilhouette;
+        Console.WriteLine($"{count,6}  {score:F3}{(count == StyleCount ? "  <- used below" : "")}");
+    }
+}
+
+void ShowStyle(Style style)
+{
+    Console.WriteLine();
+    Console.WriteLine($"Like {style.Typical.Name} ({style.Players.Length} players): {style.Description}");
+    var line = "";
+    foreach (var name in style.Players.Select(player => player.Name + (player.HasPlayedLittle ? "*" : "")))
+    {
+        if (line.Length + name.Length > LineLength)
+        {
+            Console.WriteLine($"  {line.TrimEnd()}");
+            line = "";
+        }
+
+        line += $"{name}, ";
+    }
+
+    Console.WriteLine($"  {line.TrimEnd(',', ' ')}");
+}
+
+void ShowPlayer(Player player)
+{
+    var style = styles.Single(style => style.Players.Contains(player));
+    var similar = league.FindMostSimilar(player).Take(SimilarPlayersToShow).Select(other => other.Name);
+    Console.WriteLine($"{player.Name}, {player.TotalMinutes:N0} minutes");
+    Console.WriteLine($"  Style:        like {style.Typical.Name} ({style.Description})");
+    Console.WriteLine($"  Most similar: {string.Join(", ", similar)}");
+    if (player.HasPlayedLittle)
+    {
+        Console.WriteLine("  Too few minutes to be sure.");
+    }
 }
