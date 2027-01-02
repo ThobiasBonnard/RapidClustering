@@ -44,7 +44,18 @@ public sealed class KMedoidsOptions
     public long? MemoryBudgetInBytes { get; init; }
 
     /// <summary>
-    /// The maximum number of times that the search goes through all items, at least 1. The default is 100.
+    /// The number of times that the search is run with other random draws, at least 1. The result with the smallest
+    /// total distance is kept. The default is 1.
+    /// </summary>
+    /// <remarks>
+    /// Every attempt draws a new sample, so the time is proportional to the number of attempts. When the sample is as
+    /// large as the data set, the distances are computed only once.
+    /// </remarks>
+    public int Attempts { get; init; } = 1;
+
+    /// <summary>
+    /// The maximum number of times that the search goes through all items in an attempt, at least 1. The default is
+    /// 100.
     /// </summary>
     public int MaxPasses { get; init; } = 100;
 

@@ -5,20 +5,22 @@ internal readonly record struct MemoryUse(
     int ClusterCount,
     int BytesPerComparedItem,
     int BytesPerGroupedItem,
-    long BytesAlreadyAllocated)
+    long BytesAlreadyAllocated,
+    int Attempts)
 {
     private const long BytesForObjectHeaders = 2560;
+    private const long BytesPerAttempt = 1024;
     private const long BytesPerWorker = 384;
     private const long BytesPerDistance = sizeof(float);
     private const long BytesPerItemToDraw = 2 * sizeof(int);
     private const long BytesPerItemToRank = sizeof(double);
     private const long BytesPerItemToMarkMedoids = sizeof(bool);
-    private const long BytesPerItemToAssign = sizeof(int);
+    private const long BytesPerItemToAssign = 2 * sizeof(int);
     private const long BytesPerItemToSumByBlock = sizeof(byte);
     private const long BytesPerSampledItemToDraw = sizeof(int);
     private const long BytesPerSampledItemToWeigh = sizeof(double) + sizeof(int);
     private const long BytesPerSampledItemToTrackNearest = sizeof(int) + (2 * sizeof(float));
-    private const long BytesPerClusterToDraw = sizeof(int);
+    private const long BytesPerClusterToHoldMedoids = 5 * sizeof(int);
     private const long BytesPerClusterToCostRemoval = sizeof(double);
     private const long BytesPerClusterToGroupItems = 112;
     private const long BytesPerClusterAndWorkerToCompareSwaps = sizeof(double);
@@ -34,15 +36,16 @@ internal readonly record struct MemoryUse(
     private long BytesWithoutSample =>
         BytesForObjectHeaders
         + BytesAlreadyAllocated
+        + (Attempts * BytesPerAttempt)
         + (WorkerTeam.LargestSizeFor(ItemCount) * BytesPerWorkerWithBuffer)
         + (ItemCount * BytesPerItem)
         + (ClusterCount * BytesPerCluster);
 
     private long BytesPerCluster =>
-        BytesPerClusterToDraw
+        BytesPerClusterToHoldMedoids
         + BytesPerClusterToCostRemoval
         + BytesPerClusterToGroupItems
-        + BytesPerComparedItem
+        + (2 * BytesPerComparedItem)
         + BytesPerGroupedItem;
 
     private long BytesPerWorkerWithBuffer => BytesPerWorker + (ClusterCount * BytesPerClusterAndWorkerToCompareSwaps);

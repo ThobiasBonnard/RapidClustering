@@ -25,36 +25,31 @@ internal sealed class SwapSearch
     private int _nextCandidate;
     private int _firstUsefulCandidate;
 
-    public SwapSearch(SampledDistances distances, int[] initialMedoids, WorkerTeam team)
+    public SwapSearch(SampledDistances distances, int clusterCount, WorkerTeam team)
     {
         _distances = distances;
         _weights = distances.SampleWeights;
-        _medoids = initialMedoids;
+        _medoids = new int[clusterCount];
         _isMedoid = new bool[distances.ItemCount];
         _nearestCluster = new int[distances.SampleSize];
         _nearestDistance = new float[distances.SampleSize];
         _secondNearestDistance = new float[distances.SampleSize];
-        _removalCost = new double[initialMedoids.Length];
+        _removalCost = new double[clusterCount];
         _team = team;
         _searchBlocks = SearchBlocks;
         _candidatesPerBlock = Math.Max(1, DistancesPerBlock / distances.SampleSize);
         _removalCostWithCandidate = new double[team.Size][];
         for (var worker = 0; worker < team.Size; worker++)
         {
-            _removalCostWithCandidate[worker] = new double[initialMedoids.Length];
+            _removalCostWithCandidate[worker] = new double[clusterCount];
         }
-
-        foreach (var medoid in initialMedoids)
-        {
-            _isMedoid[medoid] = true;
-        }
-
-        FindTwoNearestMedoids();
-        ComputeRemovalCosts();
     }
 
-    public int[] SwapWhileItHelps(int maxPasses)
+    public ReadOnlySpan<int> Medoids => _medoids;
+
+    public double SwapWhileItHelps(ReadOnlySpan<int> initialMedoids, int maxPasses)
     {
+        StartFrom(initialMedoids);
         var candidatesSinceLastSwap = 0;
         for (var pass = 0; pass < maxPasses; pass++)
         {
@@ -75,12 +70,25 @@ internal sealed class SwapSearch
                 candidate = end;
                 if (candidatesSinceLastSwap == _distances.ItemCount)
                 {
-                    return _medoids;
+                    return _totalDistance;
                 }
             }
         }
 
-        return _medoids;
+        return _totalDistance;
+    }
+
+    private void StartFrom(ReadOnlySpan<int> initialMedoids)
+    {
+        initialMedoids.CopyTo(_medoids);
+        Array.Clear(_isMedoid);
+        foreach (var medoid in _medoids)
+        {
+            _isMedoid[medoid] = true;
+        }
+
+        FindTwoNearestMedoids();
+        ComputeRemovalCosts();
     }
 
     private int FindFirstUsefulCandidate(int start, int end)
